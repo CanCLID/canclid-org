@@ -1,0 +1,17 @@
+{
+  "name": "canclid-org",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "font": "node scripts/subset-font.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "three": "^0.170.0",
+    "to-jyutping": "^3.1.1"
+  }
+}

@@ -1,0 +1,8 @@
+---
+// Jyutping for a piece of Chinese text, generated at build time by CanCLID's own to-jyutping.
+// Each tone number is wrapped in <b>, which the stylesheet colours red.
+import ToJyutping from 'to-jyutping';
+const { text } = Astro.props as { text: string };
+const syllables = ToJyutping.getJyutpingList(text).map(([, j]) => j).filter(Boolean) as string[];
+---
+{syllables.map((j, i) => <>{i > 0 ? ' ' : ''}{j.slice(0, -1)}<b>{j.slice(-1)}</b></>)}
