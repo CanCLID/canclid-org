@@ -1,0 +1,18 @@
+{
+  "name": "粵語計算語言學基礎建設組 · CanCLID",
+  "short_name": "CanCLID",
+  "description": "現代粵語技術標準基礎設施建設團隊：粵拼、輸入法、NLP 工具、語音數據集，全部開源。",
+  "lang": "yue-Hant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F5",
+  "theme_color": "#F5F5F5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

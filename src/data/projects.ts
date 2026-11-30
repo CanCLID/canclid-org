@@ -1,7 +1,7 @@
-// Every project on the page. Only verified facts go here: names, descriptions and licences
+// Our projects. The site lists only the ones in `panelWorks` at the foot of this file. Only verified facts go here: names, descriptions and licences
 // come from the repositories and dataset pages themselves. `word` is the two-character
 // Cantonese word the page shows beside the project; its Jyutping is generated at build time.
-export const categories = ['輸入', '粵拼', '文本', '語料'] as const;
+export const categories = ['粵拼', '輸入法', 'NLP 工具', '語音數據集'] as const;
 export type Category = (typeof categories)[number];
 export interface Project {
   cat: Category;
@@ -15,20 +15,44 @@ export interface Project {
 export const github = "https://github.com/CanCLID";
 export const huggingface = "https://huggingface.co/CanCLID";
 export const projects: Project[] = [
-  { cat: "輸入", word: "詞庫", name: "rime-cantonese", desc: "Rime 粵語拼音方案嘅上游詞表", licence: "CC-BY-4.0", url: "https://github.com/CanCLID/rime-cantonese-upstream" },
-  { cat: "輸入", word: "下載", name: "jyutping.net", desc: "粵語拼音輸入法下載網站", licence: "BSD-2-Clause", url: "https://jyutping.net" },
-  { cat: "輸入", word: "補丁", name: "rime-cantonese-schemes", desc: "Rime 粵拼輸入法補丁，畀用其他拼音方案嘅人", licence: "LGPL-3.0", url: "https://github.com/CanCLID/rime-cantonese-schemes" },
-  { cat: "輸入", word: "元件", name: "rime-react", desc: "Rime 輸入法引擎嘅 React 元件", licence: "BSD-3-Clause", url: "https://github.com/CanCLID/rime-react" },
-  { cat: "粵拼", word: "拼音", name: "jyutping.org", desc: "粵拼參考網站", licence: "MIT", url: "https://jyutping.org" },
+  // 1. 粵拼
+  { cat: "粵拼", word: "方案", name: "jyutping.org", desc: "粵拼參考網站", licence: "MIT", url: "https://jyutping.org" },
+  { cat: "粵拼", word: "擴充", name: "inject-jyutping", desc: "幫網頁漢字加註粵拼嘅瀏覽器擴充功能", licence: "BSD-2-Clause", url: "https://chromewebstore.google.com/detail/inject-jyutping/lfgpgjkjglogbndlkikjgbbfoiofbdjp?pli=1" },
   { cat: "粵拼", word: "標註", name: "ToJyutping", desc: "粵語拼音自動標註工具", licence: "BSD-2-Clause", url: "https://github.com/CanCLID/ToJyutping", commands: ["pip install ToJyutping", "npm install to-jyutping"] },
-  { cat: "粵拼", word: "注音", name: "Inject Jyutping", desc: "喺網頁漢字上面加粵拼嘅瀏覽器擴充", licence: "BSD-2-Clause", url: "https://github.com/CanCLID/inject-jyutping" },
+  { cat: "粵拼", word: "字表", name: "jyutping-table", desc: "電腦用漢字粵語拼音表", licence: "CC0-1.0", url: "https://github.com/CanCLID/jyutping-table" },
   { cat: "粵拼", word: "處理", name: "python-jyutping", desc: "處理粵拼嘅 Python 程式庫", licence: "", url: "https://github.com/CanCLID/python-jyutping" },
-  { cat: "文本", word: "篩選", name: "canto-filter", desc: "粵文語料篩選器", licence: "MIT", url: "https://github.com/CanCLID/canto-filter" },
-  { cat: "文本", word: "改錯", name: "typo-corrector", desc: "粵文錯別字自動修正器", licence: "MIT", url: "https://github.com/CanCLID/typo-corrector" },
-  { cat: "文本", word: "字幕", name: "srt-eval", desc: "將 SRT 字幕嘅 CER 同 WER 畫出嚟睇", licence: "", url: "https://huggingface.co/spaces/CanCLID/srt-eval" },
-  { cat: "語料", word: "講古", name: "zoengjyutgaai", desc: "張悦楷講古語音數據集", licence: "CC0", url: "https://canclid.github.io/zoengjyutgaai/" },
-  { cat: "語料", word: "對話", name: "sentences", desc: "粵語對話語料", licence: "", url: "https://github.com/CanCLID/sentences" },
-  { cat: "語料", word: "問答", name: "lingnaam-cantonese-cot-qa", desc: "粵語問答數據集，1.1 萬條，每條有問題、思考過程同答案", licence: "CC-BY-NC-4.0", url: "https://huggingface.co/datasets/CanCLID/lingnaam-cantonese-cot-qa" },
-  { cat: "語料", word: "文獻", name: "gzdd", desc: "中文文獻 PDF 數據集，約 5,560 份", licence: "CC0-1.0", url: "https://huggingface.co/datasets/CanCLID/gzdd" },
+
+  // 2. 輸入法
+  { cat: "輸入法", word: "詞庫", name: "rime-cantonese", desc: "Rime 粵語拼音方案嘅上游詞表", licence: "CC-BY-4.0", url: "https://github.com/CanCLID/rime-cantonese-upstream" },
+  { cat: "輸入法", word: "下載", name: "jyutping.net", desc: "粵語拼音輸入法下載網站", licence: "BSD-2-Clause", url: "https://jyutping.net" },
+  { cat: "輸入法", word: "引擎", name: "yune", desc: "用 Rust 寫嘅拼音輸入法引擎，支援原生 ABI、WASM 同 CLI", licence: "MIT", url: "https://github.com/CanCLID/yune" },
+  { cat: "輸入法", word: "兩分", name: "rime-loengfan", desc: "Rime 粵語兩分輸入方案", licence: "CC-BY-4.0", url: "https://github.com/CanCLID/rime-loengfan" },
+  { cat: "輸入法", word: "補丁", name: "rime-cantonese-schemes", desc: "Rime 粵拼輸入法補丁，畀用其他拼音方案嘅人", licence: "LGPL-3.0", url: "https://github.com/CanCLID/rime-cantonese-schemes" },
+  { cat: "輸入法", word: "元件", name: "rime-react", desc: "Rime 輸入法引擎嘅 React 元件", licence: "BSD-3-Clause", url: "https://github.com/CanCLID/rime-react" },
+
+  // 3. NLP 工具
+  { cat: "NLP 工具", word: "篩選", name: "粵文分類篩選器", desc: "粵文語料篩選器（canto-filter）", licence: "MIT", url: "https://pypi.org/project/canto-filter/" },
+  { cat: "NLP 工具", word: "翻譯", name: "Google 翻譯", desc: "支援粵語互譯嘅線上機器翻譯", licence: "", url: "https://translate.google.com/?hl=zh-TW&tab=TT&sl=en&tl=yue&text=What%20do%20we%20eat%20tonight%3F&op=translate" },
+  { cat: "NLP 工具", word: "分類", name: "cantonesedetect", desc: "六分類精細粵語文本特徵分類器", licence: "MIT", url: "https://github.com/CanCLID/cantonesedetect" },
+  { cat: "NLP 工具", word: "改錯", name: "typo-corrector", desc: "粵文錯別字自動修正器", licence: "MIT", url: "https://github.com/CanCLID/typo-corrector" },
+  { cat: "NLP 工具", word: "問答", name: "lingnaam-cantonese-cot-qa", desc: "粵語問答數據集，1.1 萬條，每條有問題、思考過程同答案", licence: "CC-BY-NC-4.0", url: "https://huggingface.co/datasets/CanCLID/lingnaam-cantonese-cot-qa" },
+  { cat: "NLP 工具", word: "文獻", name: "gzdd", desc: "中文文獻 PDF 數據集，約 5,560 份", licence: "CC0-1.0", url: "https://huggingface.co/datasets/CanCLID/gzdd" },
+  { cat: "NLP 工具", word: "目錄", name: "awesome-cantonese-nlp", desc: "粵語自然語言處理資源、數據集同工具索引", licence: "CC-BY-4.0", url: "https://github.com/CanCLID/awesome-cantonese-nlp" },
+
+  // 4. 語音數據集
+  { cat: "語音數據集", word: "語音合成", name: "張悦楷講古語音數據集", desc: "張悦楷講古語音數據集", licence: "CC0", url: "https://canclid.github.io/zoengjyutgaai/" },
+  { cat: "語音數據集", word: "語音識別", name: "Common Voice 粵語數據集", desc: "Mozilla 開源粵語語音數據集", licence: "CC0-1.0", url: "https://commonvoice.mozilla.org/yue" },
+  { cat: "語音數據集", word: "字幕", name: "srt-eval", desc: "將 SRT 字幕嘅 CER 同 WER 畫出嚟睇", licence: "", url: "https://huggingface.co/spaces/CanCLID/srt-eval" },
 ];
 export const byName = (name: string) => projects.find((p) => p.name === name)!;
+
+// What the site lists: the works on the four chapter panels, in the order they stand there. The panels and
+// the index at the end of the scroll (index.astro), llms.txt, llms-full.txt and the structured data (seo.ts)
+// all read this and list nothing else; the other entries above are kept for the day one of them is shown.
+export const panelWorks: Record<Category, string[]> = {
+  粵拼: ['jyutping.org', 'inject-jyutping', 'ToJyutping'],
+  輸入法: ['rime-cantonese', 'jyutping.net'],
+  'NLP 工具': ['粵文分類篩選器', 'Google 翻譯'],
+  語音數據集: ['張悦楷講古語音數據集', 'Common Voice 粵語數據集'],
+};
+export const shown: Project[] = categories.flatMap((cat) => panelWorks[cat].map(byName));

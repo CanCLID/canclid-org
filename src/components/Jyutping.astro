@@ -1,8 +1,31 @@
 ---
 // Jyutping for a piece of Chinese text, generated at build time by CanCLID's own to-jyutping.
-// Each tone number is wrapped in <b>, which the stylesheet colours red.
+// Each tone number is wrapped in <b>, which the stylesheet colours red; ASCII acronyms (e.g. NLP) pass through intact.
 import ToJyutping from 'to-jyutping';
+
+const converter = ToJyutping.customize({
+  岩畫: 'ngaam4 waa2',
+  巖畫: 'ngaam4 waa2',
+});
+
 const { text } = Astro.props as { text: string };
-const syllables = ToJyutping.getJyutpingList(text).map(([, j]) => j).filter(Boolean) as string[];
+const tokens: { t: string; tone?: string }[] = [];
+let asciiBuf = '';
+for (const [ch, j] of converter.getJyutpingList(text)) {
+  if (j) {
+    if (asciiBuf) {
+      tokens.push({ t: asciiBuf });
+      asciiBuf = '';
+    }
+    const one = j.split(' ')[0];
+    tokens.push({ t: one.slice(0, -1), tone: one.slice(-1) });
+  } else if (/[A-Za-z0-9]/.test(ch)) {
+    asciiBuf += ch;
+  } else if (asciiBuf) {
+    tokens.push({ t: asciiBuf });
+    asciiBuf = '';
+  }
+}
+if (asciiBuf) tokens.push({ t: asciiBuf });
 ---
-{syllables.map((j, i) => <>{i > 0 ? ' ' : ''}{j.slice(0, -1)}<b>{j.slice(-1)}</b></>)}
+{tokens.map((tok, i) => <>{i > 0 ? ' ' : ''}{tok.t}{tok.tone ? <b>{tok.tone}</b> : null}</>)}

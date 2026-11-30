@@ -1,0 +1,347 @@
+// DOM scroll-chapter navigation, ARIA state sync & voice sample hairline player.
+import { DATA } from '../../data/river';
+import { clamp } from './constants';
+
+export interface ScrollNavElements {
+  stage: HTMLElement;
+  spacer: HTMLElement | null;
+  hero: HTMLElement;
+  allSection: HTMLElement | null;
+  allLink: HTMLAnchorElement | null;
+  playBox: HTMLElement | null;
+  panels: HTMLElement[];
+  marks: HTMLElement[];
+  progressFill: HTMLElement | null;
+  still: boolean;
+}
+
+export function createScrollNavigation(els: ScrollNavElements) {
+  const { stage, spacer, hero, allSection, allLink, playBox, panels, marks, progressFill, still } = els;
+  const CH = DATA.chapters;
+  let progress = 0;
+
+  // ---- The index at the end of the scroll (卷尾項目索引) ----
+  // Where it fits one screen (class `idx-pin`) it stands still beside the whole map while the page scrolls
+  // on for a stretch, the dwell. Scrolling through the dwell stamps the four seals one after another, and
+  // the chapter being stamped, or the one the pointer or the keyboard is on, is the stretch of the map
+  // whose names stay lit (`getStretch()`, read by the scene every frame). Where it does not fit, or on a
+  // phone, it is an ordinary list that scrolls over the map, all four seals stamped.
+  const allIn = allSection?.querySelector<HTMLElement>('.all-in') ?? null;
+  const stops = allSection ? [...allSection.querySelectorAll<HTMLElement>('.stop')] : [];
+  const STAMP_EVERY = 0.18; // share of the dwell between one seal and the next
+  const WHOLE_FROM = 0.74; // past this the whole map is named again
+  const LINK_TO = 0.78; // where 「項目」 in the header lands: every seal stamped, the whole map named
+  let dwellPx = 0;
+  let over = 0; // px scrolled past the end of the chapters
+  let pointedStop = -1;
+  let scrollStop = -1;
+  let finale = false;
+
+  function fitIndex() {
+    if (!allSection || !allIn) return;
+    let pinIt = isPinnedMode() && window.matchMedia('(min-width: 821px)').matches;
+    allSection.classList.toggle('idx-pin', pinIt);
+    if (pinIt) {
+      // offsetTop is not moved by the entrance transforms, a client rect would be
+      const last = allIn.lastElementChild as HTMLElement | null;
+      const bottom = last ? last.offsetTop + last.offsetHeight : 0;
+      if (bottom > window.innerHeight - 14) {
+        pinIt = false;
+        allSection.classList.remove('idx-pin');
+      }
+    }
+    dwellPx = pinIt ? Math.max(0, allSection.offsetHeight - window.innerHeight) : 0;
+  }
+  stops.forEach((el, i) => {
+    const on = () => {
+      pointedStop = i;
+    };
+    const off = () => {
+      if (pointedStop === i) pointedStop = -1;
+    };
+    el.addEventListener('pointerenter', on);
+    el.addEventListener('pointerleave', off);
+    el.addEventListener('focusin', on);
+    el.addEventListener('focusout', off);
+  });
+
+  const isPinnedMode = () => !document.documentElement.classList.contains('nogl');
+
+  function scrollSpan() {
+    if (spacer && spacer.offsetHeight > 0) return spacer.offsetHeight;
+    return stage.getBoundingClientRect().height - window.innerHeight;
+  }
+
+  function readScroll() {
+    const r = stage.getBoundingClientRect();
+    const span = scrollSpan();
+    progress = span > 0 ? clamp(-r.top / span) : 0;
+    over = -r.top - span;
+    return progress;
+  }
+
+  function setMarkCurrent(el: HTMLElement, isCurrent: boolean) {
+    el.classList.toggle('on', isCurrent);
+    if (isCurrent) {
+      el.setAttribute('aria-current', 'true');
+    } else {
+      el.removeAttribute('aria-current');
+    }
+  }
+
+  function turnPages() {
+    const pinned = isPinnedMode();
+    if (!pinned) {
+      // In non-WebGL flow mode, keep all content visible and focusable in natural document order.
+      hero.classList.remove('off');
+      hero.inert = false;
+      for (const p of panels) {
+        p.classList.remove('on', 'pos-top-left', 'pos-top-right');
+        p.inert = false;
+      }
+      if (allSection) {
+        allSection.classList.remove('on', 'idx-pin', 'inking');
+        allSection.inert = false;
+        for (const el of stops) el.classList.add('inked');
+      }
+      finale = false;
+      dwellPx = 0;
+      if (playBox) {
+        playBox.classList.remove('on');
+        playBox.inert = true;
+      }
+      return;
+    }
+
+    const hideHero = progress > CH[0].from - 0.03;
+    hero.classList.toggle('off', hideHero);
+    hero.inert = hideHero;
+
+    const inFinale = progress >= 0.996;
+    finale = inFinale;
+    if (allSection) {
+      allSection.classList.toggle('on', inFinale);
+      allSection.inert = !inFinale;
+      // Under reduced motion, and where the index is an ordinary list, every seal is stamped from the start.
+      const stamping = dwellPx > 0 && !still;
+      const q = stamping && inFinale ? clamp(over / dwellPx) : 0;
+      const inked = stamping ? Math.min(stops.length, 1 + Math.floor(q / STAMP_EVERY)) : stops.length;
+      allSection.classList.toggle('inking', stamping);
+      stops.forEach((el, i) => el.classList.toggle('inked', i < inked));
+      scrollStop = stamping && inFinale && q < WHOLE_FROM ? inked - 1 : -1;
+    }
+    if (playBox) {
+      const showPlay = inFinale || document.documentElement.classList.contains('playing');
+      playBox.classList.toggle('on', showPlay);
+      playBox.inert = !showPlay;
+    }
+    if (allLink) {
+      allLink.classList.toggle('on', inFinale);
+      if (inFinale) allLink.setAttribute('aria-current', 'true');
+      else allLink.removeAttribute('aria-current');
+    }
+
+    let active = -1;
+    CH.forEach((c, i) => {
+      const inRange = progress >= c.from && progress < c.to;
+      if (inRange) active = i;
+      const panel = panels[i];
+      if (!panel) return;
+      if (i === 1 || i === 2) {
+        panel.classList.add('pos-top-left');
+      } else if (i === 3) {
+        panel.classList.add('pos-top-right');
+      }
+      // rest: inside a chapter, a stretch where the camera travels from one view to the next and the panel
+      // steps aside (CHAPTERS in data/river.ts). The chapter is still the current one in the header.
+      const shown = inRange && !(c.rest && progress >= c.rest[0] && progress < c.rest[1]);
+      panel.classList.toggle('on', shown);
+      panel.inert = !shown;
+    });
+
+    marks.forEach((m) => {
+      const idx = Number(m.dataset.idx);
+      if (idx === -1) {
+        const isOverview = progress < CH[0].from - 0.03;
+        setMarkCurrent(m, isOverview);
+        m.classList.toggle('done', !isOverview);
+      } else {
+        const isCurrent = idx === active;
+        setMarkCurrent(m, isCurrent);
+        m.classList.toggle('done', idx < active || (active === -1 && progress > CH[idx].to));
+      }
+    });
+
+    if (progressFill) {
+      progressFill.style.setProperty('--prog', progress.toFixed(4));
+    }
+  }
+
+  for (const m of marks) {
+    m.addEventListener('click', (e) => {
+      if (!isPinnedMode()) return; // Let native fragment navigation handle flow mode
+      e.preventDefault();
+      const idx = Number(m.dataset.idx);
+      const r = stage.getBoundingClientRect();
+      const span = scrollSpan();
+      const targetP = idx === -1 ? 0 : CH[idx].from + 0.025;
+      window.scrollTo({
+        top: window.scrollY + r.top + span * targetP,
+        behavior: still ? 'auto' : 'smooth',
+      });
+    });
+  }
+
+  if (allLink && allSection) {
+    allLink.addEventListener('click', (e) => {
+      if (!isPinnedMode()) return;
+      e.preventDefault();
+      const endOfScroll = window.scrollY + stage.getBoundingClientRect().top + scrollSpan() + 4;
+      const top =
+        dwellPx > 0
+          ? endOfScroll + dwellPx * LINK_TO
+          : Math.max(endOfScroll, window.scrollY + allSection.getBoundingClientRect().top - 124);
+      window.scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
+    });
+  }
+
+  fitIndex();
+  window.addEventListener('resize', fitIndex);
+  document.fonts?.ready.then(fitIndex); // the page face is wider than the fallback it swaps in for
+
+  return {
+    readScroll,
+    turnPages,
+    getProgress: () => progress,
+    /** The chapter whose stretch of the map the index is pointing at, or -1 for the whole map. */
+    getStretch: () => (finale ? (pointedStop >= 0 ? pointedStop : scrollStop) : -1),
+  };
+}
+
+export function initVoiceSamplePlayer() {
+  const audio = document.getElementById('zg-audio') as HTMLAudioElement | null;
+  const ui = document.getElementById('zg-ui');
+  const btn = document.getElementById('zg-btn') as HTMLButtonElement | null;
+  const seek = document.getElementById('zg-seek') as HTMLInputElement | null;
+  const timeEl = document.getElementById('zg-time');
+  if (!audio || !ui || !btn || !seek || !timeEl) return;
+
+  // Upgrade from progressive-enhancement `<audio controls loading="lazy">` to hairline UI:
+  // remove `loading="lazy"` before hiding native controls so offscreen/hidden <audio> can still load on demand.
+  audio.removeAttribute('loading');
+  audio.controls = false;
+  audio.hidden = true;
+  ui.hidden = false;
+
+  const FALLBACK_DUR = 7.62;
+  let raf = 0;
+  let scrubbing = false;
+  let metaPrimed = false;
+
+  const primeMetadata = () => {
+    if (metaPrimed) return;
+    metaPrimed = true;
+    if (audio.preload === 'none') {
+      audio.preload = 'metadata';
+      audio.load();
+    }
+  };
+
+  const panel = ui.closest('.panel');
+  if (panel && 'MutationObserver' in window) {
+    const mo = new MutationObserver(() => {
+      if (panel.classList.contains('on')) {
+        primeMetadata();
+        mo.disconnect();
+      }
+    });
+    mo.observe(panel, { attributes: true, attributeFilter: ['class'] });
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          primeMetadata();
+          io.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+    io.observe(ui);
+  }
+
+  const fmt = (sec: number) => {
+    const s = Math.max(0, Math.round(sec));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  };
+
+  const durOf = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : FALLBACK_DUR);
+
+  const syncProgress = () => {
+    const d = durOf();
+    seek.max = d.toFixed(2);
+    const cur = scrubbing ? Number(seek.value) : Math.min(d, audio.currentTime || 0);
+    if (!scrubbing) seek.value = cur.toFixed(2);
+    const pct = d > 0 ? Math.min(100, Math.max(0, (cur / d) * 100)) : 0;
+    seek.style.setProperty('--zg-pct', `${pct.toFixed(2)}%`);
+    timeEl.textContent = `${fmt(cur)} / ${fmt(d)}`;
+  };
+
+  const tick = () => {
+    syncProgress();
+    if (!audio.paused && !audio.ended) {
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = 0;
+    }
+  };
+
+  const setPlayingState = (playing: boolean) => {
+    btn.dataset.playing = playing ? 'true' : 'false';
+    btn.setAttribute('aria-label', playing ? '暫停原聲樣本' : '播放原聲樣本');
+    if (playing && !raf) raf = requestAnimationFrame(tick);
+    if (!playing && raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    syncProgress();
+  };
+
+  btn.addEventListener('click', () => {
+    primeMetadata();
+    if (audio.paused || audio.ended) {
+      if (audio.ended) audio.currentTime = 0;
+      audio.play().catch(() => setPlayingState(false));
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener('play', () => setPlayingState(true));
+  audio.addEventListener('pause', () => setPlayingState(false));
+  audio.addEventListener('ended', () => {
+    audio.currentTime = 0;
+    setPlayingState(false);
+  });
+  audio.addEventListener('loadedmetadata', syncProgress);
+  audio.addEventListener('timeupdate', syncProgress);
+
+  seek.addEventListener('pointerdown', () => {
+    scrubbing = true;
+  });
+  seek.addEventListener('input', () => {
+    primeMetadata();
+    syncProgress();
+    audio.currentTime = Number(seek.value);
+  });
+  const endScrub = () => {
+    if (!scrubbing) return;
+    scrubbing = false;
+    audio.currentTime = Number(seek.value);
+    syncProgress();
+  };
+  seek.addEventListener('change', endScrub);
+  window.addEventListener('pointerup', endScrub);
+
+  syncProgress();
+}

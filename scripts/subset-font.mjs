@@ -1,16 +1,19 @@
-// Rebuilds public/fonts/km-page.woff2 so that it holds exactly the characters the built page uses.
+// `npm run font`: rebuilds the web fonts in public/fonts/ so that they hold exactly the characters the built
+// page uses (about 150 KB for the visitor to load, where the whole of Ku Mincho is many megabytes).
 // Run `npm run build` first, then `npm run font`, then build again.
-// Needs the licensed Ku Mincho file at fonts-src/KuMincho-R.woff2 and fonttools (`pip install fonttools brotli`).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// The work is done by scripts/subset_font.py, which says what goes where. It needs Python with fonttools and
+// brotli: this finds one, or has `uv` fetch them for the run.
 import { spawnSync } from 'node:child_process';
 
-const source = 'fonts-src/KuMincho-R.woff2';
-if (!existsSync('dist/index.html')) { console.error('dist/index.html not found: run `npm run build` first.'); process.exit(1); }
-if (!existsSync(source)) { console.error(`${source} not found: put your licensed Ku Mincho file there.`); process.exit(1); }
-const text = readFileSync('dist/index.html', 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, '');
-const keep = [...new Set(text + ' 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.,-/()@:;!?「」，。、')].sort().join('');
-mkdirSync('fonts-src', { recursive: true });
-writeFileSync('fonts-src/page.txt', keep);
-const run = spawnSync('pyftsubset', [source, '--text-file=fonts-src/page.txt', '--flavor=woff2', '--layout-features=*', '--output-file=public/fonts/km-page.woff2'], { stdio: 'inherit' });
-if (run.error) { console.error('pyftsubset not found: `pip install fonttools brotli`.'); process.exit(1); }
-console.log(`public/fonts/km-page.woff2 rebuilt with ${[...keep].length} characters.`);
+const ok = (cmd, args) => spawnSync(cmd, args, { stdio: 'ignore' }).status === 0;
+const python = ok('python3', ['-c', 'import fontTools, brotli'])
+  ? ['python3']
+  : ok('uv', ['--version'])
+    ? ['uv', 'run', '--no-project', '--with', 'fonttools', '--with', 'brotli', 'python']
+    : null;
+if (!python) {
+  console.error('No Python with fonttools found: `pip install fonttools brotli`, or install uv.');
+  process.exit(1);
+}
+const run = spawnSync(python[0], [...python.slice(1), 'scripts/subset_font.py'], { stdio: 'inherit' });
+process.exit(run.status ?? 1);

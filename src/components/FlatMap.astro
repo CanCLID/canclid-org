@@ -1,20 +1,36 @@
 ---
-// The same river as a flat drawing, shown only where WebGL is not available.
-import { STEM, BRANCH, COAST, CITY } from '../data/river';
-const xy = ([lon, lat]: [number, number]) => [(lon - 107.6) * 150, (24.7 - lat) * 163];
+// High-precision flat drawing fallback (no graticule, detailed 1:10m Lingnan coastline + 40 tributaries), shown only without WebGL.
+import { STEM, COAST, CITY, NGLING_BOUNDARY, PEAKS } from '../data/river';
+import { BRANCHES_LL } from '../data/hydrography';
+const xy = ([lon, lat]: [number, number]) => [(lon - 106.0) * 136, (26.1 - lat) * 124];
 const poly = (pts: [number, number][]) => pts.map((p) => xy(p).map((v) => v.toFixed(1)).join(',')).join(' ');
 ---
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-label="西江示意圖">
-  {COAST.map((c) => <polyline points={poly(c)} fill="none" stroke="#2A5F8F" stroke-width="1" opacity="0.6" />)}
-  {Object.values(BRANCH).map((b) => <polyline points={poly(b)} fill="none" stroke="#2A5F8F" stroke-width="1" />)}
-  <polyline points={poly(STEM)} fill="none" stroke="#C83422" stroke-width="2.6" stroke-linejoin="round" />
-  {CITY.map((c) => {
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 990" role="img" aria-label="西江與嶺南水墨示意圖">
+  <polyline points={poly(NGLING_BOUNDARY)} fill="none" stroke="#8C3A2B" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.65" />
+  {PEAKS.filter((p) => p.ngling).map((p) => {
+    const [x, y] = xy([p.lon, p.lat]);
+    return <text x={x.toFixed(0)} y={(y - 6).toFixed(0)} font-size="13" fill="#1E3A4C" text-anchor="middle">{p.n}</text>;
+  })}
+  {COAST.map((c) => <polyline points={poly(c)} fill="none" stroke="#2A5F8F" stroke-width="1.0" opacity="0.58" />)}
+  {BRANCHES_LL.map((b) => (
+    <polyline
+      points={poly(b.pts)}
+      fill="none"
+      stroke="#679AC0"
+      stroke-width={b.tier === 1 ? '1.3' : '0.8'}
+      opacity={b.tier === 1 ? '0.78' : '0.58'}
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+  ))}
+  <polyline points={poly(STEM)} fill="none" stroke="#4580AE" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+  {CITY.filter((c) => c.rank === 1).map((c) => {
     const [x, y] = xy([c.lon, c.lat]);
     return (
-      <>
-        <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={c.member ? 5 : 3.6} fill={c.member ? '#C83422' : '#F5F5F5'} stroke={c.member ? '#C83422' : '#12151C'} stroke-width="1.3" />
-        <text x={(x + 9).toFixed(0)} y={(y + 5).toFixed(0)} font-size="17" fill="#12151C">{c.n}</text>
-      </>
+      <g>
+        <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={c.member ? 4.6 : 3.2} fill={c.member ? '#C83422' : '#F5F5F5'} stroke={c.member ? '#C83422' : '#12151C'} stroke-width="1.2" />
+        <text x={(x + 7).toFixed(0)} y={(y + 5).toFixed(0)} font-size="14" fill="#12151C">{c.n}</text>
+      </g>
     );
   })}
 </svg>

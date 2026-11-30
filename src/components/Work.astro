@@ -1,8 +1,35 @@
 ---
-// One project row: the Cantonese word with its Jyutping, the name, a line of description, an arrow out.
+// One project row: horizontal Cantonese word + Jyutping, name, description, CLI commands, arrow out.
 import Jyutping from './Jyutping.astro';
 import Icon from './Icon.astro';
 import type { Project } from '../data/projects';
 const { project } = Astro.props as { project: Project };
+const isAsciiName = /^[\x00-\x7F]+$/.test(project.name);
+const mixedMatch = !isAsciiName
+  ? /^([A-Za-z0-9 ._-]+?)\s+([^\x00-\x7F].*)$/.exec(project.name)
+  : null;
 ---
-<li><a class="wk" href={project.url} target="_blank" rel="noopener"><span class="ww">{project.word}<span class="wj" lang="yue-Latn" aria-hidden="true"><Jyutping text={project.word} /></span></span><span class="wb"><span class="wn" lang="en">{project.name}</span><span class="wd">{project.desc}</span>{project.commands && <span class="code" lang="en">{project.commands.map((c) => <span>{c}</span>)}</span>}</span><span class="wa"><Icon name="out" /></span></a></li>
+<li>
+  <a class="wk" href={project.url} target="_blank" rel="noopener">
+    <span class="ww">
+      {project.word}
+      <span class="wj" lang="yue-Latn" aria-hidden="true"><Jyutping text={project.word} /></span>
+    </span>
+    <span class="wb">
+      {isAsciiName ? (
+        <span class="wn" lang="en">{project.name}</span>
+      ) : mixedMatch ? (
+        <span class="wn"><span class="wp" lang="en">{mixedMatch[1]}</span> <span class="wp">{mixedMatch[2]}</span></span>
+      ) : (
+        <span class="wn"><span class="wp">{project.name}</span></span>
+      )}
+      <span class="wd">{project.desc}</span>
+      {project.commands && (
+        <span class="code" lang="en">
+          {project.commands.map((c) => <code>{c}</code>)}
+        </span>
+      )}
+    </span>
+    <span class="wa"><Icon name="out" /></span>
+  </a>
+</li>

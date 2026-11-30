@@ -1,143 +1,2226 @@
-@font-face{font-family:KuMincho;font-weight:400;font-display:swap;src:url('/fonts/km-page.woff2') format('woff2')}
-/* optional: the whole face, used only for characters the subset above does not hold (see README) */
-@font-face{font-family:'KuMincho Full';font-weight:400;font-display:swap;src:url('/fonts/KuMincho-R.woff2') format('woff2')}
-:root{--green:#17604B;--blue:#2A5F8F;--g:#F5F5F5;--ink:#12151C;--red:#C83422;--mu:#5B6370;--ln:#C4C8CD;--pale:#E8BBB6;--pad:clamp(20px,3.9vw,56px)}
-html{scroll-behavior:smooth;scrollbar-color:#12151C #F5F5F5}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--g);color:var(--ink);font-family:KuMincho, 'KuMincho Full', 'Songti TC', 'Noto Serif CJK HK', 'PMingLiU', serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:var(--red);color:#fff}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-b{font-weight:400;color:var(--red)}
-.ic,.logo{display:block;flex:none}
-.hd{position:fixed;top:0;left:0;right:0;z-index:20;height:72px;box-sizing:border-box;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--g)}
-.hd a{text-decoration:none}
-.hd a:hover{color:var(--red)}
-.brand{display:flex;align-items:center;gap:12px}
-.bn{font-size:17px;letter-spacing:.14em;line-height:1}
-.be{font-size:15px;letter-spacing:.04em;color:var(--mu);line-height:1}
-.hd nav{display:flex;gap:clamp(14px,2vw,26px);font-size:16px;letter-spacing:.02em}
-.pin{position:relative}
-.js .stage{height:760vh}
-.js .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.gl{position:absolute;inset:0;width:100%;height:100%;display:none}
-.gl-on .gl{display:block}
-.flat{display:none}
-.nogl .flat{display:block;position:absolute;left:36%;right:4%;top:16%}
-.flat svg{display:block;width:100%;height:auto;font-family:KuMincho, 'KuMincho Full', 'Songti TC', 'Noto Serif CJK HK', 'PMingLiU', serif}
-.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.lb{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:4px;opacity:0;will-change:transform,opacity}
-.lb .ln{writing-mode:vertical-rl;margin:10px 0 0 9px;font-size:18px;line-height:1;letter-spacing:.12em}
-.lb .lj{display:none;writing-mode:vertical-rl;margin-top:11px;font-size:12px;line-height:1;letter-spacing:.06em;color:var(--mu)}
-.near .lb .lj{display:block}
-.near .lb .ln{font-size:21px}
-.lb.rv .ln{writing-mode:horizontal-tb;margin:-22px 0 0 8px;font-size:13px;letter-spacing:.3em;color:var(--mu);white-space:nowrap}
-.lb.cu{flex-direction:column;gap:3px;align-items:flex-start}
-.lb.cu .ln,.near .lb.cu .ln{writing-mode:horizontal-tb;margin:-40px 0 0 10px;font-size:16px;letter-spacing:.16em;color:var(--green);white-space:nowrap}
-.lb.cu .lj{writing-mode:horizontal-tb;margin:0 0 0 10px;white-space:nowrap}
-.hero{position:relative;padding:120px var(--pad) 40px;max-width:620px}
-.js .hero{position:absolute;left:0;top:50%;padding:0 0 0 var(--pad);transform:translateY(-50%);transition:opacity .5s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
-.js .hero.off{opacity:0;transform:translateY(calc(-50% - 28px));pointer-events:none}
-.ttl{margin:0;display:flex;flex-direction:column;font-weight:400}
-.t1{font-size:clamp(19px,1.9vw,28px);line-height:1;letter-spacing:.34em;color:var(--mu)}
-.t2{margin:.2em 0 .16em;font-size:clamp(42px,5.7vw,86px);line-height:1.16;letter-spacing:.04em}
-.t3{font-size:clamp(26px,3vw,46px);line-height:1.1;letter-spacing:.16em;color:var(--red)}
-.org{margin:clamp(22px,2.6vw,38px) 0 0;padding-top:16px;border-top:1px solid var(--ink);display:flex;align-items:baseline;gap:14px;font-size:clamp(17px,1.4vw,20px);line-height:1.3;letter-spacing:.16em}
-.org span{font-size:.84em;letter-spacing:.04em;color:var(--mu)}
-.lede{margin:14px 0 0;max-width:27em;font-size:17px;line-height:1.95;letter-spacing:.06em}
-.hint{margin:26px 0 0;display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.14em;color:var(--mu)}
-.hint .ic{color:var(--red)}
-.panel{position:relative;box-sizing:border-box;padding:40px var(--pad);max-width:560px}
-.js .panel{position:absolute;left:0;top:50%;width:min(46vw,620px);padding:28px min(7vw,100px) 28px var(--pad);background:linear-gradient(90deg,var(--g) 0,var(--g) 72%,rgba(245,245,245,0));opacity:0;transform:translateY(calc(-50% + 22px));pointer-events:none;transition:opacity .4s ease-out,transform .55s cubic-bezier(.2,.7,.2,1)}
-.js .panel.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
-.ph{margin:0;display:flex;align-items:baseline;gap:16px;font-weight:400;font-size:clamp(40px,4.4vw,64px);line-height:1.1;letter-spacing:.08em}
-.pj{font-size:15px;letter-spacing:.06em;color:var(--mu)}
-.ps{margin:14px 0 0;font-size:clamp(17px,1.35vw,19.5px);line-height:1.9;letter-spacing:.05em}
-.wl{list-style:none;margin:18px 0 0;padding:0;border-bottom:1px solid var(--ln)}
-.wk{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--ln);text-decoration:none}
-.ww{display:flex;flex-direction:column;gap:5px;font-size:21px;line-height:1;letter-spacing:.12em;white-space:nowrap}
-.wj{font-size:12.5px;letter-spacing:.05em;color:var(--mu)}
-.wb{display:block;min-width:0}
-.wn{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
-.wd{display:block;margin-top:2px;font-size:14.5px;line-height:1.55;letter-spacing:.03em;color:var(--mu)}
-.code{display:block;margin-top:4px;font-family:ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;font-size:12.5px;line-height:1.6;color:var(--mu)}
-.code span{display:inline-block;white-space:nowrap;margin-right:1.4em}
-.wa{color:var(--red)}
-.wk .ic{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
-.wk:hover .wn{color:var(--red)}
-.wk:hover .ic{transform:translate(3px,-3px)}
-.cv{margin-top:16px}
-.cv label{display:block;font-size:14px;letter-spacing:.04em;color:var(--mu)}
-.cv input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:0 0 6px;border:0;border-bottom:1px solid var(--ink);border-radius:0;outline:0;background:transparent;color:var(--ink);caret-color:var(--red);font:inherit;font-size:clamp(22px,2.2vw,30px);line-height:1.4;letter-spacing:.06em}
-.cv input:focus-visible{border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red)}
-.cvo{display:flex;flex-wrap:wrap;row-gap:2px;margin-top:8px;min-height:1.5em;font-size:17px;line-height:1.5;letter-spacing:.04em}
-.sy{margin-right:.5em}
-.cvp{margin:0 .55em 0 -.4em}
-.jl{list-style:none;margin:16px 0 0;padding:0;border-bottom:1px solid var(--ln)}
-.jl li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-top:1px solid var(--ln);font-size:17px;letter-spacing:.05em}
-.jl code{font-family:ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;font-size:13.5px;color:var(--mu)}
-.jl code.hit{color:var(--red)}
-.mem{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:21px;line-height:1.3;letter-spacing:.12em}
-.mem li{display:flex;flex-direction:column;gap:2px}
-.mem span{font-size:12.5px;letter-spacing:.05em;color:var(--mu)}
-.was{margin:18px 0 0;font-size:16px;line-height:1.9;letter-spacing:.05em}
-.tbc{display:inline-block;margin-left:6px;padding:0 8px;border:1px dashed var(--mu);font-size:13.5px;line-height:1.7;color:var(--mu);white-space:nowrap}
-.mail{margin:10px 0 0;font-size:16px;line-height:1.9;letter-spacing:.05em}
-.mail a{letter-spacing:.01em;text-decoration-thickness:1px;text-underline-offset:4px}
-.mail a:hover{color:var(--red)}
-.marks{display:none}
-.js .marks{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column}
-.mark{appearance:none;margin:0;padding:12px 12px 12px 6px;border:0;border-right:2.6px solid var(--pale);border-radius:0;background:transparent;cursor:pointer;writing-mode:vertical-rl;font:inherit;font-size:15px;line-height:1;letter-spacing:.24em;color:var(--mu);transition:color .25s,border-color .25s}
-.mark:hover{color:var(--ink)}
-.mark.done{border-right-color:var(--red)}
-.mark.on{color:var(--red);border-right-color:var(--red)}
-.note{display:none}
-.js .note{display:block;position:absolute;right:var(--pad);bottom:18px;margin:0;font-size:13px;letter-spacing:.08em;color:var(--mu)}
-.all,.contact{padding:clamp(72px,9vw,128px) var(--pad) 0;max-width:1100px}
-.sh{margin:0 0 8px;display:flex;align-items:baseline;gap:16px;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.15;letter-spacing:.08em}
-.sh span{font-size:15px;letter-spacing:.06em;color:var(--mu)}
-.grp{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);column-gap:24px;margin-top:34px}
-.grp h3{margin:12px 0 0;display:flex;flex-direction:column;gap:6px;font-weight:400;font-size:26px;line-height:1;letter-spacing:.14em}
-.grp h3 span{font-size:13px;letter-spacing:.05em;color:var(--mu)}
-.grp .wl{margin-top:0}
-.more{margin:26px 0 0;font-size:16px;letter-spacing:.05em}
-.more a{text-decoration-thickness:1px;text-underline-offset:4px}
-.more a:hover{color:var(--red)}
-.bigmail{display:inline-block;margin-top:18px;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:clamp(26px,4.4vw,62px);line-height:1.1;letter-spacing:.01em;text-decoration:none}
-.bigmail:hover{color:var(--red);border-bottom-color:var(--red)}
-.cl{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:17px}
-.cl a{display:inline-flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--ln);text-decoration:none}
-.cl a:hover{color:var(--red);border-bottom-color:var(--red)}
-.cl .ic{color:var(--red)}
-.ft{margin-top:clamp(72px,9vw,128px);padding:34px var(--pad) 40px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:16px}
-.ft p{margin:0;font-size:18px;letter-spacing:.1em;line-height:1.5}
-.ft .en{font-size:14px;letter-spacing:.02em;color:var(--mu)}
-@media (max-width:760px){
-.bn{font-size:15px;letter-spacing:.06em;white-space:nowrap}
-.be,.hf{display:none}
-.hd{height:60px}
-.hd nav{font-size:15px}
-.js .hero{top:76px;right:0;padding:0 var(--pad);transform:none;max-width:none}
-.js .hero.off{transform:translateY(-20px)}
-.t2{font-size:11.6vw}
-.lede{display:none}
-.org{font-size:16px;letter-spacing:.1em}
-.hint{margin-top:16px}
-.js .panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:50svh;overflow:auto;padding:16px var(--pad) 20px;background:rgba(245,245,245,.97);border-top:1px solid var(--ln);transform:translateY(18px)}
-.js .panel.on{transform:none}
-.ph{font-size:34px}
-.ps{margin-top:8px;font-size:16px;line-height:1.75}
-.panel .wd,.panel .code,.cv label{display:none}
-.wl{margin-top:12px}
-.wk{grid-template-columns:5.6em minmax(0,1fr) auto;padding:9px 0}
-.ww{font-size:19px}
-.js .marks{right:auto;left:var(--pad);top:64px;transform:none;flex-direction:row}
-.mark{writing-mode:horizontal-tb;padding:8px 9px 9px 0;border-right:0;border-bottom:2.6px solid var(--pale);font-size:14px;letter-spacing:.14em}
-.mark.done,.mark.on{border-bottom-color:var(--red)}
-.js .hero{top:112px}
-.js .note{display:none}
-.lb .ln{font-size:15px}
-.near .lb .ln{font-size:17px}
-.grp{grid-template-columns:minmax(0,1fr)}
-.grp h3{flex-direction:row;align-items:baseline;gap:12px;margin:0 0 10px}
+/* Ku Mincho, cut down to the characters the page uses by `npm run font`. Two files make one family. The
+   second is the foundry's file and has nearly everything. The first holds only the Han characters that file
+   lacks, taken from the extended file; faces of one family are tried last-declared first, so a browser
+   fetches it only for a character the main file does not have. */
+@font-face {
+  font-family: KuMincho;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/km-page-ext.woff2') format('woff2');
+}
+@font-face {
+  font-family: KuMincho;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/km-page.woff2') format('woff2');
+}
+
+:root {
+  interpolate-size: allow-keywords;
+  --green: #17604b;
+  --blue: #2a5f8f;
+  --g: #f5f5f5;
+  --ink: #12151c;
+  --red: #c83422;
+  --mu: #5b6370;
+  --ln: #c4c8cd;
+  --pale: #e8bbb6;
+  --pad: clamp(20px, 3.9vw, 56px);
+  /* Ku Mincho, then 昭源宋體 (Chiron Sung HK, loaded from Google Fonts) for a character Ku Mincho lacks: the user
+     asked for it as the fallback in place of Noto Serif. What follows is only reached if neither file loads. */
+  --serif: KuMincho, 'Chiron Sung HK', 'I.Ming', '一點明體', 'Songti TC', 'PMingLiU', serif;
+  --halo:
+    0 0 6px #f5f5f5,
+    0 0 12px #f5f5f5,
+    0 0 18px #f5f5f5;
+}
+
+html {
+  --scrollbar-thumb: var(--ink);
+  --scrollbar-track: var(--g);
+  scroll-behavior: smooth;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--g);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size-adjust: from-font;
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden utility & keyboard skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: var(--pad);
+  z-index: 60;
+  padding: 6px 14px;
+  background: var(--g);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+#main-heading:focus,
+.stage:focus,
+.panel:focus,
+.all:focus,
+.contact:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+button,
+.marks,
+.mark,
+.labels,
+.lb,
+.play,
+.hint {
+  user-select: none;
+  -webkit-user-select: none;
+}
+a {
+  color: inherit;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+b {
+  font-weight: 400;
+  color: var(--red);
+}
+.ic,
+.logo {
+  display: block;
+  flex: none;
+}
+
+/* ---- Top Bar & Horizontal Chapter Water-Course Marks (Feathered Xuan-Paper Mist Skirt, Zero Hard Edge) ---- */
+.hd {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  isolation: isolate;
+  height: 70px;
+  box-sizing: border-box;
+  padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: transparent;
+}
+.hd::before {
+  content: '';
+  position: absolute;
+  inset: -24px -40px -18px -40px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 28% 40% at 18% 48%, var(--g) 12%, rgba(245, 245, 245, 0) 74%),
+    radial-gradient(ellipse 30% 42% at 48% 50%, var(--g) 14%, rgba(245, 245, 245, 0) 76%),
+    radial-gradient(ellipse 28% 40% at 80% 48%, var(--g) 12%, rgba(245, 245, 245, 0) 74%),
+    linear-gradient(
+      180deg,
+      var(--g) 0%,
+      var(--g) 54%,
+      rgba(245, 245, 245, 0.90) 66%,
+      rgba(245, 245, 245, 0.45) 80%,
+      rgba(245, 245, 245, 0) 96%
+    );
+  filter: blur(5px);
+}
+.hd a {
+  text-decoration: none;
+}
+.hd a:hover {
+  color: var(--red);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brand-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.bn {
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.be {
+  font-size: 11px;
+  letter-spacing: 0.015em;
+  color: var(--mu);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.river-marks {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 5px;
+  scroll-target-group: auto;
+}
+.mark {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 28px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--mu);
+  transition: color 0.25s;
+}
+.mark:hover,
+.mark.done {
+  color: var(--ink);
+}
+.mark.on,
+.nogl .mark:is(:target-current, .on) {
+  color: var(--red);
+}
+.prog-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--pale);
+}
+.prog-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--red);
+  scale: var(--prog, 0) 1;
+  transform-origin: left center;
+}
+
+.ext-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 20px);
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.ext-nav .ic-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  color: var(--ink);
+  translate: 0 0;
+  transition: color 0.2s ease, translate 0.2s ease;
+}
+.ext-nav .ic-link:hover {
+  color: var(--red);
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 -1px;
+  }
+}
+.ext-nav a.on {
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+/* ---- Pinned Ink-Wash Stage ---- */
+.stage {
+  scroll-margin-top: 84px;
+}
+.pin {
+  position: relative;
+}
+.scroll-spacer {
+  display: none;
+}
+.js:not(.nogl) .stage {
+  position: relative;
+  height: auto;
+}
+.js:not(.nogl) .scroll-spacer {
+  display: block;
+  height: 920vh;
+  pointer-events: none;
+}
+.js:not(.nogl) .pin {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--g);
+}
+.gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.gl-on .gl {
+  display: block;
+}
+/* Feathered Syun-paper ink-wash perimeter mask so the map dissolves organically into #F5F5F5 on all four edges */
+.js:not(.nogl) .gl {
+  --fade-b: clamp(74px, 10.5svh, 120px);
+  --fade-r: clamp(54px, 5.2vw, 92px);
+  --fade-l: clamp(30px, 3vw, 54px);
+  --fade-t: clamp(36px, 4.6svh, 60px);
+  mask-image:
+    linear-gradient(
+      to top,
+      transparent 0,
+      rgba(0, 0, 0, 0.09) calc(var(--fade-b) * 0.18),
+      rgba(0, 0, 0, 0.34) calc(var(--fade-b) * 0.40),
+      rgba(0, 0, 0, 0.68) calc(var(--fade-b) * 0.65),
+      rgba(0, 0, 0, 0.91) calc(var(--fade-b) * 0.85),
+      #000 var(--fade-b)
+    ),
+    linear-gradient(
+      to left,
+      transparent 0,
+      rgba(0, 0, 0, 0.10) calc(var(--fade-r) * 0.18),
+      rgba(0, 0, 0, 0.36) calc(var(--fade-r) * 0.40),
+      rgba(0, 0, 0, 0.70) calc(var(--fade-r) * 0.65),
+      rgba(0, 0, 0, 0.92) calc(var(--fade-r) * 0.85),
+      #000 var(--fade-r)
+    ),
+    linear-gradient(
+      to right,
+      transparent 0,
+      rgba(0, 0, 0, 0.25) calc(var(--fade-l) * 0.35),
+      rgba(0, 0, 0, 0.75) calc(var(--fade-l) * 0.72),
+      #000 var(--fade-l)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      rgba(0, 0, 0, 0.25) calc(var(--fade-t) * 0.35),
+      rgba(0, 0, 0, 0.75) calc(var(--fade-t) * 0.72),
+      #000 var(--fade-t)
+    ),
+    radial-gradient(ellipse 28% var(--fade-b) at 26% 100%, transparent 0%, rgba(0, 0, 0, 0.42) 48%, #000 100%),
+    radial-gradient(ellipse 32% calc(var(--fade-b) * 1.15) at 56% 100%, transparent 0%, rgba(0, 0, 0, 0.36) 45%, #000 100%),
+    radial-gradient(ellipse 26% var(--fade-b) at 84% 100%, transparent 0%, rgba(0, 0, 0, 0.42) 48%, #000 100%),
+    radial-gradient(ellipse var(--fade-r) 28% at 100% 38%, transparent 0%, rgba(0, 0, 0, 0.40) 46%, #000 100%),
+    radial-gradient(ellipse calc(var(--fade-r) * 1.12) 30% at 100% 66%, transparent 0%, rgba(0, 0, 0, 0.36) 44%, #000 100%);
+  mask-composite: intersect;
+}
+.flat {
+  display: none;
+}
+.nogl .flat {
+  display: block;
+  position: absolute;
+  left: min(500px, 40vw);
+  right: var(--pad);
+  top: 108px;
+  mask-image:
+    linear-gradient(to top, transparent 0, #000 40px),
+    linear-gradient(to left, transparent 0, #000 36px),
+    linear-gradient(to right, transparent 0, #000 28px),
+    linear-gradient(to bottom, transparent 0, #000 28px);
+  mask-composite: intersect;
+}
+.flat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--serif);
+}
+
+/* ---- Traditional Lingnan Scroll Cartouche Map Labels ("宣紙題籤輿圖標註" — High Contrast, Harmonious Gungbat Style) ---- */
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+.js:not(.nogl) .labels {
+  --lbl-fade-b: clamp(24px, 3.4svh, 42px);
+  --lbl-fade-x: clamp(20px, 2.2vw, 38px);
+  --lbl-fade-t: clamp(46px, 5.6svh, 66px);
+  mask-image:
+    linear-gradient(to top, transparent 0, rgba(0, 0, 0, 0.45) calc(var(--lbl-fade-b) * 0.45), #000 var(--lbl-fade-b)),
+    linear-gradient(to left, transparent 0, rgba(0, 0, 0, 0.45) calc(var(--lbl-fade-x) * 0.45), #000 var(--lbl-fade-x)),
+    linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.45) calc(var(--lbl-fade-x) * 0.45), #000 var(--lbl-fade-x)),
+    linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.45) calc(var(--lbl-fade-t) * 0.45), #000 var(--lbl-fade-t));
+  mask-composite: intersect;
+}
+.lb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 9px 3px 8px;
+  background: rgba(252, 250, 245, 0.93);
+  border: 1px solid rgba(18, 21, 28, 0.26);
+  border-left: 2.5px solid #1a202c;
+  border-radius: 2px;
+  box-shadow:
+    0 2px 7px rgba(18, 21, 28, 0.10),
+    0 0 0 1.5px rgba(245, 245, 245, 0.68);
+  opacity: 0;
+  cursor: default;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.lb:hover {
+  z-index: 30;
+  box-shadow:
+    0 4px 12px rgba(18, 21, 28, 0.16),
+    0 0 0 2px rgba(245, 245, 245, 0.88);
+}
+/* The names on the map are in Ku Mincho like everything else (the user: one typeface for the whole page).
+   Ku Mincho has one weight, so no name is set bold: a heavier weight would be smeared on by the browser.
+   The ranks are told apart by size, by the colour of the slip's edge and by its padding. They were in
+   Noto Serif HK at 600 and 700 before. */
+.lb .ln {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 16.5px;
+  line-height: 1.18;
+  letter-spacing: 0.10em;
+  color: #10141b;
+  white-space: nowrap;
+}
+/* Member Core Metropolises: Cinnabar Seal Slip ("朱欄素綾主城題籤") */
+.lb.mem-city {
+  padding: 4px 11px 4px 9px;
+  background: rgba(253, 250, 244, 0.96);
+  border: 1px solid rgba(200, 52, 34, 0.45);
+  border-left: 3.5px solid var(--red);
+  box-shadow:
+    0 2px 9px rgba(200, 52, 34, 0.11),
+    0 0 0 1.5px rgba(245, 245, 245, 0.78);
+}
+.lb.mem-city .ln {
+  font-size: 18.5px;
+  color: #0d1016;
+}
+.lb .lj {
+  display: block;
+  block-size: 0;
+  margin-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: #464f5d;
+  white-space: nowrap;
+  transition:
+    block-size 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.16s ease,
+    margin-bottom 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+.lb:hover .lj {
+  block-size: auto;
+  margin-bottom: 2px;
+  opacity: 1;
+}
+@supports not (interpolate-size: allow-keywords) {
+  .lb .lj {
+    block-size: auto;
+    max-height: 0;
+  }
+  .lb:hover .lj,
+  .lb.cu.on-hover .lj {
+    max-height: 20px;
+  }
+}
+.near .lb .ln {
+  font-size: 19px;
+}
+.near .lb.mem-city .ln {
+  font-size: 21px;
+}
+/* Rank 2 Corridor Cities: Indigo Water-Course Slip ("花青州邑題籤") */
+.lb.city-r2 {
+  border-color: rgba(42, 95, 143, 0.30);
+  border-left: 2.5px solid var(--blue);
+}
+.lb.city-r2 .ln {
+  font-size: 15.5px;
+  letter-spacing: 0.09em;
+}
+.near .lb.city-r2 .ln {
+  font-size: 17.5px;
+}
+/* Rank 3 Riverside County Towns: Compact Ink Slip ("淡墨縣埠小籤") */
+.lb.city-r3 {
+  padding: 2px 7px 2px 6px;
+  background: rgba(251, 249, 244, 0.89);
+  border-color: rgba(18, 21, 28, 0.20);
+  border-left: 2px solid #555e6c;
+}
+.lb.city-r3 .ln {
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
+  color: #1f2532;
+}
+.near .lb.city-r3 .ln {
+  font-size: 16px;
+}
+/* Cultural & Architectural Landmarks: Mineral-Jade Colophon Slip ("石綠名勝題跋籤" — Hidden by default, shown on 3D model hover) */
+.lb.cu {
+  background: rgba(243, 249, 246, 0.96);
+  border-color: rgba(23, 96, 75, 0.42);
+  border-left: 3px solid var(--green);
+}
+.lb.cu.on-hover {
+  z-index: 35;
+  box-shadow:
+    0 4px 14px rgba(18, 21, 28, 0.18),
+    0 0 0 2px rgba(245, 245, 245, 0.90);
+}
+.lb.cu.on-hover .lj {
+  block-size: auto;
+  margin-bottom: 2px;
+  opacity: 1;
+}
+.lb.cu .ln,
+.near .lb.cu .ln {
+  font-size: 15.5px;
+  letter-spacing: 0.10em;
+  color: #114c3a;
+}
+.near .lb.cu .ln {
+  font-size: 17px;
+}
+/* Rivers: Subtle Translucent Mist Tag ("水脈題字") */
+.lb.rv {
+  padding: 1.5px 7px;
+  background: rgba(245, 247, 249, 0.84);
+  border: 1px solid rgba(63, 124, 171, 0.24);
+  border-left-width: 1px;
+  box-shadow: 0 1px 4px rgba(18, 21, 28, 0.05);
+}
+.lb.rv .ln {
+  font-size: 13.5px;
+  letter-spacing: 0.20em;
+  color: #224d74;
+}
+/* Mountains & Five Ridges Northern Boundary: Mineral-Qinglü & Ngling Border Cartouches ("石青名山籤 · 五嶺界山籤") */
+.lb.pk {
+  padding: 2px 7.5px 2px 6.5px;
+  background: rgba(247, 248, 246, 0.90);
+  border: 1px solid rgba(36, 78, 92, 0.28);
+  border-left: 2px solid #285666;
+  box-shadow: 0 1px 5px rgba(18, 21, 28, 0.07);
+}
+.lb.pk .ln {
+  font-size: 13.5px;
+  letter-spacing: 0.16em;
+  color: #1b3d4a;
+}
+.lb.pk.pk-maj .ln {
+  font-size: 14px;
+}
+.lb.pk.ngling {
+  padding: 2.5px 9px 2.5px 8px;
+  background: rgba(250, 248, 243, 0.94);
+  border: 1px solid rgba(30, 58, 76, 0.36);
+  border-left: 3px solid #1e3a4c;
+  border-top: 1px solid rgba(200, 52, 34, 0.48);
+  box-shadow: 0 2px 7px rgba(18, 21, 28, 0.10);
+}
+.lb.pk.ngling .ln {
+  font-size: 14.5px;
+  letter-spacing: 0.18em;
+  color: #162b38;
+}
+.near .lb.pk.ngling .ln {
+  font-size: 16.5px;
+}
+
+/* ---- Borderless, Shadowless Editorial Typography on #F5F5F5 (Tighter width so map expands wider!) ---- */
+.hero {
+  position: relative;
+  z-index: 10;
+  padding: 120px var(--pad) 40px;
+  max-width: 480px;
+}
+.js:not(.nogl) .hero {
+  position: absolute;
+  isolation: isolate;
+  left: 0;
+  top: 53.5%;
+  width: min(31vw, 445px);
+  padding: 24px min(3vw, 38px) 24px var(--pad);
+  background: transparent;
+  transform: translateY(-50%);
+  transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 0.15s ease-out;
+  }
+}
+.js:not(.nogl) .hero::before {
+  content: '';
+  position: absolute;
+  inset: -76px -145px -76px -48px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 56% at 26% 36%, var(--g) 36%, rgba(245, 245, 245, 0) 76%),
+    radial-gradient(ellipse 70% 58% at 30% 64%, var(--g) 36%, rgba(245, 245, 245, 0) 76%),
+    radial-gradient(ellipse 62% 74% at 18% 50%, var(--g) 50%, rgba(245, 245, 245, 0.68) 66%, rgba(245, 245, 245, 0) 84%);
+  filter: blur(18px);
+}
+.js:not(.nogl) .hero.off {
+  opacity: 0;
+  transform: translateY(calc(-50% - 28px));
+  pointer-events: none;
+  @media (prefers-reduced-motion: reduce) {
+    transform: translateY(-50%);
+  }
+}
+
+.ttl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-weight: 400;
+}
+.t1 {
+  font-size: clamp(19px, 1.9vw, 28px);
+  line-height: 1;
+  letter-spacing: 0.34em;
+  color: var(--mu);
+}
+.t2 {
+  margin: 0.2em 0 0.16em;
+  font-size: clamp(42px, 5.4vw, 82px);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+}
+.t3 {
+  font-size: clamp(26px, 2.9vw, 44px);
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+  color: var(--red);
+}
+.org {
+  margin: clamp(22px, 2.6vw, 36px) 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+}
+.org span {
+  font-size: 0.84em;
+  letter-spacing: 0.04em;
+  color: var(--mu);
+}
+.lede {
+  margin: 14px 0 0;
+  max-width: 27em;
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: 0.06em;
+  text-wrap: pretty;
+}
+.hint {
+  margin: 24px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--mu);
+}
+.hint .ic {
+  color: var(--red);
+}
+
+/* ---- Alternating Left / Right Borderless Chapter Colophons ---- */
+.panel {
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  padding: 40px var(--pad);
+  max-width: 520px;
+  scroll-margin-top: 88px;
+}
+.js:not(.nogl) .panel {
+  position: absolute;
+  isolation: isolate;
+  top: 54%;
+  width: min(37vw, 500px);
+  max-width: none;
+  background: transparent;
+  opacity: 0;
+  transform: translateY(calc(-50% + 22px));
+  pointer-events: none;
+  transition: opacity 0.4s ease-out, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  @media (prefers-reduced-motion: reduce) {
+    transform: translateY(-50%);
+    transition: opacity 0.15s ease-out;
+  }
+}
+.js:not(.nogl) .panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(18px);
+}
+.js:not(.nogl) .panel.side-left {
+  left: 0;
+  right: auto;
+  padding: 24px min(3.8vw, 48px) 24px var(--pad);
+}
+.js:not(.nogl) .panel.side-left::before {
+  inset: -76px -145px -76px -48px;
+  background:
+    radial-gradient(ellipse 66% 56% at 26% 36%, var(--g) 36%, rgba(245, 245, 245, 0) 76%),
+    radial-gradient(ellipse 70% 58% at 30% 64%, var(--g) 36%, rgba(245, 245, 245, 0) 76%),
+    radial-gradient(ellipse 62% 74% at 18% 50%, var(--g) 50%, rgba(245, 245, 245, 0.68) 66%, rgba(245, 245, 245, 0) 84%);
+}
+.js:not(.nogl) .panel.side-right {
+  right: 0;
+  left: auto;
+  padding: 24px var(--pad) 24px min(3.8vw, 48px);
+}
+.js:not(.nogl) .panel.side-right::before {
+  inset: -76px -48px -76px -145px;
+  background:
+    radial-gradient(ellipse 66% 56% at 74% 36%, var(--g) 36%, rgba(245, 245, 245, 0) 76%),
+    radial-gradient(ellipse 70% 58% at 70% 64%, var(--g) 36%, rgba(245, 245, 245, 0) 76%),
+    radial-gradient(ellipse 62% 74% at 82% 50%, var(--g) 50%, rgba(245, 245, 245, 0.68) 66%, rgba(245, 245, 245, 0) 84%);
+}
+.js:not(.nogl) .panel.on {
+  opacity: 1;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+@media (min-width: 821px) {
+  /* Shot 3 ("梧州正中・西江走廊"): dock Chapter 2 panel into the open top-left inland corner so Guiping/Rongxian below & Wuzhou/Zhaoqing/Qingyuan/Shaoguan stay completely unobstructed */
+  .js:not(.nogl) .panel.pos-top-left {
+    left: 0;
+    right: auto;
+    top: clamp(114px, 13.5svh, 140px);
+    width: min(29vw, 500px);
+    max-width: 500px;
+    padding: 12px 26px 14px var(--pad);
+    background: transparent;
+    transform: translateY(-12px);
+  }
+  .js:not(.nogl) .panel.pos-top-left::before {
+    inset: -60px -145px -92px -48px;
+    background:
+      radial-gradient(ellipse 66% 56% at 26% 34%, var(--g) 38%, rgba(245, 245, 245, 0) 76%),
+      radial-gradient(ellipse 70% 58% at 30% 60%, var(--g) 34%, rgba(245, 245, 245, 0) 76%),
+      radial-gradient(ellipse 62% 72% at 18% 46%, var(--g) 50%, rgba(245, 245, 245, 0.68) 66%, rgba(245, 245, 245, 0) 84%);
+  }
+  .js:not(.nogl) .panel.pos-top-left.on {
+    transform: none;
+  }
+  .js:not(.nogl) .panel.pos-top-left .ph {
+    font-size: clamp(28px, 2.5vw, 38px);
+  }
+  .js:not(.nogl) .panel.pos-top-left .ps {
+    margin-top: 8px;
+    font-size: clamp(14.5px, 1.08vw, 16.5px);
+    line-height: 1.68;
+  }
+  .js:not(.nogl) .panel.pos-top-left .gt {
+    margin-top: 8px;
+  }
+  .js:not(.nogl) .panel.ch-ime.pos-top-left {
+    top: clamp(94px, 10.4svh, 110px);
+    width: min(27.5vw, 456px);
+    max-width: 456px;
+    padding: 8px 24px 12px var(--pad);
+  }
+  .js:not(.nogl) .panel.ch-ime.pos-top-left::before {
+    inset: -44px -118px -80px -48px;
+    background:
+      radial-gradient(ellipse 66% 48% at 26% 28%, var(--g) 44%, rgba(245, 245, 245, 0) 78%),
+      radial-gradient(ellipse 68% 52% at 28% 72%, var(--g) 48%, rgba(245, 245, 245, 0.72) 64%, rgba(245, 245, 245, 0) 82%),
+      radial-gradient(ellipse 64% 78% at 20% 50%, var(--g) 54%, rgba(245, 245, 245, 0.72) 66%, rgba(245, 245, 245, 0) 85%);
+  }
+  /* Chapter 4 ("語音數據集・珠三角與四邑近景"): dock panel into the open top-right corner so Kaiping/Taishan at bottom-left & HK/Macao/Shenzhen below stay completely unobstructed */
+  .js:not(.nogl) .panel.pos-top-right {
+    left: auto;
+    right: 0;
+    top: clamp(94px, 10.4svh, 110px);
+    bottom: auto;
+    width: min(26.5vw, 468px);
+    max-width: 468px;
+    padding: 8px var(--pad) 12px 24px;
+    background: transparent;
+    transform: translateY(-12px);
+  }
+  .js:not(.nogl) .panel.pos-top-right::before {
+    inset: -44px -48px -104px -170px;
+    background:
+      radial-gradient(ellipse 68% 54% at 72% 32%, var(--g) 42%, rgba(245, 245, 245, 0) 78%),
+      radial-gradient(ellipse 72% 62% at 66% 72%, var(--g) 52%, rgba(245, 245, 245, 0.72) 66%, rgba(245, 245, 245, 0) 84%),
+      radial-gradient(ellipse 66% 78% at 80% 52%, var(--g) 56%, rgba(245, 245, 245, 0.74) 68%, rgba(245, 245, 245, 0) 86%);
+  }
+  .js:not(.nogl) .panel.pos-top-right.on {
+    transform: none;
+  }
+  .js:not(.nogl) .panel.pos-top-right .ph {
+    font-size: clamp(28px, 2.5vw, 38px);
+  }
+  .js:not(.nogl) .panel.pos-top-right .ps {
+    margin-top: 8px;
+    font-size: clamp(14.5px, 1.08vw, 16.5px);
+    line-height: 1.68;
+  }
+  /* The works on a compact panel (輸入法, NLP 工具, 語音數據集 on a desktop): one work to a row, set like a
+     line of a table of contents. On the left the word for it with its Jyutping, which is the title; on the
+     right the name of the thing, which is the link, underlined and with the red arrow out; a dotted leader
+     between the two. They were two lines of plain text one over the other, two works abreast, and the user
+     could not tell the title from the link.
+     Where the title and the name do not fit on one line (a four-character word, a long name, a narrow
+     window) the link goes to a line of its own under the title, the leader running the whole way to it: the
+     row wraps as a whole and a name is never broken inside a word (.wp in Work.astro). */
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wl {
+    margin-top: 10px;
+    padding: 4px 0;
+    border-top: 1px solid var(--ln);
+    border-bottom: 1px solid var(--ln);
+  }
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 7px;
+    row-gap: 1px;
+    padding: 5px 0;
+    border-top: 0;
+  }
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .ww {
+    flex: none;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 16.5px;
+  }
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wj {
+    font-size: 12px;
+  }
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wb {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    min-width: 0;
+    padding-right: 25px; /* room for the arrow (18px) and a gap: the arrow takes none of its own (below) */
+  }
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wb::before {
+    content: '';
+    flex: 1;
+    min-width: 10px;
+    border-bottom: 1px dotted var(--mu);
+    opacity: 0.55;
+    translate: 0 -0.28em;
+  }
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wn {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: right;
+  }
+  /* The arrow takes no room in the row and is drawn back over the end of .wb: with a width of its own it
+     was the one thing left over when a line was full, and went to the next line alone. */
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wa {
+    flex: none;
+    display: flex;
+    justify-content: flex-end; /* in a box of no width, this lets the icon run out to the left, whatever its size */
+    inline-size: 0;
+    margin-left: -7px;
+    align-self: center;
+    font-size: 13px;
+  }
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wd,
+  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .code {
+    display: none;
+  }
+}
+
+.ph-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+/* Traditional Cinnabar Seal Stamp ("壓角／引首朱印") */
+.seal {
+  flex: none;
+  writing-mode: vertical-rl;
+  padding: 5px 4px;
+  border: 1.4px solid var(--red);
+  color: var(--red);
+  font-size: 13px;
+  line-height: 1.15;
+  letter-spacing: 0.18em;
+  margin-top: 6px;
+}
+.ph {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  font-weight: 400;
+  font-size: clamp(32px, 3.4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+}
+.pj {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--mu);
+}
+.reach {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: var(--green);
+  text-shadow: var(--halo);
+}
+.ps {
+  margin: 14px 0 0;
+  font-size: clamp(16.5px, 1.3vw, 19px);
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+  text-wrap: pretty;
+  text-shadow: var(--halo);
+}
+
+/* ---- Project List & Live Tools (Hairlines Only, Zero Boxes) ---- */
+.wl {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--ln);
+}
+.wk {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--ln);
+  text-decoration: none;
+}
+.ww {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.wj {
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--mu);
+}
+.wb {
+  display: block;
+  min-width: 0;
+}
+.wn {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+/* A name, or each of the two parts of a name in two scripts (Common Voice 粵語數據集), breaks as a whole. */
+.wp {
+  display: inline-block;
+}
+/* On the chapter panels the name is the link, and looks like one: the index at the end of the scroll keeps
+   its own setting. */
+.panel .wn,
+.panel .wn .wp {
+  /* .wp is an inline-block, and an underline does not pass into one: it is given its own */
+  text-decoration: underline;
+  text-decoration-color: var(--ln);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.panel .wk:hover .wn,
+.panel .wk:hover .wn .wp {
+  text-decoration-color: var(--red);
+}
+.wd {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--mu);
+}
+.code {
+  display: block;
+  margin-top: 4px;
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mu);
+}
+.code code {
+  display: inline-block;
+  font-family: inherit;
+  white-space: nowrap;
+  margin-right: 1.4em;
+}
+.wa {
+  color: var(--red);
+}
+.wk .ic {
+  translate: 0 0;
+  transition: translate 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.wk:hover .wn {
+  color: var(--red);
+}
+.wk:hover .ic {
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 3px -3px;
+  }
+}
+
+/* The picture on the 「NLP 工具」 panel: a screenshot of Google Translate turning English into Cantonese, with
+   Jyutping under the result. It is somebody else's interface, with its own white ground: the white has been
+   taken out of the file itself (public/img, an alpha channel), so that it lies on the paper and on the mist
+   like print and no white box stands on the page. `mix-blend-mode: multiply` was tried first and does not do
+   it: the panel is a stacking context of its own, and where its mist thins out the picture had nothing to
+   blend with and stood white over the mountains. It is held between two hairlines like the lists beside it. */
+.gt {
+  margin: 16px 0 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+}
+.gt img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* The picture runs to the edge of the panel, where the panel's own mist has thinned out and the mountains
+   show: a bank of mist of its own lies under it, wider than the picture and fading on every side. */
+.js:not(.nogl) .gt {
+  position: relative;
+}
+.js:not(.nogl) .gt::before {
+  content: '';
+  position: absolute;
+  inset: -10px -64px -10px -28px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--g) 64%, rgba(245, 245, 245, 0.7) 82%, rgba(245, 245, 245, 0) 100%);
+  filter: blur(9px);
+}
+
+/* ---- Jyutping IME Animated Typing Demo (`輸入法`) ---- */
+.panel-main {
+  min-width: 0;
+}
+.ime-aside {
+  min-width: 0;
+  margin-top: 16px;
+}
+.jt-demo {
+  display: block;
+  min-width: 0;
+  color: var(--ink);
+}
+.jt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--ln);
+}
+.jt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--mu);
+}
+.jt-kb-ic {
+  flex: none;
+  color: var(--red);
+}
+.jt-ctrls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.jt-ctrl-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 0 3px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--mu);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.jt-ctrl-btn:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.jt-ctrl-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.jt-ctrl-btn svg[hidden] {
+  display: none;
+}
+.jt-stage {
+  margin-top: 8px;
+  min-height: 54px;
+}
+.jt-row {
+  min-height: 27px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 18.5px;
+  line-height: 1.42;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.jt-preedit {
+  font-size: 14.5px;
+  line-height: 1.32;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--red);
+  padding-bottom: 1px;
+}
+.jt-preedit[hidden] {
+  display: none;
+}
+.jt-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.02em;
+  margin-left: 2px;
+  background: var(--red);
+  transform: translateY(0.14em);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: jt-blink 1.05s steps(2, jump-none) infinite;
+  }
+}
+.jt-demo[data-playing="false"] .jt-caret {
+  animation: none;
+  opacity: 0.72;
+}
+@keyframes jt-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.jt-cand {
+  margin-top: 6px;
+  padding: 4px 0;
+  min-height: 116px;
+  border-top: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+}
+.jt-cand-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  transition: opacity 0.14s ease;
+}
+.jt-cand.is-empty .jt-cand-list {
+  opacity: 0;
+  pointer-events: none;
+}
+.jt-cand-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 6px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.jt-cand-item[hidden] {
+  display: none;
+}
+.jt-cand-item.is-top {
+  border-left: 2px solid var(--red);
+  padding-left: 6px;
+  background: rgba(200, 52, 34, 0.075);
+}
+.jt-cand-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: none;
+}
+.jt-cand-num {
+  font-size: 12px;
+  color: var(--mu);
+  font-variant-numeric: tabular-nums;
+}
+.jt-cand-item.is-top .jt-cand-num {
+  color: var(--red);
+}
+.jt-cand-word {
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.jt-cand-reading {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--mu);
+}
+.jt-foot {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.jt-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.jt-step {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  padding: 0 1px 2px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--mu);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.jt-step:hover,
+.jt-step.on {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.jt-step:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.jt-kbd {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2rem;
+  min-block-size: 21px;
+  padding: 0 5px;
+  border: 1px solid var(--ln);
+  background: rgba(245, 245, 245, 0.72);
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink);
+  user-select: none;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.jt-kbd[data-commit="true"] {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(200, 52, 34, 0.075);
+}
+@media (pointer: coarse) {
+  .jt-ctrl-btn,
+  .jt-step {
+    min-block-size: 30px;
+  }
+}
+
+/* ---- Zhang Yuekai Voice Sample Hairline Player (`語音數據集`) ---- */
+.zg-sample {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ln);
+}
+/* The line 張悦楷 speaks in the sample. It stands without quotation marks (the user's word): what sets it
+   apart is its size, the wider setting and the red stroke down its left, the colour of the stem. Its two
+   phrases break as wholes, never inside one. */
+.zg-quote {
+  margin: 4px 0 0;
+  padding-left: 13px;
+  border-left: 2px solid var(--red);
+  font-size: clamp(19px, 1.5vw, 23px);
+  line-height: 1.42;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+.zg-quote span {
+  display: inline-block;
+}
+.zg-jp {
+  margin: 0;
+  padding: 3px 0 1px 13px;
+  border-left: 2px solid var(--red);
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: var(--mu);
+}
+.zg-audio {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.zg-audio[hidden],
+.zg-ui[hidden] {
+  display: none;
+}
+.zg-ui {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.zg-btn {
+  flex: none;
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  min-block-size: 32px;
+  min-inline-size: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+.zg-btn:hover,
+.zg-btn[data-playing='true'] {
+  color: var(--red);
+}
+.zg-btn:hover {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1.08);
+  }
+}
+.zg-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+.zg-ic-pause,
+.zg-btn[data-playing='true'] .zg-ic-play {
+  display: none;
+}
+.zg-btn[data-playing='true'] .zg-ic-pause {
+  display: block;
+}
+.zg-seek {
+  --zg-pct: 0%;
+  flex: 1;
+  min-width: 64px;
+  min-block-size: 28px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.zg-seek::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--red) var(--zg-pct), var(--ln) var(--zg-pct));
+}
+.zg-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--red);
+  transition: transform 0.15s ease;
+}
+.zg-seek:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+.zg-seek::-moz-range-track {
+  height: 2px;
+  border: 0;
+  background: var(--ln);
+}
+.zg-seek::-moz-range-progress {
+  height: 2px;
+  background: var(--red);
+}
+.zg-seek::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+.zg-time {
+  flex: none;
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--mu);
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (pointer: coarse) {
+  .zg-btn,
+  .zg-seek {
+    min-block-size: 36px;
+  }
+}
+
+.mem {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+}
+.mem li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mem span {
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--mu);
+}
+.was {
+  margin: 18px 0 0;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+  text-wrap: pretty;
+}
+.tbc {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 8px;
+  border: 1px dashed var(--mu);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--mu);
+  white-space: nowrap;
+}
+.mail {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+}
+.mail a {
+  letter-spacing: 0.01em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.mail a:hover {
+  color: var(--red);
+}
+
+/* ---- 「我想玩呢幅地圖！」: the reader takes the camera (scene/play.ts) ---- */
+.play {
+  display: none;
+}
+.js:not(.nogl) .play {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  position: absolute;
+  right: var(--pad);
+  bottom: 16px;
+  z-index: 11;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.38s ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 0.15s ease-out;
+  }
+}
+.js:not(.nogl) .play.on,
+.playing .play {
+  opacity: 1;
+  pointer-events: auto;
+}
+.play-btn {
+  appearance: none;
+  margin: 0;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-shadow: var(--halo);
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s;
+}
+.play-btn:hover,
+.playing .play-btn {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.play-btn:focus-visible {
+  outline: 1px solid var(--red);
+  outline-offset: 5px;
+}
+.play-back,
+.playing .play-go {
+  display: none;
+}
+.playing .play-back {
+  display: inline;
+}
+.play-keys {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--mu);
+  text-shadow: var(--halo);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.playing .play-keys {
+  opacity: 1;
+}
+.playing .gl {
+  cursor: grab;
+}
+.map-held,
+.map-held * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* ---- Finale: the index of projects in the left column (mirrors the opening `.hero` beside the whole map) & lower contact ---- */
+.all,
+.contact {
+  padding: clamp(72px, 9vw, 128px) var(--pad) 0;
+  max-width: min(1620px, calc(100vw - 2 * var(--pad)));
+  scroll-margin-top: 88px;
+}
+.contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+@media (min-width: 821px) {
+  /* The paper under a chapter panel is a bank of mist (煙雲留白), not a box: it thins out on every side,
+     so no edge shows where the panel lies over the sea wash. */
+  .js:not(.nogl) .panel.side-left:not(.pos-top-left),
+  .js:not(.nogl) .panel.side-right:not(.pos-top-left) {
+    background: none;
+  }
+  .js:not(.nogl) .panel.side-left:not(.pos-top-left)::before,
+  .js:not(.nogl) .panel.side-right:not(.pos-top-left)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 36px 72px 36px -60px;
+    background: var(--g);
+    box-shadow: 0 0 46px 42px var(--g);
+    pointer-events: none;
+  }
+  .js:not(.nogl) .panel.side-right:not(.pos-top-left)::before {
+    inset: 36px -60px 36px 72px;
+  }
+  .js:not(.nogl) .panel.pos-bottom-left::before {
+    inset: 34px 30px -60px -60px;
+  }
+}
+@media (min-width: 900px) {
+  /* Without WebGL the index is an ordinary section: the four chapters two by two. */
+  .nogl .idx {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 44px;
+    align-items: start;
+  }
+}
+.js:not(.nogl) .all {
+  position: relative;
+  isolation: isolate;
+  z-index: 12;
+  box-sizing: border-box;
+  margin-top: -85svh;
+  width: min(35vw, 480px);
+  max-width: 480px;
+  padding: 20px min(3vw, 38px) 16svh var(--pad);
+  scroll-margin-top: 124px;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.38s ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 0.15s ease-out;
+  }
+}
+.js:not(.nogl) .all::before {
+  content: '';
+  position: absolute;
+  inset: -84px -150px -64px -48px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 48% at 28% 28%, var(--g) 38%, rgba(245, 245, 245, 0) 78%),
+    radial-gradient(ellipse 70% 54% at 28% 66%, var(--g) 38%, rgba(245, 245, 245, 0) 78%),
+    radial-gradient(ellipse 62% 84% at 18% 50%, var(--g) 52%, rgba(245, 245, 245, 0.68) 66%, rgba(245, 245, 245, 0) 84%);
+  filter: blur(20px);
+}
+.js:not(.nogl) .all.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.js:not(.nogl) .all .sh {
+  font-size: clamp(28px, 2.7vw, 35px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+/* The heading of the index is a whole sentence (「我哋嘅成果全部開源」, nine characters), not a word: its
+   Jyutping goes under it and not beside it, and it is sized to stay on one line of the column (about
+   386px wide; at 35px with the letter-spacing the nine characters take 340px). Beside it, and at the
+   size a two-character heading had, it wrapped to three lines and the index no longer fitted one screen. */
+.all .sh {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.all .sh span {
+  font-size: 14px;
+}
+.js:not(.nogl) .all .wk {
+  grid-template-columns: 5.4em minmax(0, 1fr) auto;
+  padding: 9px 0;
+}
+.js:not(.nogl) .all .ww {
+  font-size: 18px;
+}
+.js:not(.nogl) .all .wn {
+  font-size: 16.5px;
+}
+.js:not(.nogl) .all .wd {
+  font-size: 13.5px;
+}
+.js:not(.nogl) .all .more {
+  margin-top: 20px;
+  font-size: 14.5px;
+}
+@media (min-width: 821px) {
+  /* A list that scrolls over the pinned map must outlast the overlap, or the map lets go before the end. */
+  .js:not(.nogl) .all:not(.idx-pin) {
+    min-height: 125svh;
+  }
+}
+
+/* ---- 卷尾項目索引: the works on the four panels, in the order of the river ----
+   Each chapter is a stop: the seal of its panel, its name, its works. This first block is the plain list
+   (a phone, no WebGL, or a window the index does not fit); `.idx-pin` below is the one-screen index. */
+.idx {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stop {
+  --gap: 30px;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  align-content: start;
+  padding-top: var(--gap);
+}
+.stop .seal {
+  margin: 0;
+}
+.stop h3 {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+}
+.st-en {
+  margin-inline-end: 0.3em;
+  letter-spacing: 0.04em;
+}
+.st-j {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--mu);
+}
+.stop .wl {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+}
+
+/* The one-screen index (the class is set by scene/ui.ts where the index fits the window). It stands still
+   beside the whole map for a dwell of scrolling; in that dwell the seals are stamped one by one. */
+.js:not(.nogl) .all.idx-pin {
+  margin-top: -100svh;
+  height: calc(100svh + 110svh);
+  padding: 0;
+}
+.js:not(.nogl) .all.idx-pin::before {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* nothing is stamped in turn, so there is less to stay for */
+  .js:not(.nogl) .all.idx-pin {
+    height: calc(100svh + 45svh);
+  }
+}
+.idx-pin .all-in {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100svh;
+  padding: clamp(92px, 12.4svh, 136px) min(2vw, 24px) 0 var(--pad);
+}
+/* The paper under the index is a bank of mist, as under the panels: no edge anywhere. */
+.idx-pin .all-in::before {
+  content: '';
+  position: absolute;
+  inset: -84px -150px -64px -48px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 48% at 28% 28%, var(--g) 38%, rgba(245, 245, 245, 0) 78%),
+    radial-gradient(ellipse 70% 54% at 28% 66%, var(--g) 38%, rgba(245, 245, 245, 0) 78%),
+    radial-gradient(ellipse 62% 84% at 18% 50%, var(--g) 52%, rgba(245, 245, 245, 0.68) 66%, rgba(245, 245, 245, 0) 84%);
+  filter: blur(20px);
+}
+.js:not(.nogl) .idx-pin .sh {
+  margin: 0;
+  font-size: clamp(24px, 3.6svh, 35px);
+  padding-bottom: clamp(8px, 1.3svh, 14px);
+}
+/* A short window (1366x768) has no room for the line of Jyutping under the heading: with it the index
+   was 15px too tall for one screen and fell back to the plain list. The rows give theirs up too. */
+@media (max-height: 820px) {
+  .idx-pin .sh span {
+    display: none;
+  }
+}
+.idx-pin .idx {
+  margin-top: clamp(8px, 1.5svh, 20px);
+}
+.idx-pin .stop {
+  --gap: clamp(8px, 1.9svh, 28px);
+  --seal-w: 26px;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  column-gap: 0;
+  align-items: start;
+  padding: 0 0 var(--gap);
+}
+/* The red stem runs down from seal to seal: pale until its seal is stamped, then drawn in. */
+.idx-pin .stop::before,
+.idx-pin .stop::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--seal-w) / 2 - 0.75px);
+  top: 8px;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--pale);
+}
+.idx-pin .stop::after {
+  background: var(--red);
+  transform-origin: 50% 0;
+  transition: scale 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.18s;
+}
+/* Past the last seal the river runs out to sea: the stroke runs dry. */
+.idx-pin .stop:last-child::before,
+.idx-pin .stop:last-child::after {
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+.idx-pin .stop .seal {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: var(--seal-w);
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  background: var(--g);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.idx-pin .stop h3 {
+  writing-mode: vertical-rl;
+  display: block;
+  margin: 0 clamp(10px, 1vw, 14px) 0 8px;
+  font-size: clamp(19px, 2.4svh, 25px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.idx-pin .st-j {
+  display: none;
+}
+.idx-pin .st-en {
+  /* three letters share one square, as short Latin does in vertical Chinese */
+  text-combine-upright: all;
+  margin: 0 0 0.16em;
+  letter-spacing: 0;
+}
+.idx-pin .stop:is(:hover, :focus-within) h3 {
+  color: var(--red);
+}
+.idx-pin .stop .wl {
+  grid-column: 3;
+  margin: 0;
+  border-bottom: 0;
+}
+.js:not(.nogl) .idx-pin .wk {
+  grid-template-columns: auto minmax(0, 1fr) auto; /* the word is always two characters */
+  column-gap: 9px;
+  align-items: first baseline;
+  padding: clamp(4px, 0.62svh, 9px) 0;
+}
+.idx-pin .wl li:first-child .wk {
+  border-top: 0;
+  padding-top: 0;
+}
+.js:not(.nogl) .idx-pin .ww {
+  font-size: clamp(17.5px, 2.2svh, 22px);
+  line-height: 1.2;
+}
+.idx-pin .wj,
+.idx-pin .code {
+  display: none;
+}
+.js:not(.nogl) .idx-pin .wn {
+  font-size: clamp(15.5px, 1.95svh, 19.5px);
+  line-height: 1.2;
+}
+.js:not(.nogl) .idx-pin .wd {
+  margin-top: 1px;
+  font-size: clamp(12.5px, 1.45svh, 14px);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+.idx-pin .wa {
+  align-self: center;
+}
+.js:not(.nogl) .idx-pin .more {
+  margin-top: 0;
+  padding-top: clamp(8px, 1.4svh, 14px);
+  border-top: 1px solid var(--ln);
+  font-size: clamp(12.5px, 1.5svh, 14.5px);
+  letter-spacing: 0.03em;
+}
+
+/* A seal not yet stamped is its own pale ghost; the stem below it is not yet drawn. */
+.inking .stop:not(.inked) .seal {
+  color: var(--pale);
+  border-color: var(--pale);
+}
+.inking .stop:not(.inked)::after {
+  scale: 1 0;
+  transition-duration: 0.2s;
+  transition-delay: 0s;
+}
+@keyframes stamp {
+  from {
+    scale: 1.34;
+    opacity: 0.25;
+  }
+  55% {
+    scale: 0.95;
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+  }
+}
+/* The parts of the index come in one after another when the camera has come back to the whole map. */
+.idx-pin :is(.sh, .stop, .more) {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.idx-pin.on :is(.sh, .stop, .more) {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.5s ease-out calc(var(--i, -1) * 80ms + 80ms),
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, -1) * 80ms + 80ms);
+}
+.idx-pin.on .more {
+  --i: 4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .on.inking .stop.inked .seal {
+    animation: stamp 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* the first is stamped as the index comes in, once it can be seen */
+  .on.inking .stop.inked:first-child .seal {
+    animation-delay: 0.26s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idx-pin :is(.sh, .stop, .more) {
+    translate: none;
+    transition: none;
+  }
+}
+.sh {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+}
+.sh span {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--mu);
+}
+.more {
+  margin: 26px 0 0;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+}
+.more a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.more a:hover {
+  color: var(--red);
+}
+.bigmail {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+  font-size: clamp(26px, 4.4vw, 62px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.bigmail:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.cl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 22px;
+  font-size: 17px;
+}
+.cl a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--ln);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.cl a:hover {
+  color: var(--red);
+  text-decoration-color: var(--red);
+}
+.cl .ic {
+  color: var(--red);
+}
+.ft {
+  margin-top: clamp(72px, 9vw, 128px);
+  padding: 34px var(--pad) 40px;
+  border-top: 1px solid var(--ln);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ft p {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+.ft .en {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--mu);
+}
+
+/* ---- Mobile Responsive ---- */
+@media (max-width: 820px) {
+  .bn {
+    font-size: 15px;
+    letter-spacing: 0.06em;
+  }
+  .be {
+    font-size: 9.5px;
+    white-space: normal;
+  }
+  .hd {
+    height: auto;
+    min-height: 58px;
+    padding: 8px var(--pad);
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .river-marks {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .mark {
+    padding: 4px 2px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .ext-nav {
+    font-size: 15px;
+  }
+  .js:not(.nogl) .hero {
+    top: 128px;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    padding: 0 var(--pad);
+    background: transparent;
+    transform: none;
+  }
+  .js:not(.nogl) .hero.off {
+    transform: translateY(-20px);
+  }
+  .nogl .flat {
+    position: static;
+    padding: 0 var(--pad) 24px;
+    mask-image: none;
+  }
+  .js:not(.nogl) .gl {
+    --fade-b: 48px;
+    --fade-r: 22px;
+    --fade-l: 22px;
+    --fade-t: 32px;
+  }
+  .t2 {
+    font-size: 11.2vw;
+  }
+  .lede {
+    display: none;
+  }
+  .org {
+    font-size: 16px;
+    letter-spacing: 0.1em;
+  }
+  .hint {
+    margin-top: 16px;
+  }
+  .js:not(.nogl) .panel,
+  .js:not(.nogl) .panel.side-left,
+  .js:not(.nogl) .panel.side-right {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-height: 50svh;
+    overflow: auto;
+    padding: 16px var(--pad) 20px;
+    background: rgba(245, 245, 245, 0.97);
+    border-top: 1px solid var(--ln);
+    transform: translateY(18px);
+  }
+  .js:not(.nogl) .panel.on {
+    transform: none;
+  }
+  .ph {
+    font-size: 32px;
+  }
+  .ps {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .panel .wd,
+  .panel .code {
+    display: none;
+  }
+  .wl {
+    margin-top: 12px;
+  }
+  .wk {
+    grid-template-columns: 5.6em minmax(0, 1fr) auto;
+    padding: 9px 0;
+  }
+  .ww {
+    font-size: 19px;
+  }
+  .js:not(.nogl) .play {
+    display: none;
+  }
+  .lb .ln {
+    font-size: 15px;
+  }
+  .near .lb .ln {
+    font-size: 17px;
+  }
+  .stop {
+    --gap: 24px;
+  }
+  .stop h3 {
+    font-size: 23px;
+  }
+  .js:not(.nogl) .all {
+    width: auto;
+    max-width: none;
+    margin-top: -36svh;
+    padding: 20px var(--pad) 10svh;
+    background: rgba(245, 245, 245, 0.96);
+    border-top: 1px solid var(--ln);
+  }
+  .js:not(.nogl) .hero::before,
+  .js:not(.nogl) .panel::before,
+  .js:not(.nogl) .all::before {
+    display: none;
+  }
 }
