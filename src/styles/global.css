@@ -866,7 +866,7 @@ b {
   .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wk {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: flex-end;
     column-gap: 7px;
     row-gap: 1px;
     padding: 5px 0;
@@ -874,9 +874,9 @@ b {
   }
   .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .ww {
     flex: none;
-    flex-direction: row;
-    align-items: baseline;
-    gap: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
     font-size: 16.5px;
   }
   .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wj {
