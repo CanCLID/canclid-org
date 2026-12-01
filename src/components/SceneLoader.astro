@@ -6,25 +6,17 @@ import type { PageMessages } from "../i18n/types";
 
 interface Props { locale: Locale; messages: PageMessages["loading"]; }
 const { locale, messages: t } = Astro.props;
-const cities = ["南寧", "梧州", "肇慶", "廣州", "香港"].map(name => CITY.find(city => city.n === name)!);
 // The same geographic river line as the scene, fitted into a small, north-up strip.
 const west = Math.min(...STEM.map(([lon]) => lon));
-// Hong Kong is east of the river mouth; include its actual position without extending the river to it.
-const east = Math.max(...STEM.map(([lon]) => lon), ...cities.map(city => city.lon));
+const east = Math.max(...STEM.map(([lon]) => lon));
 const north = Math.max(...STEM.map(([, lat]) => lat));
-// Reserve room to the east for Hong Kong's name, clear of the river even on a narrow screen.
-const scale = 440 / ((east - west) * 0.9205);
+const scale = 540 / ((east - west) * 0.9205);
 const point = (lon: number, lat: number) => [30 + (lon - west) * 0.9205 * scale, 42 + (north - lat) * scale];
 const river = STEM.map(([lon, lat], i) => `${i ? "L" : "M"}${point(lon, lat).map(v => v.toFixed(1)).join(",")}`).join(" ");
-const stops = cities.map(city => {
+const stops = ["南寧", "梧州", "肇慶"].map(name => {
+    const city = CITY.find(city => city.n === name)!;
     const [x, y] = point(city.lon, city.lat);
-    return {
-        x, y, name: city.n, label: locale === "en" ? city.en : city.n,
-        // Stagger Canton below Shiuhing; put both delta cities' names to the east of their marks.
-        labelX: city.n === "香港" || city.n === "廣州" ? x + 9 : x,
-        labelY: city.n === "廣州" ? y + 30 : city.n === "香港" ? y + 7 : y - 15,
-        anchor: city.n === "香港" || city.n === "廣州" ? "start" as const : "middle" as const,
-    };
+    return { x, y, label: locale === "en" ? city.en : city.n };
 });
 ---
 
@@ -50,10 +42,10 @@ const stops = cities.map(city => {
         <svg class="loading-river" viewBox="0 0 600 245" aria-hidden="true">
             <path class="loading-river-bed" d={river} />
             <path class="loading-river-ink" d={river} pathLength="1" />
-            {stops.map(({ x, y, name, label, labelX, labelY, anchor }) => (
-                <g data-city={name}>
+            {stops.map(({ x, y, label }) => (
+                <g>
                     <circle cx={x} cy={y} r="3" />
-                    <text x={labelX} y={labelY} text-anchor={anchor}>{label}</text>
+                    <text x={x} y={y - 15} text-anchor="middle">{label}</text>
                 </g>
             ))}
         </svg>
