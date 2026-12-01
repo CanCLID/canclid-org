@@ -60,6 +60,8 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
   let W = 0;
   let H = 0;
   let storyWidth = 0;
+  let openingEdge = 0;
+  let closingEdge = 0;
   let lastOx = NaN;
   let lastOy = NaN;
 
@@ -95,9 +97,9 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
       const vh = H || window.innerHeight || 900;
       const pad = Math.min(56, Math.max(20, vw * 0.039));
 
-      // Overview available canvas (right of `.hero` at opening, or right of `.all` at return-to-origin finale!)
-      const heroR = lerp(Math.min(vw * 0.31, 445), Math.min(vw * 0.34, 475), smooth(closing));
-      const availW = Math.max(400, vw - heroR - pad * 0.4);
+      // Interpolate the space beside the opening headline and the closing index.
+      const copyEdge = lerp(openingEdge, closingEdge, smooth(closing));
+      const availW = Math.max(400, vw - copyEdge - pad * 0.4);
       const mapAspect = availW / vh;
       const overviewScale = mapAspect < 1.38 ? (1.38 / mapAspect) * 0.98 : 1.0;
 
@@ -115,7 +117,7 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
       tmp.multiplyScalar(scaleFactor);
 
       const rightBias = lerp(0.505, 0.565, clamp((mapAspect - 1.32) / 0.40));
-      const overviewShift = 0.5 - (heroR + availW * rightBias) / vw;
+      const overviewShift = 0.5 - (copyEdge + availW * rightBias) / vw;
       const openCenterFrac = (panelEdge + chapAvailW * 0.50) / vw; // > 0.5 when panel is on left
       const exactPanelShift = Math.abs(0.5 - openCenterFrac);
       const chapterShift =
@@ -222,11 +224,22 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     }
   }
 
-  function setViewport(nextW: number, nextH: number, nextStoryWidth: number, indexTop?: number) {
-    phoneIndexTop = nextW <= PHONE_MAX_W ? indexTop : undefined;
+  function setViewport(nextW: number, nextH: number, layout: {
+    storyWidth: number;
+    heroWidth: number;
+    indexWidth: number;
+    indexTop?: number;
+  }) {
+    phoneIndexTop = nextW <= PHONE_MAX_W ? layout.indexTop : undefined;
     W = nextW;
     H = nextH;
-    storyWidth = nextStoryWidth;
+    storyWidth = layout.storyWidth;
+    // In the wide overview the westernmost city sits near the edge of the map.
+    // Reserve the padded column plus one place-name plate so 百色 clears the text at its own point.
+    const wideDesktop = smooth(clamp((storyWidth - 1440) / 160));
+    const plateRoom = 72;
+    openingEdge = lerp(Math.min(storyWidth * 0.31, 445), layout.heroWidth + plateRoom, wideDesktop);
+    closingEdge = lerp(Math.min(storyWidth * 0.34, 475), layout.indexWidth + plateRoom, wideDesktop);
     camera.aspect = W / H;
     lastOx = NaN;
     frameView();

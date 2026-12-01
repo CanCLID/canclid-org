@@ -299,7 +299,12 @@ async function startScene(gl: THREE.WebGLRenderer) {
       const indexTop = allSection && spacer ? allSection.offsetTop - spacer.offsetHeight : undefined;
       // The hero and chapter panels share equal outer margins on ultrawide screens.
       // Fit the story inside them while keeping the entire canvas available for drawing and picking.
-      scrollCam.setViewport(W, H, W - 2 * hero.offsetLeft, indexTop);
+      scrollCam.setViewport(W, H, {
+        storyWidth: W - 2 * hero.offsetLeft,
+        heroWidth: hero.offsetWidth,
+        indexWidth: allSection?.offsetWidth ?? hero.offsetWidth,
+        indexTop,
+      });
       play.setViewport(W, H);
       labelSys.setLabelViewport(W, H);
     }
