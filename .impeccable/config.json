@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-12-01T08:23:05.139Z",
+        "reason": "Agent review: .lb.cu and .lb.pk.ngling are intentional map cartouches for cultural landmarks and the Five Ridges, documented in adjacent CSS comments and present since commit 33cb6c89. Their colored edges identify geographic categories within the established ink-map design; preserve them during the camera and panel-position refinement."
+      }
+    ]
+  }
+}
