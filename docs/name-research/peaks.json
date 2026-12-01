@@ -1,0 +1,507 @@
+[
+  {
+    "n": "越城嶺",
+    "en": "Yüehchengling",
+    "sourceType": "historical",
+    "sourceTitle": "外務省情報部編《支那地名集成》（東京：日本外事協會，1936）",
+    "url": "https://dl.ndl.go.jp/pid/1229093/1/225",
+    "locator": "Printed p. 436; NDL frame 225; original entry and 1936 colophon visually checked.",
+    "original": "Yüehchengling",
+    "alternatives": [],
+    "referent": "The northeastern Kwangsi range north of Hingan (興安); not only its Maoer summit.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "Exact Latin-letter spelling is paired with the Chinese name on the scanned page. No evidence found that this spelling is Cantonese; retain the attested older form without inventing a Cantonese historical form.",
+    "searches": [
+      "\"Yueh-cheng\" mountains",
+      "越城嶺 historical English mountain range",
+      "支那地名集成 1936 NDL original scan"
+    ]
+  },
+  {
+    "n": "都龐嶺",
+    "en": "Tupangling",
+    "sourceType": "historical",
+    "sourceTitle": "外務省情報部編《支那地名集成》（東京：日本外事協會，1936）",
+    "url": "https://dl.ndl.go.jp/pid/1229093/1/202",
+    "locator": "Printed p. 390; NDL frame 202; original entry and 1936 colophon visually checked.",
+    "original": "Tupangling",
+    "alternatives": [],
+    "referent": "The Kwangsi–Hunan border range east of Kwanyang (灌陽); not only Jiucai peak.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "Exact Latin-letter spelling is paired with the Chinese name on the scanned page. No evidence found that this spelling is Cantonese; retain the attested older form without inventing a Cantonese historical form.",
+    "searches": [
+      "\"Tu-pang\" mountain",
+      "都龐嶺 historical English mountain range",
+      "支那地名集成 1936 NDL original scan"
+    ]
+  },
+  {
+    "n": "萌渚嶺",
+    "en": "Mengchuling",
+    "sourceType": "historical",
+    "sourceTitle": "外務省情報部編《支那地名集成》（東京：日本外事協會，1936）",
+    "url": "https://dl.ndl.go.jp/pid/1229093/1/104",
+    "locator": "Printed p. 194; NDL frame 104; original entry and 1936 colophon visually checked.",
+    "original": "Mengchuling",
+    "alternatives": [],
+    "referent": "The range northeast of Fuchuan (富川), on the Kwangsi–Hunan border.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "Exact Latin-letter spelling is paired with the Chinese name on the scanned page. No evidence found that this spelling is Cantonese; retain the attested older form without inventing a Cantonese historical form.",
+    "searches": [
+      "\"Meng-chu\" mountain",
+      "萌渚嶺 historical English mountain range",
+      "支那地名集成 1936 NDL original scan"
+    ]
+  },
+  {
+    "n": "騎田嶺",
+    "en": "Ketin Ridge",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"騎田\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "ke4 tin4",
+    "alternatives": [],
+    "referent": "The ridge/range south of Chenzhou, Hunan.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. A 1958 geography-book search transcription suggests Chitien, but the original PDF was inaccessible and no pre-1958 spelling was verified. The library returns ke4 tin4 both for 騎田 and for the full 騎田嶺 context. This default reading has not independently been established as the place-name pronunciation; retain low confidence for review.",
+    "searches": [
+      "\"Ch’i-t’ien\" mountains",
+      "\"Qitianling\" historical English name",
+      "\"Qitian\" mountains 1930 map",
+      "Wang A Simple Geography of China 1958 p143"
+    ]
+  },
+  {
+    "n": "大庾嶺",
+    "en": "Ta-yu-ling",
+    "sourceType": "official",
+    "sourceTitle": "K. Y. Lee, Some Rare-Element Mineral Deposits in Mainland China, U.S. Geological Survey Bulletin 1312-N (1970)",
+    "url": "https://pubs.usgs.gov/bul/1312n/report.pdf#page=19",
+    "locator": "Printed p. N15 (PDF19), Nan-ling Range / Regional Geology; original scan downloaded and visually checked.",
+    "original": "Ta-yu-ling",
+    "alternatives": [
+      "Ta-yü-ling — Getty TGN modern variant derived from NGA, not used as pre-1958 evidence"
+    ],
+    "referent": "The ridge/range on the Kwangtung–Kiangsi border; this label represents the range, not just Meiling Pass.",
+    "confidence": "high",
+    "rule": "Use an attested non-Pinyin form in an official geographical publication; do not claim that the 1970 source predates1958.",
+    "notes": "The passage expressly locates Ta-yu-ling among mountains in south Kiangsi and north Kwangtung, establishing the range referent. Earlier pass-only usages and the overly broad Tayuling/Bohea range were not used. No Cantonese-based historical range spelling was verified.",
+    "searches": [
+      "\"Ta-yu-ling\" China mountains",
+      "\"大庾嶺\" historical English name",
+      "site:geog.com.cn \"one of the Wu-ling\"",
+      "\"Ta-yu Ling\" mountains 1900",
+      "\"Ta-yu-ling\" \"NAN-LING RANGE\"",
+      "\"Rare-element mineral deposits\" \"Mainland China\" 1312"
+    ]
+  },
+  {
+    "n": "十萬大山",
+    "en": "Shep-man Shan",
+    "sourceType": "historical",
+    "sourceTitle": "G. E. Gerini, Researches on Ptolemy’s Geography of Eastern Asia (Further India and Indo-Malay Archipelago), 1909",
+    "url": "https://fliphtml5.com/flqg/keal/408/",
+    "locator": "Printed p. 376; digitized page 408, original image visually checked (National Library Board Singapore scan).",
+    "original": "Shep-man Shan [the original has a small diacritic over e, not resolved precisely in this scan]",
+    "alternatives": [
+      "Shih-wan Shan",
+      "Ten-myriads’ Peaks"
+    ],
+    "referent": "The range at the K’in-chau / Shang-sz chou / Tonkin border, explicitly paired with 十萬山; modern 十萬大山.",
+    "confidence": "medium",
+    "rule": "Prefer the source’s expressly identified Cantonese form over its Mandarin Shih-wan Shan.",
+    "notes": "The actual page reads Shep-man, not the electronic OCR’s Ship-man. Display drops the small accent over e, whose exact shape is not confidently resolved at the supplied scan resolution. The source’s speculation about Ptolemy is not adopted.",
+    "searches": [
+      "\"十万大山\" \"Shih\" mountains",
+      "\"Shih-wan\" mountains 1945",
+      "\"Ship-man Shan\" Gerini"
+    ]
+  },
+  {
+    "n": "大明山",
+    "en": "Daaiming Mountain",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"大明\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "daai6 ming4",
+    "alternatives": [],
+    "referent": "Daming mountain/range north of Nanning in Kwangsi, centred near 108.50E, 23.48N.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. Search hits for Ta-ming Shan did not establish this specific Kwangsi mountain; the Zhejiang mountain of the same Chinese name is excluded.",
+    "searches": [
+      "\"大明山\" \"Ta\" mountain Guangxi 1930",
+      "\"大明山\" \"Taming\"",
+      "\"Ta-ming Shan\" \"1935\"",
+      "\"大明山\" \"Ta-ming-shan\""
+    ]
+  },
+  {
+    "n": "六萬大山",
+    "en": "Lukmaan Mountains",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"六萬\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "luk6 maan6",
+    "alternatives": [],
+    "referent": "The Liuwan range west of Yulin, Kwangsi.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. Modern Liuwan Dashan entries did not supply verifiable historical spellings. Do not invent an English literal etymology from the Chinese characters.",
+    "searches": [
+      "\"六万大山\" English historical",
+      "\"Lu-wan\" \"mountains\"",
+      "\"六萬大山\" \"Liu\""
+    ]
+  },
+  {
+    "n": "大容山",
+    "en": "Daaijung Mountain",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"大容\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "daai6 jung4",
+    "alternatives": [],
+    "referent": "The mountain group north of Beiliu/Yulin, Kwangsi.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. A modern Ta-jung-shan alternate was found without an original historical citation and was not promoted to a historical name.",
+    "searches": [
+      "\"大容山\" English historical",
+      "\"Ta-jung\" mountain Kwangsi"
+    ]
+  },
+  {
+    "n": "大瑤山",
+    "en": "Daaijiu Mountains",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"大瑤\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "daai6 jiu4",
+    "alternatives": [
+      "Great Yao Mountains — promising 1956 indexed transcription, not yet original-page verified"
+    ],
+    "referent": "The Dayao range around Jinxiu, east of Liuzhou, Kwangsi.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. A search-index transcription of Theodore Shabad, China’s Changing Map (1956), p173, has Ta Yao Shan (Great Yao Mountains), but the original PDF returned403. CNTO currently names the national forest park Great Yao Mountain; the park is narrower than this range. Retain a clearly marked fallback until the 1956 range wording can be checked directly.",
+    "searches": [
+      "\"Ta Yao Shan\" \"1956\"",
+      "\"China's Changing Map\" \"Yao\"",
+      "\"Great Yao Mountains\" Shabad 173",
+      "\"大瑤山\" historical English"
+    ]
+  },
+  {
+    "n": "雲開大山",
+    "en": "Wanhoi Mountains",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"雲開\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "wan4 hoi1",
+    "alternatives": [],
+    "referent": "The Yunkai range near the Kwangtung–Kwangsi boundary.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. Library of Congress subject-authority variants Yün-k’ai-ta Mountains / Yün-k’ai ta-shan establish modern catalogue alternatives, not verified pre-1958 usage; no historical claim is made.",
+    "searches": [
+      "\"云开大山\" historical English",
+      "\"Yunkai\" mountains 1930",
+      "\"Yün-k’ai-ta Mountains\""
+    ]
+  },
+  {
+    "n": "雲霧山",
+    "en": "Wanmou Mountain",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"雲霧\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "wan4 mou6",
+    "alternatives": [],
+    "referent": "The Guangdong Yunwu mountain label near 111.60E, 22.42N in the existing map.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. Namesakes in Hunan and Sichuan were excluded. The existing map position was preserved; this record does not independently correct the plotted geography.",
+    "searches": [
+      "\"云雾山\" Guangdong historical English",
+      "\"Yunwu\" \"Yun-wu\" Guangdong"
+    ]
+  },
+  {
+    "n": "天露山",
+    "en": "Tinlou Mountain",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"天露\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "tin1 lou6",
+    "alternatives": [],
+    "referent": "The Tianlu peak on the Xinxing–Kaiping side of Guangdong, near 112.26E, 22.46N.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. Modern alternate Tin Lu Shan / Tit Lou Shan listings lacked original historical documentation. The generated name is explicitly provisional.",
+    "searches": [
+      "\"天露山\" English historical",
+      "\"Tianlu\" mountain 1930",
+      "\"Tin Lu Shan\""
+    ]
+  },
+  {
+    "n": "鼎湖山",
+    "en": "Ting Wu Shan",
+    "sourceType": "historical",
+    "sourceTitle": "H. J. Lam and W. W. Varossieau, Revision of the Sarcospermataceae, Blumea 3(1), 1938",
+    "url": "https://repository.naturalis.nl/pub/524479/BLUM1938003001017.pdf#page=14",
+    "locator": "Printed p.196 (PDF14), locality paragraph; original scan visually checked.",
+    "original": "Ting Wu (Hu) Shan",
+    "alternatives": [
+      "Ting Hu Shan"
+    ],
+    "referent": "Dinghushan near Zhaoqing, west of Canton; specimen localities at and behind the temple.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "Select Wu from the printed Wu (Hu) alternatives. The 1896 album caption transcribed by Historical Photographs of China also says Ting Wu Shan Monastery: https://www.hpcbristol.sjtu.edu.cn/visual/ca01-002 (archive transcription checked; physical album not inspected).",
+    "searches": [
+      "\"Ting Wu Shan\"",
+      "\"Ting Wu (Hu) Shan\""
+    ]
+  },
+  {
+    "n": "羚羊峽",
+    "en": "Ling Yung Hap",
+    "sourceType": "historical",
+    "sourceTitle": "N. B. Dennys, The Folk-lore of China (Hongkong,1876)",
+    "url": "https://archive.org/download/cu31924023266293/cu31924023266293.pdf#page=144",
+    "locator": "Printed p.128 (PDF144); original scan visually checked.",
+    "original": "Ling Yung Hap 羚羊峽",
+    "alternatives": [
+      "Shiu Hing Gap",
+      "Chamois Gap"
+    ],
+    "referent": "The gorge on the West River near Shiu Hing (Zhaoqing).",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "The source explicitly identifies the Chinese characters and contrasts Shiu Hing Gap with the more specific name. Hap already expresses the gorge generic in the historical name.",
+    "searches": [
+      "\"Ling Yung Hap\"",
+      "\"羚羊峽\" \"Ling Yang\""
+    ]
+  },
+  {
+    "n": "西樵山",
+    "en": "Sai-tsiu Hills",
+    "sourceType": "historical",
+    "sourceTitle": "B. C. Henry, Ling-Nam; or, Interior Views of Southern China (London: S. W. Partridge, 1886)",
+    "url": "https://archive.org/download/cu31924023225307/cu31924023225307.pdf#page=69",
+    "locator": "Printed p.65 (PDF69), excursion description; original scan visually checked.",
+    "original": "Sai-tsiu hills",
+    "alternatives": [
+      "Sai Tsiu hills — Kerr1904,p67"
+    ],
+    "referent": "The volcanic hill group west of Canton with 72 peaks and Tai-foh as its highest summit.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "The source identifies a hill group, matching 西樵山 rather than a single unrelated peak. Capitalize Hills for a map label.",
+    "searches": [
+      "\"Sai-tsiu\" hills",
+      "Kerr Guide Canton Sai Tsiu"
+    ]
+  },
+  {
+    "n": "丹霞山",
+    "en": "Tan Ha Hill",
+    "sourceType": "historical",
+    "sourceTitle": "John Glasgow Kerr, A Guide to the City and Suburbs of Canton (1904)",
+    "url": "https://static1.squarespace.com/static/5eb38e390317134fef4df566/t/64fa80f8bffcb50717f3894f/1694138623370/Kerr%2C%2BJohn%2BGlasgow%2C%2BA%2BGuide%2Bto%2Bthe%2BCity%2Band%2BSuburbs%2Bof%2BCanton%2B%281904%29.pdf#page=90",
+    "locator": "Printed p.82 (PDF90 in this linked copy); original scan visually checked by collaborating researcher.",
+    "original": "Tan Ha Hill (丹霞山)",
+    "alternatives": [
+      "Tan-ha Mountains",
+      "Red Cloud Mountain"
+    ],
+    "referent": "Danxia hill group northeast of Shaoguan.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "Chinese and English are paired directly. Henry1886,p238(PDF242), independently calls the group Tan-ha Mountains and the chapter Red Cloud Mountain; that scan was also checked.",
+    "searches": [
+      "\"Tan Ha Hill\"",
+      "\"Tan-ha Mountains\""
+    ]
+  },
+  {
+    "n": "九連山",
+    "en": "Kau-lin San",
+    "sourceType": "historical",
+    "sourceTitle": "J. L. Gressitt, Hispine Beetles, Lingnan Science Journal 23(1–2),1950",
+    "url": "https://divinity-adhoc.library.yale.edu/UnitedBoard/Lingnan_University/Box%20187/RG011-187-3307.pdf#page=156",
+    "locator": "Printed p.123 (right half of PDF156); original scan visually checked.",
+    "original": "Kau-lin San (Chiu-lin Shan)",
+    "alternatives": [
+      "Chiu-lin Shan"
+    ],
+    "referent": "The Jiulian mountain range; historical collecting locality at 700–900m in Lien-ping district, northern Kwangtung.",
+    "confidence": "high",
+    "rule": "Prefer the attested Cantonese-based Kau-lin over the source’s Chiu-lin alternative.",
+    "notes": "The modern specimen revision explicitly equates Kau-lin San with Jiulian Shan mts: Růžička et al.,Zootaxa4013(4),2015,p485,https://www.mapress.com/zt/article/download/zootaxa.4013.4.1/37487/38871#page=35. This is the range, not an assertion that the old collection coordinates equal the plotted summit.",
+    "searches": [
+      "\"Kau-lin San\"",
+      "\"Jiulian\" \"Kau-lin\""
+    ]
+  },
+  {
+    "n": "羅浮山",
+    "en": "Lo Fou Shan",
+    "sourceType": "historical",
+    "sourceTitle": "H. J. Lam and W. W. Varossieau, Revision of the Sarcospermataceae, Blumea 3(1), 1938",
+    "url": "https://repository.naturalis.nl/pub/524479/BLUM1938003001017.pdf#page=14",
+    "locator": "Printed p.196 (PDF14), locality paragraph below Ting Wu (Hu) Shan; original scan visually checked.",
+    "original": "Lo Fou Shan",
+    "alternatives": [
+      "Lo Fau Mountains — 1895 book-title review lead, scan not checked"
+    ],
+    "referent": "The Luofu mountain group by the East River, Pok-lo district, Guangdong.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "The printed locality includes Chong Shu Kwan, East River, and Pok-lo District, disambiguating the Guangdong mountain. Retain the exact 1938 form rather than substituting a reconstructed spelling.",
+    "searches": [
+      "\"Lo Fau Mountains\"",
+      "\"Lo Fou Shan\""
+    ]
+  },
+  {
+    "n": "白雲山",
+    "en": "White Cloud Hills",
+    "sourceType": "historical",
+    "sourceTitle": "B. C. Henry, Ling-Nam; or, Interior Views of Southern China (London: S. W. Partridge, 1886)",
+    "url": "https://archive.org/download/cu31924023225307/cu31924023225307.pdf#page=295",
+    "locator": "Printed p.291 (PDF295), chapter XV and first paragraph; original scan visually checked.",
+    "original": "White Cloud Hills",
+    "alternatives": [],
+    "referent": "The hill group immediately north/northeast of Canton; not other Baiyun mountains.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "The chapter begins with the hills visible from Canton and expressly situates the group near the city.",
+    "searches": [
+      "\"White Cloud Hills\" Canton Henry1886"
+    ]
+  },
+  {
+    "n": "五桂山",
+    "en": "Nggwai Mountain",
+    "sourceType": "jyutping",
+    "sourceTitle": "CanCLID to-jyutping 3.1.1; bounded historical-name search recorded below",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "getJyutpingText(\"五桂\"); remove tone digits and spaces, capitalize first letter, append English geographic generic.",
+    "original": "ng5 gwai3",
+    "alternatives": [],
+    "referent": "The Wugui mountain group in Zhongshan, near113.45E,22.40N.",
+    "confidence": "low",
+    "rule": "Issue #1 v3 fallback: generated toneless joined Jyutping after an unsuccessful bounded verification search.",
+    "notes": "Generated project display name, not claimed to be an attested historical English name. The Hong Kong official Black Hill (Ng Kwai Shan) is a different mountain and must not be applied here. No historical English name for the Zhongshan referent was verified.",
+    "searches": [
+      "\"五桂山\" English historical name",
+      "\"Ng Kwai\" \"Chungshan\"",
+      "\"五桂山\" Black Hill"
+    ]
+  },
+  {
+    "n": "大帽山",
+    "en": "Tai Mo Shan",
+    "sourceType": "official",
+    "sourceTitle": "Hong Kong Observatory, Tai Mo Shan weather radar: over24 years of long and meritorious service (30October2023)",
+    "url": "https://www.hko.gov.hk/en/Whats-New/108364/Tai-Mo-Shan-weather-radar-over-24-years-of-long-and-meritorious-service",
+    "locator": "Heading and first paragraph; official page checked.",
+    "original": "Tai Mo Shan",
+    "alternatives": [],
+    "referent": "Hong Kong’s highest peak.",
+    "confidence": "high",
+    "rule": "Retain established official Cantonese English place name.",
+    "notes": "The Observatory explicitly identifies Tai Mo Shan as the highest peak in Hong Kong.",
+    "searches": [
+      "\"Tai Mo Shan\" site:gov.hk"
+    ]
+  },
+  {
+    "n": "五指山",
+    "en": "Five-Finger Mountain",
+    "sourceType": "historical",
+    "sourceTitle": "B. C. Henry, Ling-Nam; or, Interior Views of Southern China (London: S. W. Partridge, 1886)",
+    "url": "https://archive.org/download/cu31924023225307/cu31924023225307.pdf#page=476",
+    "locator": "Printed p.472 (PDF476), Hainan journey; original scan visually checked.",
+    "original": "Five-Finger Mountain",
+    "alternatives": [],
+    "referent": "The five-peaked mountain in the interior of Hainan; not Wuzhishan city.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "The travel account concerns the Hainan interior and the mountain; preserve the compound and singular Mountain as printed.",
+    "searches": [
+      "\"Five-Finger Mountain\" Hainan Henry"
+    ]
+  },
+  {
+    "n": "嶺南",
+    "en": "Ling-Nam",
+    "sourceType": "historical",
+    "sourceTitle": "B. C. Henry, Ling-Nam; or, Interior Views of Southern China (London: S. W. Partridge, 1886)",
+    "url": "https://archive.org/download/cu31924023225307/cu31924023225307.pdf#page=7",
+    "locator": "Title page (PDF7), dated1886; original scan visually checked.",
+    "original": "LING-NAM",
+    "alternatives": [],
+    "referent": "The historical southern-China/Lingnan region used for the map’s cultural-geographic context.",
+    "confidence": "high",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "Title-case the original title; preserve its hyphen. The name refers to the region rather than any later university.",
+    "searches": [
+      "\"Ling-Nam\" Henry1886"
+    ]
+  },
+  {
+    "n": "五嶺",
+    "en": "Wu-ling",
+    "sourceType": "historical",
+    "sourceTitle": "Liang P’u et al., Notes on the Economic Geography of the Nanhsiung Basin,Kwangtung, Acta Geographica Sinica22(4),1956,pp353–372",
+    "url": "https://www.geog.com.cn/EN/volumn/volumn_2202.shtml",
+    "locator": "Publisher’s electronic English abstract, first sentence; issue dated15October1956. Printed scan not inspected.",
+    "original": "Wu-ling",
+    "alternatives": [
+      "Five Ridges — descriptive English alternative"
+    ],
+    "referent": "The collective five ridges including the Dayu ridge north of the Nanhsiung basin.",
+    "confidence": "medium",
+    "rule": "Retain a verified pre-1958 name; do not reconstruct historical romanization from modern Hanyu Pinyin.",
+    "notes": "The electronic abstract explicitly identifies Dayu as one of the Wu-ling. The Wu-ling letters are clear, while Dayu’s spelling in that same transcription is corrupted and is not reused. Five Ridges is also a descriptive English alternative in modern geography scholarship, but the cited 1956 wording is retained here.",
+    "searches": [
+      "site:geog.com.cn \"one of the Wu-ling\"",
+      "\"Five Ridges\" 1900 China",
+      "\"Five Ridges\" site:gov.cn"
+    ]
+  },
+  {
+    "n": "海南",
+    "en": "Hainan",
+    "sourceType": "historical",
+    "sourceTitle": "B. C. Henry, Ling-Nam; or, Interior Views of Southern China (London: S. W. Partridge, 1886)",
+    "url": "https://archive.org/download/cu31924023225307/cu31924023225307.pdf#page=7",
+    "locator": "Title page (PDF7), dated1886; original scan visually checked.",
+    "original": "ISLAND OF HAINAN",
+    "alternatives": [],
+    "referent": "Hainan island, rather than the modern province’s full administrative maritime extent.",
+    "confidence": "high",
+    "rule": "Issue #1 v3 rule: a name matching modern Pinyin is still allowed when independently attested before Pinyin.",
+    "notes": "The1886 title itself establishes Hainan before1958; no retroactive pinyin conversion is involved.",
+    "searches": [
+      "\"Hainan\" Henry1886 title"
+    ]
+  }
+]

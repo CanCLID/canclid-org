@@ -1,8 +1,11 @@
 // Single source of truth for SEO & GEO (Generative Engine Optimization) metadata and Schema.org JSON-LD.
 // Strictly uses verified facts from `src/data/projects.ts` — never invents unverified statistics, partners, or licences.
-import { shown, categories, github, huggingface, type Project } from './projects';
+import { shown, categories, github, huggingface, type Project, type Category } from './projects';
+import { englishName } from './english-names';
+import { getLocaleConfig, siteUrl, type Locale } from '../i18n/locales';
+import { en } from '../i18n/en';
 
-export const SITE_URL = 'https://canclid.org';
+export const SITE_URL = siteUrl;
 export const ORG_NAME_ZH = '粵語計算語言學基礎建設組';
 export const ORG_NAME_EN = 'Cantonese Computational Linguistics Infrastructure Development Workgroup';
 export const ORG_SHORT = 'CanCLID';
@@ -12,7 +15,56 @@ export const PAGE_TITLE = `${ORG_NAME_ZH} ${ORG_SHORT} — 粵拼詞庫字表、
 export const PAGE_DESC =
   '粵語計算語言學基礎建設組（CanCLID, Cantonese Computational Linguistics Infrastructure Development Workgroup）：現代粵語技術標準與開源基礎設施建設團隊，涵蓋粵拼自動標註（ToJyutping）、Rime 粵語輸入法、粵文語料篩選、張悦楷講古等開源語音數據集。';
 
+export const PAGE_TITLE_EN = 'CanCLID — Cantonese Tools, Jyutping, Input Methods & Speech Datasets';
+export const PAGE_DESC_EN =
+  'CanCLID (Cantonese Computational Linguistics Infrastructure Development Workgroup) builds modern Cantonese technology standards and open-source infrastructure, including ToJyutping annotations, Rime Cantonese input methods, Cantonese text filtering and speech datasets.';
+
+export function getPageMetadata(locale: Locale = 'yue') {
+  const config = getLocaleConfig(locale);
+  const english = locale === 'en';
+  return {
+    title: english ? PAGE_TITLE_EN : PAGE_TITLE,
+    description: english ? PAGE_DESC_EN : PAGE_DESC,
+    canonical: config.url,
+    ogLocale: config.ogLocale,
+    ogImage: `${SITE_URL}/${english ? 'og-en.png' : 'og.png'}`,
+    ogImageAlt: english
+      ? 'CanCLID — a river map with Jyutping tools, input methods, AI resources and speech datasets'
+      : `${ORG_NAME_ZH}（${ORG_SHORT}）— 西江與嶺南水墨長卷：粵拼詞庫字表、輸入法、AI 語料、語音數據集`,
+    twitterImageAlt: english
+      ? 'CanCLID — building modern Cantonese technology standards and infrastructure'
+      : `${ORG_NAME_ZH}（${ORG_SHORT}）— 現代粵語技術標準基礎設施建設團隊`,
+  };
+}
+
 export const MEMBER_CITIES = ['廣州', '香港', '南寧', '三藩市', '德累斯頓'] as const;
+
+// Use the same researched names as the map and visible page copy.
+export function getMemberCities(locale: Locale = 'yue'): readonly string[] {
+  return locale === 'yue' ? MEMBER_CITIES : MEMBER_CITIES.map(englishName);
+}
+
+// All callers use the same project identity; English is a display value, never a lookup key.
+export function getProjectContent(project: Project, locale: Locale) {
+  if (locale === 'yue') return { displayName: project.name, word: project.word, desc: project.desc };
+  const content = project.en;
+  if (!content || !content.displayName.trim() || !content.word.trim() || !content.desc.trim()) {
+    throw new Error(`Missing English project metadata: ${project.name}`);
+  }
+  return content;
+}
+
+export function getEnglishLinkLabel(link: NonNullable<Project['links']>[number]): string {
+  if (!link.enLabel?.trim()) throw new Error(`Missing English link label: ${link.url}`);
+  return link.enLabel;
+}
+
+export function getCategoryLabel(category: Category, locale: Locale): string {
+  if (locale === 'yue') return category;
+  const label = en.chapters.find((chapter) => chapter.cat === category)?.zh;
+  if (!label?.trim()) throw new Error(`Missing English chapter label: ${category}`);
+  return label;
+}
 
 export const CONTACT_LINKS: readonly [string, string][] = [
   ['GitHub', github],
@@ -33,14 +85,20 @@ const isSite = (p: Project) =>
 // Google's Dataset markup wants a summary of 50 to 5000 characters, and the one line a panel row has for a
 // project is shorter. These say only what the page and llms-full.txt already say; when the chapter's own
 // text changes (the hours, the characters), change them here too.
-const DATASET_SUMMARIES: [RegExp, string][] = [
+const DATASET_SUMMARIES: [RegExp, Record<Locale, string>][] = [
   [
     /\/zoengjyutgaai/,
-    '張悦楷八十年代電台講古嘅粵語語音數據集：188.25 個鐘錄音、2,903,094 個字，人手轉寫同校對，以 CC0 開源放出，用於粵語語音合成。',
+    {
+      yue: '張悦楷八十年代電台講古嘅粵語語音數據集：188.25 個鐘錄音、2,903,094 個字，人手轉寫同校對，以 CC0 開源放出，用於粵語語音合成。',
+      en: 'A Cantonese speech dataset of radio storytelling from the 1980s: 188.25 hours of recordings and 2,903,094 characters, manually transcribed and proofread, released under CC0 for Cantonese speech synthesis.',
+    },
   ],
   [
     /commonvoice\.mozilla\.org/,
-    'Mozilla Common Voice 嘅粵語（yue）部分：眾包錄製嘅開源粵語語音數據集，以 CC0-1.0 放出，用於粵語語音識別。',
+    {
+      yue: 'Mozilla Common Voice 嘅粵語（yue）部分：眾包錄製嘅開源粵語語音數據集，以 CC0-1.0 放出，用於粵語語音識別。',
+      en: 'The Cantonese (yue) part of Mozilla Common Voice: a crowdsourced, open-source Cantonese speech dataset, released under CC0-1.0 for Cantonese speech recognition.',
+    },
   ],
 ];
 
@@ -70,7 +128,8 @@ const VERIFIED_LANGS: Record<string, string | string[]> = {
 //    name of the thing, and structured data must say what the page says.
 //  - Where a project is listed in several places (`links`: two browser stores, PyPI and npm), those pages are
 //    its `sameAs`.
-function mapProjectSchema(p: Project, idx: number) {
+function mapProjectSchema(p: Project, idx: number, locale: Locale) {
+  const content = getProjectContent(p, locale);
   const orgRef = { '@id': `${SITE_URL}/#organization` };
   const licenseUrl = p.licence ? SPDX_LICENSE_URLS[p.licence] ?? p.licence : undefined;
   const item = (type: string, more: Record<string, unknown>) => ({
@@ -79,8 +138,8 @@ function mapProjectSchema(p: Project, idx: number) {
     item: {
       '@type': type,
       '@id': `${SITE_URL}/#project-${encodeURIComponent(p.name)}`,
-      name: p.name,
-      description: p.desc,
+      name: content.displayName,
+      description: content.desc,
       url: p.url,
       ...(p.links?.length ? { sameAs: p.links.map((l) => l.url).filter((u) => u !== p.url) } : {}),
       ...more,
@@ -91,9 +150,12 @@ function mapProjectSchema(p: Project, idx: number) {
 
   if (isDataset(p)) {
     const isMozilla = p.url.includes('commonvoice.mozilla.org');
-    const summary = DATASET_SUMMARIES.find(([at]) => at.test(p.url))?.[1];
+    const summary = DATASET_SUMMARIES.find(([at]) => at.test(p.url))?.[1][locale];
+    if (!summary || [...summary].length < 50 || [...summary].length > 5000) {
+      throw new Error(`Dataset summary must contain 50–5000 characters: ${p.name} (${locale})`);
+    }
     return item('Dataset', {
-      ...(summary ? { description: summary } : {}),
+      description: summary,
       inLanguage: 'yue',
       creator: isMozilla ? { '@type': 'Organization', name: 'Mozilla Common Voice' } : orgRef,
       ...(isMozilla ? { contributor: orgRef } : {}),
@@ -103,7 +165,7 @@ function mapProjectSchema(p: Project, idx: number) {
   if (isSite(p)) {
     const isGoogleTranslate = p.url.includes('translate.google.com');
     return item('WebSite', {
-      inLanguage: 'yue-Hant',
+      // The language of an external project has not been verified; the referring page cannot supply it.
       ...(isGoogleTranslate
         ? { publisher: { '@type': 'Organization', name: 'Google' }, contributor: orgRef }
         : { publisher: orgRef }),
@@ -118,15 +180,18 @@ function mapProjectSchema(p: Project, idx: number) {
   });
 }
 
-export function buildStructuredData() {
+export function buildStructuredData(locale: Locale = 'yue') {
+  const config = getLocaleConfig(locale);
+  const meta = getPageMetadata(locale);
+  const english = locale === 'en';
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'ResearchOrganization',
         '@id': `${SITE_URL}/#organization`,
-        name: ORG_NAME_ZH,
-        alternateName: [ORG_SHORT, ORG_NAME_EN],
+        name: english ? ORG_NAME_EN : ORG_NAME_ZH,
+        alternateName: [ORG_SHORT, english ? ORG_NAME_ZH : ORG_NAME_EN],
         url: `${SITE_URL}/`,
         // Google asks for a logo of 112px at least; the mark as a PNG (scripts/make-icons.mjs draws it from favicon.svg)
         logo: {
@@ -135,8 +200,8 @@ export function buildStructuredData() {
           width: 512,
           height: 512,
         },
-        image: `${SITE_URL}/og.png`,
-        description: PAGE_DESC,
+        image: meta.ogImage,
+        description: meta.description,
         email: CONTACT_EMAIL,
         sameAs: [
           github,
@@ -159,14 +224,20 @@ export function buildStructuredData() {
             alternateName: 'en',
           },
         ],
-        knowsAbout: [
+        knowsAbout: english ? [
+          'Cantonese Computational Linguistics',
+          'Jyutping Romanization',
+          'Cantonese Input Method Editors / Rime Cantonese',
+          'Cantonese Natural Language Processing',
+          'Cantonese Automatic Speech Recognition & Speech Corpora',
+        ] : [
           'Cantonese Computational Linguistics (粵語計算語言學)',
           'Jyutping Romanization (粵拼 / 粵語拼音)',
           'Cantonese Input Method Editors (粵語輸入法 / Rime Cantonese)',
           'Cantonese Natural Language Processing (粵語自然語言處理)',
           'Cantonese Automatic Speech Recognition & Speech Corpora (粵語語音識別與語音數據集)',
         ],
-        location: MEMBER_CITIES.map((city) => ({
+        location: getMemberCities(locale).map((city) => ({
           '@type': 'Place',
           name: city,
         })),
@@ -178,26 +249,29 @@ export function buildStructuredData() {
         name: `${ORG_NAME_ZH} · ${ORG_SHORT}`,
         alternateName: ORG_NAME_EN,
         description: PAGE_DESC,
-        inLanguage: 'yue-Hant',
+        inLanguage: ['yue-Hant', 'en'],
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       {
         '@type': 'CollectionPage',
-        '@id': `${SITE_URL}/#webpage`,
-        url: `${SITE_URL}/`,
-        name: PAGE_TITLE,
-        description: PAGE_DESC,
-        inLanguage: 'yue-Hant',
+        '@id': `${meta.canonical}#webpage`,
+        url: meta.canonical,
+        name: meta.title,
+        description: meta.description,
+        inLanguage: config.lang,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
-        mainEntity: { '@id': `${SITE_URL}/#projects` },
+        mainEntity: { '@id': `${meta.canonical}#projects` },
       },
       {
         '@type': 'ItemList',
-        '@id': `${SITE_URL}/#projects`,
-        name: `${ORG_NAME_ZH} 開源項目與數據集 (${categories.join(' · ')})`,
+        '@id': `${meta.canonical}#projects`,
+        url: `${meta.canonical}#all`,
+        name: english
+          ? `${ORG_SHORT} Open-source Projects & Datasets (${categories.map((cat) => getCategoryLabel(cat, locale)).join(' · ')})`
+          : `${ORG_NAME_ZH} 開源項目與數據集 (${categories.join(' · ')})`,
         numberOfItems: shown.length,
-        itemListElement: shown.map((p, idx) => mapProjectSchema(p, idx)),
+        itemListElement: shown.map((p, idx) => mapProjectSchema(p, idx, locale)),
       },
     ],
   };

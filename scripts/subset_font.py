@@ -16,8 +16,9 @@ Two source files, both in fonts-src/ (which is not in git):
                                    resolves; it holds only a space when nothing is needed from it)
 """
 import os
-import re
 import sys
+from html.parser import HTMLParser
+from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -32,6 +33,48 @@ BASIC = ' 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.,-/()@:
 # width variants nothing on the page asks for; leaving them out drops four hundred glyphs and a quarter
 # of the size.
 FEATURES = ['vert', 'vrt2', 'locl', 'ccmp', 'liga', 'calt', 'hwid']
+
+
+class PageText(HTMLParser):
+    """Read rendered characters, including labels later displayed by controls.
+
+    HTMLParser decodes entities such as &eacute; before collecting glyphs. Script
+    and style contents are not page text and must not inflate the subset.
+    """
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.excluded = 0
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style'):
+            self.excluded += 1
+        elif not self.excluded:
+            for name, value in attrs:
+                if value and (name.startswith('data-label-') or name in ('title', 'aria-label')):
+                    self.parts.append(value)
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style') and self.excluded:
+            self.excluded -= 1
+
+    def handle_data(self, data):
+        if not self.excluded:
+            self.parts.append(data)
+
+
+def built_characters(directory):
+    pages = sorted(Path(directory).rglob('*.html'))
+    if not pages:
+        sys.exit(f'No HTML pages in {directory}: run `npm run build` first.')
+    characters = set(BASIC)
+    for path in pages:
+        parser = PageText()
+        parser.feed(path.read_text(encoding='utf-8'))
+        characters.update(''.join(parser.parts))
+    print(f'Collecting characters from {len(pages)} built HTML pages.')
+    return sorted(characters)
 
 
 def is_han(ch):
@@ -56,9 +99,7 @@ def main():
         sys.exit('dist/index.html not found: run `npm run build` first.')
     if not os.path.exists(MAIN):
         sys.exit(f'{MAIN} not found: put the licensed Ku Mincho file there.')
-    html = open('dist/index.html', encoding='utf-8').read()
-    text = re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>', '', html)
-    page = sorted(set(text + BASIC))
+    page = built_characters('dist')
     os.makedirs('fonts-src', exist_ok=True)
     os.makedirs('public/fonts', exist_ok=True)
     open('fonts-src/page.txt', 'w', encoding='utf-8').write(''.join(page))

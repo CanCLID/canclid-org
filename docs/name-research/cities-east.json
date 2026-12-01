@@ -1,0 +1,656 @@
+[
+  {
+    "n": "增城",
+    "en": "Tsangsheng",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=59",
+    "locator": "Printed p.45, Canton District, middle column first entry; PDF p.59",
+    "original": "Tsangsheng. 增城",
+    "alternatives": [
+      "Ts'engch'eng (same entry parenthesis); Tsang-sheng (p.44)"
+    ],
+    "referent": "增城縣及增城地方；地圖標籤指今增城一帶",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描。用當時郵政機關採用嘅 Tsangsheng；Tsengshing 搜尋有線索，但未用未核實線索取代原刊。",
+    "searches": [
+      "\"Tsangshing\" 增城",
+      "\"Tsengshing\" 增城",
+      "1904 postal index Canton District pp.44–45 scan"
+    ]
+  },
+  {
+    "n": "惠州",
+    "en": "Waichow",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=59",
+    "locator": "Printed p.45, Canton District, right column Huichow-fu entry; PDF p.59",
+    "original": "Huichow-fu: 惠州府 (Waichow)",
+    "alternatives": [
+      "Huichow-fu (same entry)"
+    ],
+    "referent": "惠州府及府城；今惠州地名",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描。省略行政通名 -fu，採原刊明列嘅粵音別稱。",
+    "searches": [
+      "\"Waichow\" 惠州",
+      "1904 postal index Canton District p.45 scan"
+    ]
+  },
+  {
+    "n": "三水",
+    "en": "Samshui",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=58",
+    "locator": "Printed p.44, 26.- SAMSHUI DISTRICT and Sanshui-hs entry; PDF p.58",
+    "original": "SAMSHUI DISTRICT; Sanshui-hs. 三水縣 (SAMSHUI)",
+    "alternatives": [
+      "Sanshui-hs. (same entry)"
+    ],
+    "referent": "三水縣／三水郵區；今三水地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描；顯示名只將全大寫轉首字母大寫。",
+    "searches": [
+      "\"Samshui\" 三水",
+      "1904 postal index p.44 scan"
+    ]
+  },
+  {
+    "n": "佛山",
+    "en": "Fatshan",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=58",
+    "locator": "Printed p.44, Canton District, middle column near bottom; PDF p.58",
+    "original": "Fatshan. 佛山 (Foshan)",
+    "alternatives": [
+      "Foshan (same entry)"
+    ],
+    "referent": "佛山鎮及今佛山地名",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描。原刊同時列粵音同官話拼法，按預設用 Fatshan。",
+    "searches": [
+      "\"Fatshan\" 佛山",
+      "1904 postal index Canton District p.44 scan"
+    ]
+  },
+  {
+    "n": "順德",
+    "en": "Shuntak",
+    "sourceType": "historical",
+    "sourceTitle": "Chinese Maritime Customs, Lappa Trade Report for the Year 1915 (Macaudata electronic transcription)",
+    "url": "https://www.macaudata.mo/macaubook/ebook003/html/0005w016.htm",
+    "locator": "Section 4°, Chinese Goods, (a.) Exports; paragraph about raw silk",
+    "original": "Shuntak (順德) district",
+    "alternatives": [
+      "Shuntuck (Sun Yat-sen, The International Development of China, 1922, p.92: Shuntuck Creek / Branch)"
+    ],
+    "referent": "順德縣；今順德地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已讀原始海關報告嘅電子轉錄，未目視核對原刊頁。原文直接印出英文與中文對照；Shuntuck 另見 1922 原著嘅 Project Gutenberg 電子轉錄 https://www.gutenberg.org/files/45188/45188-h/45188-h.htm#Page_92 。",
+    "searches": [
+      "\"Shuntak\" \"postal\"",
+      "\"Shuntuck\" \"Sun Yat\"",
+      "\"Shuntak\" \"1915\"",
+      "Opened Lappa Trade Report 1915 electronic transcription"
+    ]
+  },
+  {
+    "n": "廣州",
+    "en": "Canton",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=58",
+    "locator": "Printed p.44; PDF p.58; 27. CANTON DISTRICT, Kuangchow-fu entry",
+    "original": "Kuangchow-fu. 廣州府 (CANTON)",
+    "alternatives": [
+      "Kuangchow-fu (same entry)"
+    ],
+    "referent": "廣州府城；地圖廣州點位",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。用用戶指定、原刊亦直接中英對照嘅 Canton；全大寫轉首字母大寫。",
+    "searches": [
+      "Canton 廣州 postal index 1904",
+      "1904 postal index p.44 scan"
+    ]
+  },
+  {
+    "n": "番禺",
+    "en": "Punyü",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=103",
+    "locator": "Printed pp.92 and 71; PDF pp.103 and 82; first entry on p.92 and Canton entry on p.71",
+    "original": "Canton (Punyü) 廣州 (p.92); 廣州（番禺）Canton (p.71)",
+    "alternatives": [
+      "P'ang-ü-hs. 番禺縣 (1904 postal index p.44)"
+    ],
+    "referent": "歷史番禺縣名；1940 電報局條目沿用廣州局別稱，唔係今市橋點位嘅證明",
+    "confidence": "medium",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對兩頁刊本掃描。拼法有一手證據，但來源嘅 Punyü 係廣州電報局別稱；地圖點位喺今番禺／市橋，用作延續縣名，唔主張舊局同今點位相同。須優先審閱此指涉差別。",
+    "searches": [
+      "\"Punyü\" \"postal\"",
+      "\"Punyü\" site:upload.wikimedia.org",
+      "\"番禺\" \"電報局名簿\"",
+      "1940 telegraph directory pp.71,92 scans"
+    ]
+  },
+  {
+    "n": "東莞",
+    "en": "Tungkun",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=58",
+    "locator": "Printed p.44, Canton District, left column Tungkuan-hs entry; PDF p.58",
+    "original": "Tungkuan-hs. 東莞縣 (Tungkun)",
+    "alternatives": [
+      "Tungkuan-hs. (same entry)"
+    ],
+    "referent": "東莞縣及今東莞地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描。另有 Lappa Trade Report 1915 電子轉錄直接寫 Tungkun (東莞)。",
+    "searches": [
+      "\"Tungkun\" \"postal\"",
+      "1904 postal index Canton District p.44 scan"
+    ]
+  },
+  {
+    "n": "深圳",
+    "en": "Shumchün",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=136",
+    "locator": "Printed p.125, right column; PDF p.136",
+    "original": "Shumchün 深圳",
+    "alternatives": [
+      "Sumchun. 深圳 (1904 postal index p.45)"
+    ],
+    "referent": "舊深圳墟／深圳電報局；今深圳市名稱沿用，但行政範圍同中心已擴展",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描；保留原刊 ü。地圖標示現代深圳概括位置，唔當係舊電報局精確位置。",
+    "searches": [
+      "\"Shumchun\" site:gov.hk",
+      "\"深圳\" \"電報局名簿\"",
+      "1904 postal index p.45 and 1940 telegraph directory p.125 scans"
+    ]
+  },
+  {
+    "n": "恩平",
+    "en": "Yanping",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=60",
+    "locator": "Printed p.46, Canton District continuation, right column first entry; PDF p.60",
+    "original": "Enp'ing-hs. 恩平縣 (Yanping)",
+    "alternatives": [
+      "Enp'ing-hs. (same entry)"
+    ],
+    "referent": "恩平縣；今恩平地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描；使用原刊括號明列嘅粵音別稱。",
+    "searches": [
+      "\"Sunning\" \"Hoiping\" \"Yanping\"",
+      "1904 postal index p.46 scan"
+    ]
+  },
+  {
+    "n": "開平",
+    "en": "Hoiping",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=60",
+    "locator": "Printed p.46, Canton District continuation, right column second entry; PDF p.60",
+    "original": "K'aip'ing-hs. 開平縣 (Hoiping)",
+    "alternatives": [
+      "K'aip'ing-hs. (same entry)"
+    ],
+    "referent": "開平縣名；今開平地方，唔等同舊縣城位置",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描。地圖用縣名沿用作城市名，唔主張現今中心同舊縣治係同一點。",
+    "searches": [
+      "\"Sunning\" \"Hoiping\" \"Yanping\"",
+      "1904 postal index p.46 scan"
+    ]
+  },
+  {
+    "n": "台山",
+    "en": "Toishan",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=21",
+    "locator": "Printed p.10, 台山 entry; PDF p.21",
+    "original": "台山 Toishan 廣東",
+    "alternatives": [
+      "Hsinning-hs. 新寧縣 (Sunning) (1904 postal index p.44, former county name)"
+    ],
+    "referent": "民國台山縣；今台山地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描。用已直接記錄台山今名嘅 Toishan，唔需要改用前身新寧。",
+    "searches": [
+      "\"Toishan\" \"1936\"",
+      "\"Toishan\" site:upload.wikimedia.org",
+      "1940 telegraph directory p.10 scan"
+    ]
+  },
+  {
+    "n": "鶴山",
+    "en": "Hokshan",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=60",
+    "locator": "Printed p.46, Canton District continuation, right column third entry; PDF p.60",
+    "original": "Hoshan-hs. 鶴山縣 (Hokshan)",
+    "alternatives": [
+      "Hoshan-hs. (same entry)"
+    ],
+    "referent": "鶴山縣名；今鶴山地方，唔等同古勞／沙坪等個別中心",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅粵音歷史拼法；保留原刊拼字。",
+    "notes": "已目視核對刊本掃描。另有 Lappa Trade Report 1915 電子轉錄直接寫 Hokshan (鶴山)。",
+    "searches": [
+      "\"Hokshan\" 鶴山 \"postal\"",
+      "1904 postal index p.46 scan"
+    ]
+  },
+  {
+    "n": "江門",
+    "en": "Kongmoon",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=58",
+    "locator": "Printed p.44; PDF p.58; Canton District, right column lower section",
+    "original": "Kongmoon. 江門 (Chiangmên)",
+    "alternatives": [
+      "Chiangmên (same entry)"
+    ],
+    "referent": "江門埠；今江門城區",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。同一條目有中文江門，直接確認指涉。",
+    "searches": [
+      "Kongmoon 江門 postal index",
+      "1904 postal index p.44 scan"
+    ]
+  },
+  {
+    "n": "中山",
+    "en": "Chungshan",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=16",
+    "locator": "Printed p.5; PDF p.16; 中山 entry",
+    "original": "中山（石岐） Chungshan 廣東",
+    "alternatives": [
+      "Heungshan 香山 (1904 postal index p.44, former county name); Chungshankong 中山港 (1940 p.5, different port)"
+    ],
+    "referent": "中山縣石岐電報局；今中山市石岐一帶",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。原刊已記改名後中山，毋須再改用前身 Heungshan；唔將中山港另條誤當中山市。",
+    "searches": [
+      "Chungshan 1940 telegraph",
+      "1940 telegraph directory p.5 scan"
+    ]
+  },
+  {
+    "n": "珠海",
+    "en": "Zyuhoi",
+    "sourceType": "jyutping",
+    "sourceTitle": "珠海市人大常委會：人大簡介；to-jyutping generated fallback",
+    "url": "https://www.zhrd.gov.cn/rdgk/rdjj/",
+    "locator": "人大簡介：1953 年建縣、1961 年恢復珠海縣及 1979 年建市段；generation checked 2026-11-30",
+    "original": "getJyutpingText(\"珠海\") = zyu1 hoi2 → Zyuhoi",
+    "alternatives": [
+      "Zhuhai (current Mandarin pinyin; not selected)"
+    ],
+    "referent": "1953 年新設珠海縣及後來珠海市；唔等同一個有單一舊名嘅古城",
+    "confidence": "high",
+    "rule": "預設 2、5：現代新設且冇單一前身，按當前名稱生成粵拼，去調數、去空格連寫、首字母大寫。",
+    "notes": "已讀官方沿革頁；Zyuhoi 係程式生成，唔係歷史文獻實證拼法。Issue 已直接列珠海作此預設例子。",
+    "searches": [
+      "珠海 1953 建縣 1979 珠海人大",
+      "Zhuhai historical name postal 1904",
+      "getJyutpingText(珠海)"
+    ]
+  },
+  {
+    "n": "澳門",
+    "en": "Macao",
+    "sourceType": "official",
+    "sourceTitle": "Macao SAR Government Portal",
+    "url": "https://www.gov.mo/en/",
+    "locator": "Page title and header: Macao SAR Government Portal; checked 2026-11-30",
+    "original": "Macao SAR Government Portal",
+    "alternatives": [
+      "Macau (institutional spelling, e.g. University of Macau on the same portal)"
+    ],
+    "referent": "澳門；今澳門特別行政區",
+    "confidence": "high",
+    "rule": "預設 1：沿用有葡萄牙歷史及當地政府現行英語實證嘅拼法。",
+    "notes": "已讀官方頁。另目視 1904 郵政索引 printed p.14 / PDF p.26，郵路敘述亦作 Macao；同現代官方寫法一致。",
+    "searches": [
+      "Macao official government English",
+      "1904 postal index Canton District p.14 scan"
+    ]
+  },
+  {
+    "n": "香港",
+    "en": "Hong Kong",
+    "sourceType": "official",
+    "sourceTitle": "Brand Hong Kong — Asia’s World City (HKSAR Government)",
+    "url": "https://www.brandhk.gov.hk/en/",
+    "locator": "Page title and official-site notice at top; checked 2026-11-30",
+    "original": "Hong Kong",
+    "alternatives": [
+      "Hongkong (1904 postal index, printed p.14)"
+    ],
+    "referent": "香港；今香港特別行政區",
+    "confidence": "high",
+    "rule": "預設 1：保留已確立嘅歷史及當地官方英文名。",
+    "notes": "已讀官方頁，並確認頂部聲明為香港特區政府官方網站；採現行分寫。1904 郵政原刊另作 Hongkong。",
+    "searches": [
+      "Hong Kong government official English",
+      "1904 postal index p.14 Hongkong"
+    ]
+  },
+  {
+    "n": "陽春",
+    "en": "Yeungchun",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=68",
+    "locator": "Printed p.57; PDF p.68; 陽春 entry",
+    "original": "陽春 Yeungchun 廣東",
+    "alternatives": [],
+    "referent": "陽春縣及今陽春地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。原刊有直接中英對照。",
+    "searches": [
+      "Yeungchun 陽春 telegraph 1940",
+      "1940 telegraph directory p.57 scan"
+    ]
+  },
+  {
+    "n": "陽江",
+    "en": "Yeungkong",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=68",
+    "locator": "Printed p.57; PDF p.68; 陽江 entry",
+    "original": "陽江 Yeungkong 廣東",
+    "alternatives": [
+      "Yangchiang-t’ing (1904 postal index p.45, paired with Yeungkong)"
+    ],
+    "referent": "陽江縣及今陽江地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。1904 郵政索引 printed p.45 亦將陽江廳對照 Yeungkong。",
+    "searches": [
+      "Yeungkong 陽江 postal telegraph",
+      "1940 telegraph directory p.57 scan",
+      "1904 postal index p.45 scan"
+    ]
+  },
+  {
+    "n": "信宜",
+    "en": "Sunyi",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=44",
+    "locator": "Printed p.33; PDF p.44; 信宜 entry",
+    "original": "信宜 Sunyi 廣東",
+    "alternatives": [
+      "Shun-i (1904 postal index p.46, Hsinyi-hs 信宜縣)"
+    ],
+    "referent": "信宜縣及今信宜地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。兩期官署拼法不同，採較後 1940 年直接中英對照；保留 1904 異文。",
+    "searches": [
+      "Sunyi 信宜 telegraph",
+      "1940 telegraph directory p.33 scan",
+      "1904 postal index p.46 scan"
+    ]
+  },
+  {
+    "n": "高州",
+    "en": "Kochow",
+    "sourceType": "historical",
+    "sourceTitle": "National Geographic Society, Index to Map of China (1945), USSBS preserved copy",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/NDL4011018_China%2C_1945._Report_No._37-a%2833%29%2C_USSBS_Index_Section_6.pdf#page=10",
+    "locator": "Printed p.16, last column lower section; PDF p.10",
+    "original": "Kochow = Mowming",
+    "alternatives": [
+      "Kaochow-fu 高州府 (1904 postal index p.46); Mowming 茂名（高州） (1940 telegraph directory p.38)"
+    ],
+    "referent": "舊高州府城、舊茂名縣城；即今高州城，唔係現今茂名市中心",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對 1945 索引掃描；亦目視 1940 電報名簿 printed p.38 / PDF p.49 明列茂名（高州）Mowming，建立兩名指涉。1945 來源係地圖索引，唔係中文雙語名簿。",
+    "searches": [
+      "Kochow Mowming 1945 map China index",
+      "1945 National Geographic map index p.16 scan",
+      "1940 telegraph directory 茂名 高州 p.38 scan"
+    ]
+  },
+  {
+    "n": "茂名",
+    "en": "Mauming",
+    "sourceType": "jyutping",
+    "sourceTitle": "王雄飛（茂名市市長）：從「南方油城」到「濱海綠城」；to-jyutping generated fallback",
+    "url": "https://www.citieschina.org.cn/show/id/a1705893800565.html",
+    "locator": "構築「兩軸—兩個圈層」城市新格局 first paragraph; generation checked 2026-11-30",
+    "original": "getJyutpingText(\"茂名\") = mau6 ming4 → Mauming",
+    "alternatives": [
+      "Mowming 茂名（高州） (1940 telegraph directory p.38; historical county seat, different location)"
+    ],
+    "referent": "1959 年建立嘅茂名石油工業城市；地圖 110.92°E 21.66°N，唔係舊茂名縣治高州",
+    "confidence": "medium",
+    "rule": "預設 2、5：現代新城市同舊縣治指涉唔同；未有可安全沿用嘅舊城名，用當前名稱程式生成粵拼。",
+    "notes": "已讀市長署名文嘅官方協會轉載，載 1959 年建市。已目視 1940 名簿 p.38 及 1945 地圖索引 p.16：Mowming 明指高州，故唔移植到現今茂名點位。Mauming 係生成後備，唔聲稱古拼法；此指涉判斷列為優先審閱。",
+    "searches": [
+      "Mowming Maoming Kochow historical postal",
+      "1940 telegraph directory 茂名 高州 p.38 scan",
+      "茂名 1959 建市 王雄飞 南方油城",
+      "getJyutpingText(茂名)"
+    ]
+  },
+  {
+    "n": "化州",
+    "en": "Fachow",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=60",
+    "locator": "Printed p.46; PDF p.60; 30. PAKHOI DISTRICT, Huachow entry",
+    "original": "Huachow. 化州 (Fachow)",
+    "alternatives": [
+      "Fahsien 化縣（化州） (1940 telegraph directory p.6)"
+    ],
+    "referent": "化州州城及今化州地方",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。採直接對應化州嘅 Fachow；1940 名簿化州另轉見 Fahsien（化縣），屬後來縣名拼法。",
+    "searches": [
+      "Fachow 化州 postal 1904",
+      "1904 postal index p.46 scan",
+      "1940 telegraph directory p.6 scan"
+    ]
+  },
+  {
+    "n": "吳川",
+    "en": "Ngchun",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903 (Shanghai, 1904)",
+    "url": "https://archive.org/download/indextopostalwor00chin/indextopostalwor00chin.pdf#page=59",
+    "locator": "Printed p.45; PDF p.59; Canton District, right column lower section, Wuch’uan-hs entry",
+    "original": "Wuch’uan-hs. 吳川縣 (Ngchun)",
+    "alternatives": [
+      "Wuch’uan-hs (same entry); Muiluk 梅菉 (1904 p.46, a different settlement)"
+    ],
+    "referent": "吳川縣名；今吳川城市沿用縣名，地圖點位近梅菉，唔係舊吳川縣城",
+    "confidence": "medium",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。保留原刊 Ngchun，唔加原刊冇嘅 ü。來源證實縣名，未證明舊縣城同現今點位相同；此指涉差別列為優先審閱。",
+    "searches": [
+      "Ngchun 吳川 postal 1904",
+      "1904 postal index p.45 scan",
+      "1904 postal index p.14 Canton Ngchun route"
+    ]
+  },
+  {
+    "n": "廉江",
+    "en": "Limkong",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=70",
+    "locator": "Printed p.59; PDF p.70; 廉江 entry",
+    "original": "廉江（石城） Limkong 廣東",
+    "alternatives": [
+      "Shihch’êng-hs 石城縣 (Shekch’êng) (1904 postal index p.46, former name)"
+    ],
+    "referent": "廉江縣石城；今廉江城區",
+    "confidence": "high",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視核對原刊掃描。1940 已直接記廉江，採 Limkong，唔需要退回舊縣名石城。",
+    "searches": [
+      "Limkong 廉江 1940",
+      "1940 telegraph directory p.59 scan",
+      "1904 postal index p.46 Shihcheng scan"
+    ]
+  },
+  {
+    "n": "湛江",
+    "en": "Kouang-Tchéou-Wan",
+    "sourceType": "historical",
+    "sourceTitle": "Service géographique de l’Indochine, Carte du territoire de Kouang-Tchéou-Wan (Hanoi, 1936–1939), BnF catalogue",
+    "url": "https://catalogue.bnf.fr/ark:/12148/cb40708526p",
+    "locator": "BnF title and publication fields; map surveyed 1900, revised 1935, issued 1936–1939",
+    "original": "Carte du territoire de Kouang-Tchéou-Wan",
+    "alternatives": [],
+    "referent": "法屬廣州灣租借地嘅歷史名；包括今湛江核心地區，唔等同現今湛江市全境",
+    "confidence": "medium",
+    "rule": "用戶明示例：湛江沿用 Kouang-Tchéou-Wan；保留法語拼法、連字號及重音。",
+    "notes": "已讀 BnF 館藏目錄，核實歷史地圖題名，未目視地圖原件。此拼法係原地圖題名中嘅疆域名；應明示歷史指涉而唔將今日行政範圍混同。",
+    "searches": [
+      "Kouang-Tchéou-Wan BnF carte territoire 1935",
+      "catalogue BnF cb40708526p"
+    ]
+  },
+  {
+    "n": "儋州",
+    "en": "Tamchow",
+    "sourceType": "historical",
+    "sourceTitle": "The China Year Book 1912",
+    "url": "https://archive.org/details/china-year-book-1912/page/n95/mode/1up",
+    "locator": "Printed p.56; PDF p.96 / IA leaf n95; item 3, Niutsongling mines",
+    "original": "near Nodoa (Tamchow department of Hainan)",
+    "alternatives": [
+      "Tanchow 儋州 (1904 postal index p.46); Tamchou (Public Health Reports, 1909-04-16 p.506 and 1909-06-11 p.841)"
+    ],
+    "referent": "海南儋州舊州名；今儋州地方，唔代表今那大市區或全部行政疆域",
+    "confidence": "medium",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已目視 1912 原刊，清楚印 Tamchow，海南州級單位兼那大附近礦場嘅上下文支持指涉儋州；另以 1904 郵政索引 p.46 嘅 Tanchow 儋州作中文對照。1912 本頁本身冇漢字，故標 medium。CDC 兩期原刊都係 Tamchou（u），部分網頁提取誤作 Tamchow，保留異文而唔誤抄。",
+    "searches": [
+      "Tanchow 儋州 postal index 1904",
+      "Tamchow Hainan Public Health Reports 1909",
+      "Tamchow Nodoa China Year Book 1912",
+      "1904 postal index p.46 scan",
+      "1912 China Year Book p.56 scan",
+      "1909 Public Health Reports pp.506,841 scans"
+    ]
+  },
+  {
+    "n": "海防",
+    "en": "Haiphong",
+    "sourceType": "historical",
+    "sourceTitle": "The China Year Book 1912",
+    "url": "https://archive.org/details/china-year-book-1912/page/n95/mode/1up",
+    "locator": "Printed p.56; PDF p.96 / IA leaf n95; first paragraph",
+    "original": "Haiphong in January, 1911",
+    "alternatives": [
+      "Hai Phong (current city portal heading); Haiphong (current portal climate paragraph)"
+    ],
+    "referent": "越南東京地方海防港及今海防城",
+    "confidence": "high",
+    "rule": "預設 1：保留有歷史實證、依當地地名而非中文拼音嘅英文名。",
+    "notes": "已目視 1912 原刊掃描，記一座礦用高爐於 1911 年運抵 Haiphong。另已讀 1911 Encyclopaedia Britannica「Hainan」電子轉錄，明寫 Haiphong in Tongking；今海防市官方英文介紹頁亦用 Haiphong：https://en.haiphong.gov.vn/about-hai-phong ，Climate 段。",
+    "searches": [
+      "Haiphong 1911 Hainan Encyclopaedia Britannica",
+      "Haiphong site:haiphong.gov.vn English",
+      "1912 China Year Book p.56 scan"
+    ]
+  },
+  {
+    "n": "三藩市",
+    "en": "San Francisco",
+    "sourceType": "official",
+    "sourceTitle": "City and County of San Francisco, Careers With Purpose",
+    "url": "https://careers.sf.gov/",
+    "locator": "Page title and first paragraph; checked 2026-11-30",
+    "original": "City and County of San Francisco",
+    "alternatives": [],
+    "referent": "美國加利福尼亞州三藩市",
+    "confidence": "high",
+    "rule": "非中文來源地名直接保留當地官方原名。",
+    "notes": "已讀市政府官方招聘入口；用作城市名稱實證。主站 sf.gov 本次受機器人檢查阻擋，故引用可讀同域官方入口。",
+    "searches": [
+      "San Francisco site:sf.gov",
+      "https://careers.sf.gov/"
+    ]
+  },
+  {
+    "n": "德累斯頓",
+    "en": "Dresden",
+    "sourceType": "official",
+    "sourceTitle": "Landeshauptstadt Dresden, Aus aller Welt — bilingual city guide",
+    "url": "https://www.dresden.de/media/pdf/auslaender/wegweiser_dt-en.pdf#page=12",
+    "locator": "Printed p.11; PDF p.12, English city description",
+    "original": "Dresden is situated in the south-eastern part of the Free State of Saxony",
+    "alternatives": [],
+    "referent": "德國薩克森州首府德累斯頓",
+    "confidence": "high",
+    "rule": "非中文來源地名直接保留當地官方原名。",
+    "notes": "團隊已核對官方 PDF 抽取文字，未目視掃描；呢個係現行德語原名及官方英文用名，唔係中文譯名回拼。後續重開來源遇 503，保留已成功取得嘅電子文字層證據。",
+    "searches": [
+      "Dresden site:dresden.de English guide",
+      "Dresden Aus aller Welt wegweiser_dt-en.pdf"
+    ]
+  },
+  {
+    "n": "四邑",
+    "en": "Szeyap",
+    "sourceType": "historical",
+    "sourceTitle": "Sun Yat-sen, The International Development of China, Program III (1920-07-20), official Sunology database transcription",
+    "url": "https://sunology.yatsen.gov.tw/detail/6e26af5f2f960b9989026a5b6a52c78d/",
+    "locator": "Program III, Part II, A. The Canton Delta; paragraph beginning “Another improvement ... straight canal”",
+    "original": "Szeyap districts",
+    "alternatives": [
+      "Sze Yup (modern Sydney Sze Yup Society bilingual records); not selected over the attested historical spelling"
+    ],
+    "referent": "廣東四邑集體地域名；孫文此段以廣州至江門運河連接四邑為上下文",
+    "confidence": "medium",
+    "rule": "預設 1：採已核實嘅傳統拼法；有粵音寫法時優先用粵音，保留原刊拼字。",
+    "notes": "已讀國父紀念館資料庫嘅原作電子轉錄，未目視原刊。保留實際讀到嘅連寫 Szeyap，唔按慣用印象改寫成 Sze Yap。來源段落未附四邑漢字，指涉由廣州—江門—四邑地理上下文判定；列為優先審閱。",
+    "searches": [
+      "Szeyap Sun International Development China Canton Delta",
+      "Sze Yup 四邑 government",
+      "Sunology Program III 1920-07-20"
+    ]
+  }
+]

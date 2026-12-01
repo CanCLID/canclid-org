@@ -1,0 +1,604 @@
+[
+  {
+    "n": "左江",
+    "en": "Tso-kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n222/mode/1up",
+    "locator": "printed p.197, Hydrography; scan n222",
+    "original": "Tso-kiang 左江",
+    "alternatives": [
+      "Tso Kiang"
+    ],
+    "referent": "龍州兩水合流後、南寧以西入鬱江系嘅左江；圖上 107.68,22.55。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原刊漢英並列及龍州、南寧匯流敘述。唔採有啲舊旅遊書將南寧至桂平幹流亦統稱 Tso Kiang 嘅廣義範圍。",
+    "searches": [
+      "Richard 1908 p.197 Tso-kiang",
+      "\"Tso-kiang\" river Lungchow",
+      "\"Yung\" \"Nanning\" \"river\" 1900"
+    ]
+  },
+  {
+    "n": "右江",
+    "en": "Yu Kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Horatio B. Hawkins, Commercial Press Geography of China (1919)",
+    "url": "https://archive.org/details/commercialpressg00hawk/page/n33/mode/1up",
+    "locator": "unnumbered KWANGSI 廣西省 bilingual geographical-name list; scan n33",
+    "original": "Yu Kiang 右江",
+    "alternatives": [
+      "Yu Chiang"
+    ],
+    "referent": "廣西百色以下、南寧以西與左江合流嘅右江；圖上 107.62,23.18。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原刊直接對應右江漢字。與本表鬱江 Yuh-kiang 分開；兩者不能因無調 Yu 音近而合併。",
+    "searches": [
+      "Hawkins 1919 KWANGSI original scan n33",
+      "AMS L500 PAI-SE NF48-4 / NAN-NING NF49-5 river labels"
+    ]
+  },
+  {
+    "n": "邕江",
+    "en": "Yung River",
+    "sourceType": "historical",
+    "sourceTitle": "Voice of New China, 15 November 1940",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/NLC404-01J002813-61239_%E4%B8%AD%E8%8F%AF%E6%96%B0%E8%81%B2%E5%8D%8A%E6%9C%88%E5%88%8A_1940%E5%B9%B45%E5%8D%B75%E6%9C%9F.pdf#page=16",
+    "locator": "printed p.102, lower photograph caption; PDF page 16",
+    "original": "Yung River, near Nanning",
+    "alternatives": [
+      "Jung River (generated Jyutping fallback not selected: jung1 gong1)"
+    ],
+    "referent": "南寧市域嘅邕江河段，屬鬱江幹流；圖上 108.78,22.68。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原刊照片說明，明確指 Nanning 附近河段。只採命名使用證據，唔採用同篇戰時政治敘事。早期 Yung-kiang 亦可指北流河嘅容江或浙江甬江，未將同拼寫自動等同本項。",
+    "searches": [
+      "\"Yung-kiang\" Nanning river 1900",
+      "\"Yung Kiang\" \"邕江\"",
+      "\"Yung\" \"Nanning\" \"river\" 1900",
+      "\"Yung River\" \"Nanning\""
+    ]
+  },
+  {
+    "n": "欽江",
+    "en": "Yam Kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Horatio B. Hawkins, Commercial Press Geography of China (1919)",
+    "url": "https://archive.org/details/commercialpressg00hawk/page/n26/mode/1up",
+    "locator": "unnumbered KWANGTUNG 廣東省 bilingual geographical-name list; scan n26",
+    "original": "Yam Kiang 欽江",
+    "alternatives": [
+      "Chin Chiang (not selected)"
+    ],
+    "referent": "廣西欽州出海嘅欽江；1919 當時屬廣東，圖上 108.88,22.20。",
+    "confidence": "high",
+    "rule": "採原刊粵音為本傳統拼寫 Yam Kiang。",
+    "notes": "已目視核對漢英名表及相鄰廣東地圖；唔係因今日廣西邊界而排除舊廣東表。",
+    "searches": [
+      "Hawkins 1919 KWANGTUNG list and map scans n26–27",
+      "\"Yam Kiang\" river"
+    ]
+  },
+  {
+    "n": "南流江",
+    "en": "Lien-kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n223/mode/1up",
+    "locator": "printed p.198, Pekhoi–Yulin route; scan n223",
+    "original": "Lien-kiang 廉江",
+    "alternatives": [
+      "廉江 / Lien-kiang (historical alias)"
+    ],
+    "referent": "由合浦向北至福綿、鬱林方向嘅南流江水路，採歷史廉江別名；圖上 109.68,21.96。",
+    "confidence": "medium",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對北海至福綿水路敘述。合浦縣紀委 2018 官方展覽介紹亦明指「南流江下游稱廉江」：https://www.gxjjw.gov.cn/staticpages/20180415/gxjjw5ad29d4c-130626-6.shtml 。本項唔係廣東廉江市嘅九洲江；舊名與現代全河名範圍略有差別，保留中等信心。",
+    "searches": [
+      "Richard 1908 p.198 Lien-kiang Pekhoi Fomien",
+      "\"南流江\" \"廉江\" site:gov.cn",
+      "廣東輿圖九 廉江即合浦江又名南流江 (CTEXT direct fetch blocked)"
+    ]
+  },
+  {
+    "n": "紅水河",
+    "en": "Hung-shui River",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n195/mode/1up",
+    "locator": "printed p.170, The Si-kiang Valley; scan n195",
+    "original": "Hung-shui 紅水",
+    "alternatives": [
+      "Red river",
+      "Hungshui Kiang"
+    ],
+    "referent": "廣西紅水河幹流、與柳江合流前河段；圖上 108.95,23.95。",
+    "confidence": "high",
+    "rule": "保留原刊專名 Hung-shui，通名河譯 River；完整顯示名屬加通名嘅編輯處理。",
+    "notes": "已目視核對原刊。來源亦譯 Red river，但為免與越南、雲南紅河混淆，採音譯專名。Hawkins 1919 表另有 Hungshui Kiang or Pak Ho，涉及更廣上游舊稱，唔用佢擴大現代紅水河範圍。",
+    "searches": [
+      "Richard 1908 p.170 Hung-shui / Red river",
+      "Hawkins 1919 KWANGSI list Hungshui",
+      "\"Hsun kiang\" river"
+    ]
+  },
+  {
+    "n": "柳江",
+    "en": "Liu-kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n222/mode/1up",
+    "locator": "printed p.197, Hydrography; scan n222",
+    "original": "Liu-kiang 柳江",
+    "alternatives": [
+      "Liu Kiang"
+    ],
+    "referent": "經柳州南下、與紅水河合流嘅柳江；圖上 109.42,24.30。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原刊漢英並列；p.199 柳州府段亦有同名。",
+    "searches": [
+      "Richard 1908 pp.197,199 Liu-kiang",
+      "Hawkins 1919 KWANGSI list Liu Kiang"
+    ]
+  },
+  {
+    "n": "黔江",
+    "en": "Kien-kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Encyclopædia Britannica, 11th edition, volume 6 (1911), China",
+    "url": "https://en.wikisource.org/wiki/Page:EB1911_-_Volume_06.djvu/181",
+    "locator": "printed p.168, right column, The Si-kiang paragraph; scan page181",
+    "original": "Kien-kiang",
+    "alternatives": [],
+    "referent": "柳江與紅水河會合以下、在桂平由北方與鬱江合流嘅黔江；圖上 109.82,23.62。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原刊，明言 Sin-chow Fu 接由北方流入嘅 Kien-kiang。現代中文河段定位亦以生態環境部大藤峽批覆交叉核對：https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201404/t20140410_270332.htm 。",
+    "searches": [
+      "\"Kien-kiang\" \"Sin-chow\"",
+      "EB1911 volume6 printed p.168 original scan",
+      "\"黔江\" \"桂平\" \"红水河\" site:gov.cn"
+    ]
+  },
+  {
+    "n": "鬱江",
+    "en": "Yuh-kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n222/mode/1up",
+    "locator": "printed p.197, Hydrography; scan n222",
+    "original": "Yuh-kiang 鬱江",
+    "alternatives": [
+      "Yü Chiang",
+      "Yu-kiang"
+    ],
+    "referent": "南寧以下向桂平方向嘅鬱江幹流；圖上 109.82,23.22。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對漢英並列。歷史原書 Yuh-kiang 範圍亦涵蓋南寧上游幹流；本表按現代地圖將右江、邕江另列，唔將該廣義名稱反套各段。",
+    "searches": [
+      "Richard 1908 pp.197,199 Yuh-kiang",
+      "AMS L500 NAN-NING NF49-5 YÜ CHIANG"
+    ]
+  },
+  {
+    "n": "潯江",
+    "en": "Hsün Chiang",
+    "sourceType": "historical",
+    "sourceTitle": "U.S. Army Map Service, China 1:250,000, Series L500 (compiled 1954; examined 1959 impression)",
+    "url": "https://maps.lib.utexas.edu/maps/ams/china/txu-oclc-10552568-nf49-3.jpg",
+    "locator": "sheet NF49-3 WU-CHOU, western map edge upstream of Wuchow, near 111°05′ E / 23°28′ N",
+    "original": "HSÜN CHIANG",
+    "alternatives": [
+      "Hsun Kiang"
+    ],
+    "referent": "桂平兩江合流後至梧州桂江口前嘅潯江；圖上 110.64,23.48。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原地圖梧州上游河面字標，保留 ü。所查1896–97 Blackburn旅行報告把 Hsun Kiang 亦用於南寧上游來水，範圍較廣，故採地圖定位。",
+    "searches": [
+      "\"Hsun Chiang\" river",
+      "\"Hsun kiang\" river",
+      "AMS L500 KUEI-PING NF49-2 and WU-CHOU NF49-3 original scans"
+    ]
+  },
+  {
+    "n": "北流河",
+    "en": "Yung-kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n223/mode/1up",
+    "locator": "printed p.198, Yung-kiang and Pekhoi routes; scan n223",
+    "original": "Yung-kiang 容江",
+    "alternatives": [
+      "容江 (historical Chinese name)",
+      "北流江",
+      "繡江"
+    ],
+    "referent": "自北流、容縣向北、於藤縣匯入潯江嘅北流河；歷史名容江；圖上 110.72,23.06。",
+    "confidence": "medium",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原刊容江漢字及由 Pehliu 北流可航至梧州上游匯口嘅航線，支持與本河同一水系。現代北流河上、中、下游另有圭江、繡江等分段名，容江別名不能擴指其他同名河流。河段別名與現代全河標籤仍有範圍差異，因此保留中等信心。",
+    "searches": [
+      "Richard 1908 p.198 Yung-kiang / Pehliu route",
+      "\"北流河\" \"容江\" site:gov.cn",
+      "\"北流河\" \"又称容江\"",
+      "Beihai Library 容县 PDF direct fetch failed; not treated as independently read"
+    ]
+  },
+  {
+    "n": "桂江",
+    "en": "Kwei-kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n222/mode/1up",
+    "locator": "printed p.197, Hydrography; scan n222",
+    "original": "Kwei-kiang 桂江",
+    "alternatives": [
+      "Kwei Kiang"
+    ],
+    "referent": "自桂林、平樂向南、於梧州入西江嘅桂江；圖上 110.92,23.96。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對漢英並列及梧州匯流定位。來源廣義桂江包含今日上游漓江；本地圖標點喺下游桂江，未用英名重劃河段。",
+    "searches": [
+      "Richard 1908 pp.197,199 Kwei-kiang",
+      "Hawkins 1919 KWANGSI list Kwei Kiang"
+    ]
+  },
+  {
+    "n": "賀江",
+    "en": "Ho Chiang",
+    "sourceType": "historical",
+    "sourceTitle": "U.S. Army Map Service, China 1:250,000, Series L500 (compiled 1954; examined 1959 impression)",
+    "url": "https://maps.lib.utexas.edu/maps/ams/china/txu-oclc-10552568-nf49-3.jpg",
+    "locator": "sheet NF49-3 WU-CHOU, Hsin-tu to Hoikau river, north of West River confluence",
+    "original": "HO CHIANG",
+    "alternatives": [],
+    "referent": "經賀州、信都下流至封川附近入西江嘅賀江；圖上 111.66,23.95。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原圖河名字標與河口位置；唔係四川合江縣。",
+    "searches": [
+      "\"Ho Chiang\" river Kwangtung",
+      "AMS L500 WU-CHOU NF49-3 original map"
+    ]
+  },
+  {
+    "n": "羅定江",
+    "en": "Nan Chiang",
+    "sourceType": "historical",
+    "sourceTitle": "U.S. Army Map Service, China 1:250,000, Series L500 (compiled 1954; examined 1959 impression)",
+    "url": "https://maps.lib.utexas.edu/maps/ams/china/txu-oclc-10552568-nf49-3.jpg",
+    "locator": "sheet NF49-3 WU-CHOU, southern edge, tributary joining at NAN-CHIANG-KOU across from TAKHING",
+    "original": "NAN CHIANG",
+    "alternatives": [
+      "南江 (Chinese historical alias)"
+    ],
+    "referent": "羅定經鬱南至南江口入西江嘅河流，歷史及現行別名南江；圖上 111.66,22.92。",
+    "confidence": "high",
+    "rule": "採地圖實證嘅同一河流歷史別名 Nan Chiang；唔用羅定城名自行拼成河名。",
+    "notes": "已目視核對河名字標及南江口匯流位置。雲浮市水務局《雲浮市主要河道名錄》（2024-10-09）直接列「罗定江（南江）」：https://www.yunfu.gov.cn/yfshuiwu/gkmlpt/content/1/1858/post_1858860.html 。",
+    "searches": [
+      "AMS L500 LO-TING NF49-7 and WU-CHOU NF49-3 original maps",
+      "\"罗定江\" \"南江\" site:yunfu.gov.cn"
+    ]
+  },
+  {
+    "n": "西江",
+    "en": "West River",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n195/mode/1up",
+    "locator": "printed p.170, The Si-kiang Valley; scan n195",
+    "original": "Si-kiang 西江 or West river",
+    "alternatives": [
+      "Si-kiang",
+      "Si Kiang"
+    ],
+    "referent": "梧州以下向肇慶、三水方向嘅西江；圖上 112.08,23.09。",
+    "confidence": "high",
+    "rule": "採有原刊直接實證嘅傳統英文意譯。",
+    "notes": "已目視核對原刊。該書亦用西江統稱更廣水系；網站地圖則維持原有各段中文界定。",
+    "searches": [
+      "Richard 1908 p.170 West river",
+      "Hawkins 1919 KWANGTUNG list Si Kiang or West River"
+    ]
+  },
+  {
+    "n": "新興江",
+    "en": "Hsin Hsing Chiang",
+    "sourceType": "historical",
+    "sourceTitle": "U.S. Army Map Service, China 1:250,000, Series L500 (compiled 1954; examined 1959 impression)",
+    "url": "https://maps.lib.utexas.edu/maps/ams/china/txu-oclc-10552568-nf49-7.jpg",
+    "locator": "sheet NF49-7 LO-TING, river immediately north of HSIN-HSING (SUNHING)",
+    "original": "HSIN HSING CHIANG",
+    "alternatives": [
+      "Sunhing (city spelling, not adopted as river spelling)"
+    ],
+    "referent": "由新興向北經高要入西江嘅新興江；圖上 112.30,22.85。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原圖河面完整字標。城名 SUNHING 同河名相鄰，但未將城名直接加 River 冒充有證河名。",
+    "searches": [
+      "\"Sunhing\" river",
+      "\"Hsin Hsing Chiang\"",
+      "AMS L500 LO-TING NF49-7 original map"
+    ]
+  },
+  {
+    "n": "綏江",
+    "en": "Sui Chiang",
+    "sourceType": "historical",
+    "sourceTitle": "U.S. Army Map Service, China 1:250,000, Series L500 (compiled 1954; examined 1956 impression)",
+    "url": "https://maps.lib.utexas.edu/maps/ams/china/txu-oclc-10552568-nf49-4.jpg",
+    "locator": "sheet NF49-4 KUANG-CHOU, river beside SSU-HUI (SZEWUI) flowing toward SAMSHUI",
+    "original": "SUI CHIANG",
+    "alternatives": [],
+    "referent": "由懷集、廣寧經四會下流嘅綏江；圖上 112.52,23.52。",
+    "confidence": "high",
+    "rule": "採有原刊實證嘅傳統拼寫；唔將舊官話拼式聲稱為粵音，亦唔改寫成現代拼音。",
+    "notes": "已目視核對原圖字標及四會至三水河線。Sui 音節與現代拼音偶合，但完整形式 Sui Chiang 直接來自1954編圖，唔係拼音生成。",
+    "searches": [
+      "\"Sui Chiang\" river",
+      "AMS L500 KUANG-CHOU NF49-4 original map"
+    ]
+  },
+  {
+    "n": "北江",
+    "en": "North River",
+    "sourceType": "historical",
+    "sourceTitle": "The China Sea Directory, Volume III (Admiralty, 1874)",
+    "url": "https://archive.org/details/chinaseadirecto00offigoog/page/n137/mode/1up",
+    "locator": "printed p. 116, first paragraph; scan n137",
+    "original": "Peh-kiang or North river",
+    "alternatives": [
+      "Peh-kiang",
+      "Pei Kiang"
+    ],
+    "referent": "北江，於三水匯西江、源於廣東北部之河流；圖上標點 113.18,23.95 屬同一幹流。",
+    "confidence": "high",
+    "rule": "採用有原刊實證嘅傳統英文意譯；Pei/Peh 屬舊官話轉寫，唔將佢說成粵音。",
+    "notes": "已目視核對原刊掃描 /tmp/moto-page.jpg。Hawkins 1919 廣東地名表亦直接列 Pei Kiang 北江。",
+    "searches": [
+      "\"North River\" \"Pei Kiang\" Canton",
+      "\"Pak Kiang\" river",
+      "\"Pak Kong\" river",
+      "Admiralty China Sea Directory 1874 full text: North river; p.116 scan"
+    ]
+  },
+  {
+    "n": "連江",
+    "en": "Linkiang",
+    "sourceType": "historical",
+    "sourceTitle": "Sun Yat-sen, The International Development of China (1922)",
+    "url": "https://archive.org/details/internationaldev00suny_0/page/n135/mode/1up",
+    "locator": "printed p. 102, Program III, The Canton-Chungking Line via Hunan; scan n135",
+    "original": "Linkiang",
+    "alternatives": [
+      "Linchow River",
+      "Liankiang"
+    ],
+    "referent": "由連州下流至北江交匯嘅連江；唔係閩東連江縣、韓江水系練江或東北臨江。原文將北江交匯、上溯連州同分水嶺連成一線。",
+    "confidence": "high",
+    "rule": "採原刊已證實嘅傳統拼寫 Linkiang；未自行將 Lin 替換為粵拼 Lin/Linjiang。",
+    "notes": "已目視核對原刊掃描。孫文以英文寫作嘅原著本身為命名使用之一手證據；其歷史鐵路規劃唔代表現成鐵路。另中山學術資料庫轉錄有同樣段落：https://sunology.yatsen.gov.tw/detail/6e26af5f2f960b9989026a5b6a52c78d/ 。",
+    "searches": [
+      "\"Lien Kiang\" river",
+      "\"Linchow river\"",
+      "\"Linchow\" \"river\" \"north\" Canton",
+      "\"The International Development of China\" gutenberg",
+      "Sun 1922 scan p.102 Linkiang to North River and Linchow"
+    ]
+  },
+  {
+    "n": "東江",
+    "en": "East River",
+    "sourceType": "historical",
+    "sourceTitle": "海軍省水路部《南支那海水路誌》第二卷（1941）",
+    "url": "https://dl.ndl.go.jp/pid/10304580/1/184",
+    "locator": "printed p. 320; NDL frame 184; heading 東江",
+    "original": "東江—Tung Kiang [East River]",
+    "alternatives": [
+      "Tung Kiang"
+    ],
+    "referent": "江西源頭南流入廣東，經惠陽、石龍入珠江嘅東江；對應 114.18,23.22 下游主幹。",
+    "confidence": "high",
+    "rule": "採用有原刊實證嘅傳統英文意譯 East River。",
+    "notes": "已目視核對原刊掃描。同頁原文列惠陽 Waiyeung、惠州 Waichow、石龍 Sheklung，可排除其他同名東江。Hawkins 1919 地名表亦有 Tung Kiang 東江。",
+    "searches": [
+      "\"Tam Kiang\" \"North River\"",
+      "NDL10304580 東江 Tung Kiang East River printed 320",
+      "Commercial Press Geography of China 1919 KWANGTUNG name list"
+    ]
+  },
+  {
+    "n": "潭江",
+    "en": "Tam Kiang",
+    "sourceType": "historical",
+    "sourceTitle": "海軍省水路部《南支那海水路誌》第二卷（1941）",
+    "url": "https://dl.ndl.go.jp/pid/10304580/1/110",
+    "locator": "printed p. 179; NDL frame 110; heading 潭江",
+    "original": "潭江—Tam Kiang [South West River]",
+    "alternatives": [
+      "South West River"
+    ],
+    "referent": "四邑潭江，經新昌並由崖門 Ngae Mun 出海；對應 112.52,22.29 所示潭江流域，唔係其他省份潭江。",
+    "confidence": "high",
+    "rule": "採有原刊雙語對照嘅 Tam Kiang；Tam 部分為舊粵音形態，保留原拼寫。",
+    "notes": "已目視核對原刊掃描。",
+    "searches": [
+      "\"Tam Kiang\" river Canton",
+      "\"Tam Kiang\" \"North River\"",
+      "\"Tam\" \"Kiang\" \"South-west river\"",
+      "NDL10304580 printed p.179 scan"
+    ]
+  },
+  {
+    "n": "漠陽江",
+    "en": "Makyeung Ho",
+    "sourceType": "historical",
+    "sourceTitle": "Horatio B. Hawkins, Commercial Press Geography of China (1919)",
+    "url": "https://archive.org/details/commercialpressg00hawk/page/n26/mode/1up",
+    "locator": "unnumbered KWANGTUNG 廣東省 bilingual geographical-name list, right column; scan n26 / PDF page 27",
+    "original": "Makyeung Ho 漠陽江",
+    "alternatives": [
+      "Mokjoeng River (Jyutping fallback not selected)",
+      "Moyang River (modern pinyin not selected)"
+    ],
+    "referent": "廣東陽江入海嘅漠陽江；原刊廣東省地名表直接對應漢字，唔係以陽江城名替代河名。",
+    "confidence": "high",
+    "rule": "採粵音為本嘅原刊傳統拼寫 Makyeung Ho，保留來源所用 Ho。",
+    "notes": "已目視核對原刊掃描。原刊右欄第六項明印 Makyeung Ho 漠陽江；唔係由現代粵拼反造舊拼寫。",
+    "searches": [
+      "\"Moyang\" \"Mo-yang\" river",
+      "\"漠陽江\" \"Mok\"",
+      "\"Mok\" \"Yang\" river Kwangtung",
+      "\"Mokyeung\" river",
+      "\"Kam Kiang\" China river (same source discovered)",
+      "\"Makyeung\"",
+      "Hawkins 1919 original scan n26"
+    ]
+  },
+  {
+    "n": "鑒江",
+    "en": "Kam Kiang",
+    "sourceType": "historical",
+    "sourceTitle": "Horatio B. Hawkins, Commercial Press Geography of China (1919)",
+    "url": "https://archive.org/details/commercialpressg00hawk/page/n26/mode/1up",
+    "locator": "unnumbered KWANGTUNG 廣東省 bilingual geographical-name list, left column; scan n26 / PDF page 27",
+    "original": "Kam Kiang 鑑江",
+    "alternatives": [
+      "Jianjiang (modern pinyin not selected)"
+    ],
+    "referent": "粵西高州、化州下流入吳川海口嘅鑒江，圖上 110.76,21.78 屬該水系。鑑為原刊字形，未改寫網站原中文鑒。",
+    "confidence": "high",
+    "rule": "採原刊粵音為本傳統拼寫 Kam Kiang，保留大小寫與分詞。",
+    "notes": "已目視核對原刊掃描。原刊左欄明印 Kam Kiang 鑑江。Complete Atlas of China 索引另列 Kam Kiang, Kwangtung 21.30 110.30 作輔助定位線索；未將該舊坐標當精確河口數據。",
+    "searches": [
+      "\"鑒江\" \"Kam\"",
+      "\"Kam Kong\" river",
+      "\"Kam Kiang\" China river",
+      "Hawkins 1919 original scan n26"
+    ]
+  },
+  {
+    "n": "磨刀門",
+    "en": "Moto Mun",
+    "sourceType": "historical",
+    "sourceTitle": "The China Sea Directory, Volume III (Admiralty, 1874)",
+    "url": "https://archive.org/details/chinaseadirecto00offigoog/page/n137/mode/1up",
+    "locator": "printed p. 116, BROADWAY to SAM-SHUI paragraph; scan n137",
+    "original": "Moto Mun (or Moto mouth)",
+    "alternatives": [
+      "Moto mouth",
+      "Mo-tau-mönn (secondary map-catalogue lead)",
+      "Moto Moon (secondary map-catalogue lead)"
+    ],
+    "referent": "澳門西側西江下游由 Broadway 入內嘅磨刀門口及相接水道；原文由該口向 N.N.W. 航至三水，並記五里內支汊。唔係 Lantao 北側 Motoe islands。",
+    "confidence": "high",
+    "rule": "採海軍航路誌中有航段定位嘅傳統粵音拼寫 Moto Mun。",
+    "notes": "已目視核對原刊掃描。書內另有 Motoe islets，屬大嶼山北側大小磨刀洲，與本項磨刀門分開。",
+    "searches": [
+      "\"Mo-tau\" \"river\"",
+      "\"Moto Moon\"",
+      "Modaomen \"Moon\"",
+      "Admiralty 1874 full text Moto; scanned p.116"
+    ]
+  },
+  {
+    "n": "伶仃洋",
+    "en": "Lingding Sea",
+    "sourceType": "jyutping",
+    "sourceTitle": "to-jyutping 3.1.1 output, cross-checked against 粵典《伶仃洋》",
+    "url": "https://words.hk/zidin/%E4%BC%B6%E4%BB%83%E6%B4%8B",
+    "locator": "第 1 條, 讀音及水域定義; local getJyutpingText('伶仃洋')",
+    "original": "ling4 ding1 joeng4",
+    "alternatives": [
+      "Lingding Channel (粵典 English gloss)",
+      "Ling-Ting Yang / Lingding Roads (Library of Congress subject headings; referent extent not independently established)",
+      "Lintin / Lin Tin (island name; not adopted for sea)"
+    ],
+    "referent": "珠江口外、珠海與香港新界西北之間嘅伶仃洋海面，對應 113.78,22.42；唔係內伶仃島本體或單一航道。",
+    "confidence": "medium",
+    "rule": "經有界歷史名稱檢索仍未核實可直接覆蓋該海面嘅舊拼寫，按既定規則用粵拼後備：專名伶仃 ling4 ding1 去調號連寫並首字母大寫，洋譯 Sea。",
+    "notes": "已實行已安裝 to-jyutping 3.1.1 getJyutpingText，結果 ling4 ding1 joeng4，並讀粵典條目交叉核對。Lingding 嘅無調字形碰巧亦同現代普通話拼音一致，但本表生成依據係粵拼。1874 航路誌、Hunter 1882、HKUST 1838 畫作目錄所查 Lintin 均明指島或島旁錨地，未將該島名擴成整個洋面。",
+    "searches": [
+      "\"Lintin Sea\"",
+      "Lingdingyang Lintin estuary historical name",
+      "\"Lingting\" \"Sea\"",
+      "\"Lingting\" \"Bay\"",
+      "\"Lingtingyang\"",
+      "\"Lin-tin\" \"Sea\" \"Canton\"",
+      "\"Ling Ting\" \"Sea\"",
+      "\"Ling-ting\" \"yang\"",
+      "\"伶仃洋\" \"英文\"",
+      "Admiralty China Sea Directory 1874 Lintin island and anchorage",
+      "粵典伶仃洋 full entry read; local to-jyutping 3.1.1 conversion"
+    ]
+  },
+  {
+    "n": "珠江",
+    "en": "Pearl River",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n229/mode/1up",
+    "locator": "printed p.204, Hydrography; scan n229",
+    "original": "Chu-kiang 珠江 or Pearl river",
+    "alternatives": [
+      "Chu-kiang",
+      "Chu Kiang"
+    ],
+    "referent": "廣州河段及珠江口相關水系嘅英文名稱；頁面敘述用名，唔新增地圖河段。",
+    "confidence": "high",
+    "rule": "採有原刊漢英並列實證嘅傳統英文意譯。",
+    "notes": "已目視核對原刊；p.170 及 Hawkins1919 廣東地名表亦明列 Pearl River。歷史狹義廣州河段與現代廣義珠江水系須按句子上下文分辨。",
+    "searches": [
+      "Richard 1908 pp.170,204 Pearl river",
+      "Hawkins 1919 KWANGTUNG bilingual list"
+    ]
+  },
+  {
+    "n": "珠江三角洲",
+    "en": "Pearl River Delta",
+    "sourceType": "official",
+    "sourceTitle": "Hong Kong Environmental Protection Department, Regional Collaboration",
+    "url": "https://www.epd.gov.hk/epd/english/environmentinhk/water/hkwqrc/regional/prdwaterqualitystudies.html",
+    "locator": "opening section and heading Coverage of the Pearl River Delta",
+    "original": "Pearl River Delta (PRD)",
+    "alternatives": [
+      "PRD"
+    ],
+    "referent": "西江、北江、東江下游沖積平原及河網地區；用於網站地域敘述。",
+    "confidence": "high",
+    "rule": "採香港官方既有英文地理名稱。",
+    "notes": "已讀環保署原頁，正文以 Pearl River Delta 並述其河網及海岸水體；唔係由本次臨時拼造嘅詞組。",
+    "searches": [
+      "\"Pearl River Delta\" site:gov.hk",
+      "EPD Regional Collaboration full page read"
+    ]
+  },
+  {
+    "n": "北部灣",
+    "en": "Gulf of Tongking",
+    "sourceType": "historical",
+    "sourceTitle": "Louis Richard / M. Kennelly, Comprehensive Geography of the Chinese Empire and Dependencies (1908)",
+    "url": "https://archive.org/details/lrichardscompreh00rich/page/n227/mode/1up",
+    "locator": "printed p.202, Kwangtung boundaries and Lienchow Fu; scan n227",
+    "original": "Gulf of Tongking",
+    "alternatives": [
+      "Gulf of Tonkin (common alternative, not the spelling in this cited edition)"
+    ],
+    "referent": "中國廣西、雷州半島與越南東北岸之間海灣；當代中文北部灣，非泛指南海。",
+    "confidence": "high",
+    "rule": "採已核實嘅傳統英文地理名稱，保留原刊 Tongking 拼式。",
+    "notes": "已目視核對原刊將 Kwangtung 南界分列 Gulf of Tongking 與 South-China Sea，並將廉州定位喺該灣。",
+    "searches": [
+      "Richard 1908 p.202 Kwangtung southern boundary and Lienchow Fu"
+    ]
+  }
+]

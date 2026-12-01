@@ -7,14 +7,13 @@ import {
   ORG_SHORT,
   CONTACT_EMAIL,
   MEMBER_CITIES,
+  getMemberCities,
+  getProjectContent,
+  getEnglishLinkLabel,
+  getCategoryLabel,
 } from '../data/seo';
 
-const CAT_EN: Record<(typeof categories)[number], string> = {
-  粵拼: 'Jyutping Romanization',
-  輸入法: 'Cantonese Input Methods (IME)',
-  'AI 工具': 'Cantonese NLP & Text Corpora',
-  語音數據集: 'Cantonese Speech Corpora',
-};
+import { getLocaleConfig } from '../i18n/locales';
 
 export const GET: APIRoute = () => {
   const sections = categories
@@ -29,10 +28,14 @@ export const GET: APIRoute = () => {
           // the row's label, then what the thing is: 「標準：粵拼參考網站」. The label used to follow in brackets, which
           // read well while every label was two characters and badly once one was 「粵文分類篩選器」 after a
           // description that ends in a bracket of its own.
-          return `- [${p.name}](${p.url}): ${p.word}：${p.desc}${lic}${cmd}${more}`;
+          const english = getProjectContent(p, 'en');
+          const englishLinks = p.links?.length
+            ? ` — ${p.links.map((link) => `[${getEnglishLinkLabel(link)}](${link.url})`).join(' / ')}`
+            : '';
+          return `- [${p.name}](${p.url}): ${p.word}：${p.desc}${lic}${cmd}${more}\n  English: ${english.displayName} — ${english.word}: ${english.desc}${englishLinks}`;
         })
         .join('\n');
-      return `## ${cat} (${CAT_EN[cat]})\n\n${items}`;
+      return `## ${cat} (${getCategoryLabel(cat, 'en')})\n\n${items}`;
     })
     .join('\n\n');
 
@@ -42,10 +45,13 @@ export const GET: APIRoute = () => {
 > Open-source infrastructure workgroup building modern computational linguistics standards, Jyutping romanization tools, input method engines, NLP classifiers/corpora, and speech datasets for Cantonese (yue / yue-Hant).
 
 - Website: ${SITE_URL}/
+- English Website: ${getLocaleConfig('en').url}
+- Languages: Written Cantonese (yue-Hant) and English (en); both pages present the same projects.
 - GitHub Organization: ${github}
 - Hugging Face Organization: ${huggingface}
 - Contact: mailto:${CONTACT_EMAIL}
 - Member Hubs: ${MEMBER_CITIES.join(' · ')}
+- Member Hubs (English): ${getMemberCities('en').join(' · ')}
 
 ${sections}
 

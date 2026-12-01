@@ -65,7 +65,9 @@ export function createScrollNavigation(els: ScrollNavElements) {
 
   function fitIndex() {
     if (!allSection || !allIn) return;
-    let pinIt = isPinnedMode() && window.matchMedia('(min-width: 821px)').matches;
+    // Keep the English index as a plain list in short windows, even when its compact rows fit.
+    const englishHasHeight = document.documentElement.lang !== 'en' || window.innerHeight >= 740;
+    let pinIt = isPinnedMode() && window.matchMedia('(min-width: 821px)').matches && englishHasHeight;
     allSection.classList.toggle('idx-pin', pinIt);
     if (pinIt) {
       // offsetTop is not moved by the entrance transforms, a client rect would be
@@ -257,6 +259,11 @@ export function initVoiceSamplePlayer() {
   const timeEl = document.getElementById('zg-time');
   if (!audio || !ui || !btn || !seek || !timeEl) return;
 
+  const playLabel = btn.dataset.labelPlay;
+  const pauseLabel = btn.dataset.labelPause;
+  // Without localized controls, keep the native audio player usable. Build-time validation requires both.
+  if (!playLabel?.trim() || !pauseLabel?.trim()) return;
+
   // Upgrade from progressive-enhancement `<audio controls loading="lazy">` to hairline UI:
   // remove `loading="lazy"` before hiding native controls so offscreen/hidden <audio> can still load on demand.
   audio.removeAttribute('loading');
@@ -329,7 +336,7 @@ export function initVoiceSamplePlayer() {
 
   const setPlayingState = (playing: boolean) => {
     btn.dataset.playing = playing ? 'true' : 'false';
-    btn.setAttribute('aria-label', playing ? '暫停原聲樣本' : '播放原聲樣本');
+    btn.setAttribute('aria-label', playing ? pauseLabel : playLabel);
     if (playing && !raf) raf = requestAnimationFrame(tick);
     if (!playing && raf) {
       cancelAnimationFrame(raf);

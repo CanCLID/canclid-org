@@ -2,14 +2,23 @@
 // High-precision flat drawing fallback (no graticule, detailed 1:10m Lingnan coastline + 40 tributaries), shown only without WebGL.
 import { STEM, COAST, CITY, NGLING_BOUNDARY, PEAKS } from '../data/river';
 import { BRANCHES_LL } from '../data/hydrography';
+import { yue } from '../i18n/yue';
+import { en } from '../i18n/en';
+const { locale = 'yue' } = Astro.props as { locale?: 'yue' | 'en' };
+const copy = locale === 'en' ? en : yue;
+const name = (item: { n: string; en?: string }) => {
+  if (locale === 'yue') return item.n;
+  if (!item.en?.trim()) throw new Error(`Missing English map name: ${item.n}`);
+  return item.en;
+};
 const xy = ([lon, lat]: [number, number]) => [(lon - 106.0) * 136, (26.1 - lat) * 124];
 const poly = (pts: [number, number][]) => pts.map((p) => xy(p).map((v) => v.toFixed(1)).join(',')).join(' ');
 ---
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 990" role="img" aria-label="西江與嶺南水墨示意圖">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 990" role="img" aria-label={copy.flatMapLabel}>
   <polyline points={poly(NGLING_BOUNDARY)} fill="none" stroke="#8C3A2B" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.65" />
   {PEAKS.filter((p) => p.ngling).map((p) => {
     const [x, y] = xy([p.lon, p.lat]);
-    return <text x={x.toFixed(0)} y={(y - 6).toFixed(0)} font-size="13" fill="#1E3A4C" text-anchor="middle">{p.n}</text>;
+    return <text x={x.toFixed(0)} y={(y - 6).toFixed(0)} font-size="13" fill="#1E3A4C" text-anchor="middle">{name(p)}</text>;
   })}
   {COAST.map((c) => <polyline points={poly(c)} fill="none" stroke="#2A5F8F" stroke-width="1.0" opacity="0.58" />)}
   {BRANCHES_LL.map((b) => (
@@ -29,7 +38,7 @@ const poly = (pts: [number, number][]) => pts.map((p) => xy(p).map((v) => v.toFi
     return (
       <g>
         <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={c.member ? 4.6 : 3.2} fill={c.member ? '#C83422' : '#F5F5F5'} stroke={c.member ? '#C83422' : '#12151C'} stroke-width="1.2" />
-        <text x={(x + 7).toFixed(0)} y={(y + 5).toFixed(0)} font-size="14" fill="#12151C">{c.n}</text>
+        <text x={(x + 7).toFixed(0)} y={(y + 5).toFixed(0)} font-size="14" fill="#12151C">{name(c)}</text>
       </g>
     );
   })}

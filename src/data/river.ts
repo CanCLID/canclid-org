@@ -28,107 +28,108 @@ export const COAST = COAST_STROKES;
  */
 export const CITY = [
   // ---- 桂南／桂東南：左江、邕江、鬱江、潯江、北流河（繡江）、南流江、欽廉海岸 ----
-  { n: '崇左', lon: 107.36, lat: 22.40, member: false, rank: 1 },
-  { n: '南寧', lon: 108.33, lat: 22.81, member: true, rank: 1 },
-  { n: '防城港', lon: 108.35, lat: 21.69, member: false, rank: 2 },
-  { n: '欽州', lon: 108.64, lat: 21.97, member: false, rank: 1 },
-  { n: '北海', lon: 109.12, lat: 21.48, member: false, rank: 1 },
-  { n: '合浦', lon: 109.20, lat: 21.67, member: false, rank: 3 },
-  { n: '橫州', lon: 109.26, lat: 22.69, member: false, rank: 2 },
-  { n: '貴港', lon: 109.60, lat: 23.10, member: false, rank: 1 },
-  { n: '博白', lon: 109.97, lat: 22.27, member: false, rank: 3 },
-  { n: '桂平', lon: 110.08, lat: 23.40, member: false, rank: 1 },
-  { n: '鬱林', lon: 110.16, lat: 22.63, member: false, rank: 1 },
-  { n: '北流', lon: 110.35, lat: 22.71, member: false, rank: 2 },
-  { n: '平南', lon: 110.39, lat: 23.54, member: false, rank: 3 },
-  { n: '容縣', lon: 110.56, lat: 22.86, member: false, rank: 2 },
-  { n: '藤縣', lon: 110.91, lat: 23.38, member: false, rank: 2 },
-  { n: '梧州', lon: 111.29, lat: 23.48, member: true, rank: 1 },
-  { n: '賀州', lon: 111.55, lat: 24.41, member: false, rank: 1 },
+  { n: '崇左', en: "Sungzo", lon: 107.36, lat: 22.40, member: false, rank: 1 },
+  { n: '南寧', en: "Nanning", lon: 108.33, lat: 22.81, member: true, rank: 1 },
+  { n: '防城港', en: "Fongsinggong", lon: 108.35, lat: 21.69, member: false, rank: 2 },
+  { n: '欽州', en: "Yamchow", lon: 108.64, lat: 21.97, member: false, rank: 1 },
+  { n: '北海', en: "Pakhoi", lon: 109.12, lat: 21.48, member: false, rank: 1 },
+  { n: '合浦', en: "Hoppo", lon: 109.20, lat: 21.67, member: false, rank: 3 },
+  { n: '橫州', en: "Hengchow", lon: 109.26, lat: 22.69, member: false, rank: 2 },
+  { n: '貴港', en: "Kweihsien", lon: 109.60, lat: 23.10, member: false, rank: 1 },
+  { n: '博白', en: "Pokpak", lon: 109.97, lat: 22.27, member: false, rank: 3 },
+  { n: '桂平', en: "Kwaiping", lon: 110.08, lat: 23.40, member: false, rank: 1 },
+  { n: '鬱林', en: "Watlam", lon: 110.16, lat: 22.63, member: false, rank: 1 },
+  { n: '北流', en: "Paklow", lon: 110.35, lat: 22.71, member: false, rank: 2 },
+  { n: '平南', en: "Pingnam", lon: 110.39, lat: 23.54, member: false, rank: 3 },
+  { n: '容縣', en: "Jungyün", lon: 110.56, lat: 22.86, member: false, rank: 2 },
+  { n: '藤縣', en: "Tengyün", lon: 110.91, lat: 23.38, member: false, rank: 2 },
+  { n: '梧州', en: "Wuchow", lon: 111.29, lat: 23.48, member: true, rank: 1 },
+  { n: '賀州', en: "Patpo", lon: 111.55, lat: 24.41, member: false, rank: 1 },
 
   // ---- 西江中游走廊（封開、鬱南、羅定、德慶、雲浮、新興、綏江懷集廣寧四會、肇慶） ----
-  { n: '封開', lon: 111.50, lat: 23.43, member: false, rank: 2 },
-  { n: '鬱南', lon: 111.53, lat: 23.24, member: false, rank: 3 },
-  { n: '羅定', lon: 111.57, lat: 22.77, member: false, rank: 1 },
-  { n: '德慶', lon: 111.78, lat: 23.15, member: false, rank: 2 },
-  { n: '雲浮', lon: 112.04, lat: 22.93, member: false, rank: 1 },
-  { n: '懷集', lon: 112.18, lat: 23.92, member: false, rank: 3 },
-  { n: '新興', lon: 112.23, lat: 22.70, member: false, rank: 3 },
-  { n: '廣寧', lon: 112.44, lat: 23.63, member: false, rank: 3 },
-  { n: '肇慶', lon: 112.46, lat: 23.05, member: false, rank: 1 },
-  { n: '四會', lon: 112.70, lat: 23.34, member: false, rank: 2 },
+  { n: '封開', en: "Funghoi", lon: 111.50, lat: 23.43, member: false, rank: 2 },
+  { n: '鬱南', en: "Yunam", lon: 111.53, lat: 23.24, member: false, rank: 3 },
+  { n: '羅定', en: "Loting", lon: 111.57, lat: 22.77, member: false, rank: 1 },
+  { n: '德慶', en: "Takhing", lon: 111.78, lat: 23.15, member: false, rank: 2 },
+  { n: '雲浮', en: "Wanfow", lon: 112.04, lat: 22.93, member: false, rank: 1 },
+  { n: '懷集', en: "Waitsap", lon: 112.18, lat: 23.92, member: false, rank: 3 },
+  { n: '新興', en: "Sunhing", lon: 112.23, lat: 22.70, member: false, rank: 3 },
+  { n: '廣寧', en: "Kwongning", lon: 112.44, lat: 23.63, member: false, rank: 3 },
+  { n: '肇慶', en: "Shiuhing", lon: 112.46, lat: 23.05, member: false, rank: 1 },
+  { n: '四會', en: "Szewui", lon: 112.70, lat: 23.34, member: false, rank: 2 },
 
   // ---- 北江與東江走廊（韶關、英德、清遠、增城、惠州） ----
-  { n: '清遠', lon: 113.06, lat: 23.68, member: false, rank: 1 },
-  { n: '英德', lon: 113.40, lat: 24.18, member: false, rank: 3 },
-  { n: '韶關', lon: 113.55, lat: 24.80, member: false, rank: 1 },
-  { n: '增城', lon: 113.83, lat: 23.29, member: false, rank: 3 },
-  { n: '惠州', lon: 114.41, lat: 23.09, member: false, rank: 2 },
+  { n: '清遠', en: "Tsing Yuen", lon: 113.06, lat: 23.68, member: false, rank: 1 },
+  { n: '英德', en: "Ying Tak", lon: 113.40, lat: 24.18, member: false, rank: 3 },
+  { n: '韶關', en: "Shiu Kwan", lon: 113.55, lat: 24.80, member: false, rank: 1 },
+  { n: '增城', en: "Tsangsheng", lon: 113.83, lat: 23.29, member: false, rank: 3 },
+  { n: '惠州', en: "Waichow", lon: 114.41, lat: 23.09, member: false, rank: 2 },
 
   // ---- 珠江三角洲與四邑水網（三水、佛山、順德、廣州、番禺、東莞、深圳、鶴山、江門、開平、台山、恩平、中山、珠海、澳門、香港） ----
-  { n: '三水', lon: 112.88, lat: 23.16, member: false, rank: 3 },
-  { n: '佛山', lon: 113.04, lat: 22.99, member: false, rank: 1 },
-  { n: '順德', lon: 113.28, lat: 22.82, member: false, rank: 2 },
-  { n: '廣州', lon: 113.25, lat: 23.11, member: true, rank: 1 },
-  { n: '番禺', lon: 113.36, lat: 22.92, member: false, rank: 3 },
-  { n: '東莞', lon: 113.80, lat: 23.04, member: false, rank: 1 },
-  { n: '深圳', lon: 114.06, lat: 22.54, member: false, rank: 1 },
-  { n: '恩平', lon: 112.31, lat: 22.19, member: false, rank: 3 },
-  { n: '開平', lon: 112.69, lat: 22.38, member: false, rank: 2 },
-  { n: '台山', lon: 112.79, lat: 22.25, member: false, rank: 2 },
-  { n: '鶴山', lon: 112.96, lat: 22.77, member: false, rank: 3 },
-  { n: '江門', lon: 113.08, lat: 22.58, member: false, rank: 1 },
-  { n: '中山', lon: 113.38, lat: 22.52, member: false, rank: 1 },
-  { n: '珠海', lon: 113.56, lat: 22.27, member: false, rank: 1 },
-  { n: '澳門', lon: 113.55, lat: 22.18, member: false, rank: 1 },
-  { n: '香港', lon: 114.16, lat: 22.28, member: true, rank: 1 },
+  { n: '三水', en: "Samshui", lon: 112.88, lat: 23.16, member: false, rank: 3 },
+  { n: '佛山', en: "Fatshan", lon: 113.04, lat: 22.99, member: false, rank: 1 },
+  { n: '順德', en: "Shuntak", lon: 113.28, lat: 22.82, member: false, rank: 2 },
+  { n: '廣州', en: "Canton", lon: 113.25, lat: 23.11, member: true, rank: 1 },
+  { n: '番禺', en: "Punyü", lon: 113.36, lat: 22.92, member: false, rank: 3 },
+  { n: '東莞', en: "Tungkun", lon: 113.80, lat: 23.04, member: false, rank: 1 },
+  { n: '深圳', en: "Shumchün", lon: 114.06, lat: 22.54, member: false, rank: 1 },
+  { n: '恩平', en: "Yanping", lon: 112.31, lat: 22.19, member: false, rank: 3 },
+  { n: '開平', en: "Hoiping", lon: 112.69, lat: 22.38, member: false, rank: 2 },
+  { n: '台山', en: "Toishan", lon: 112.79, lat: 22.25, member: false, rank: 2 },
+  { n: '鶴山', en: "Hokshan", lon: 112.96, lat: 22.77, member: false, rank: 3 },
+  { n: '江門', en: "Kongmoon", lon: 113.08, lat: 22.58, member: false, rank: 1 },
+  { n: '中山', en: "Chungshan", lon: 113.38, lat: 22.52, member: false, rank: 1 },
+  { n: '珠海', en: "Zyuhoi", lon: 113.56, lat: 22.27, member: false, rank: 1 },
+  { n: '澳門', en: "Macao", lon: 113.55, lat: 22.18, member: false, rank: 1 },
+  { n: '香港', en: "Hong Kong", lon: 114.16, lat: 22.28, member: true, rank: 1 },
 
   // ---- 粵西高陽片、吳化片走廊（陽春、陽江、信宜、高州、化州、茂名、吳川、廉江、湛江） ----
-  { n: '陽春', lon: 111.79, lat: 22.17, member: false, rank: 3 },
-  { n: '陽江', lon: 111.98, lat: 21.86, member: false, rank: 1 },
-  { n: '信宜', lon: 110.95, lat: 22.35, member: false, rank: 2 },
-  { n: '高州', lon: 110.85, lat: 21.92, member: false, rank: 2 },
-  { n: '茂名', lon: 110.92, lat: 21.66, member: false, rank: 1 },
-  { n: '化州', lon: 110.64, lat: 21.66, member: false, rank: 3 },
-  { n: '吳川', lon: 110.78, lat: 21.43, member: false, rank: 3 },
-  { n: '廉江', lon: 110.28, lat: 21.65, member: false, rank: 3 },
-  { n: '湛江', lon: 110.35, lat: 21.28, member: true, rank: 1 },
+  { n: '陽春', en: "Yeungchun", lon: 111.79, lat: 22.17, member: false, rank: 3 },
+  { n: '陽江', en: "Yeungkong", lon: 111.98, lat: 21.86, member: false, rank: 1 },
+  { n: '信宜', en: "Sunyi", lon: 110.95, lat: 22.35, member: false, rank: 2 },
+  { n: '高州', en: "Kochow", lon: 110.85, lat: 21.92, member: false, rank: 2 },
+  { n: '茂名', en: "Mauming", lon: 110.92, lat: 21.66, member: false, rank: 1 },
+  { n: '化州', en: "Fachow", lon: 110.64, lat: 21.66, member: false, rank: 3 },
+  { n: '吳川', en: "Ngchun", lon: 110.78, lat: 21.43, member: false, rank: 3 },
+  { n: '廉江', en: "Limkong", lon: 110.28, lat: 21.65, member: false, rank: 3 },
+  { n: '湛江', en: "Kouang-Tchéou-Wan", lon: 110.35, lat: 21.28, member: true, rank: 1 },
 
   // ---- 海南島與北部灣西岸歷史粵僑港埠（海南儋州、越南海防） ----
-  { n: '儋州', lon: 109.48, lat: 19.76, member: false, rank: 1 },
-  { n: '海防', lon: 106.68, lat: 20.85, member: false, rank: 1 },
+  { n: '儋州', en: "Tamchow", lon: 109.48, lat: 19.76, member: false, rank: 1 },
+  { n: '海防', en: "Haiphong", lon: 106.68, lat: 20.85, member: false, rank: 1 },
 ];
 
 export const RIVER = [
-  { n: '左江', lon: 107.68, lat: 22.55 },
-  { n: '右江', lon: 107.62, lat: 23.18 },
-  { n: '邕江', lon: 108.78, lat: 22.68 },
-  { n: '欽江', lon: 108.88, lat: 22.20 },
-  { n: '南流江', lon: 109.68, lat: 21.96 },
-  { n: '紅水河', lon: 108.95, lat: 23.95 },
-  { n: '柳江', lon: 109.42, lat: 24.30 },
-  { n: '黔江', lon: 109.82, lat: 23.62 },
-  { n: '鬱江', lon: 109.82, lat: 23.22 },
-  { n: '潯江', lon: 110.64, lat: 23.48 },
-  { n: '北流河', lon: 110.72, lat: 23.06 },
-  { n: '桂江', lon: 110.92, lat: 23.96 },
-  { n: '賀江', lon: 111.66, lat: 23.95 },
-  { n: '羅定江', lon: 111.66, lat: 22.92 },
-  { n: '西江', lon: 112.08, lat: 23.09 },
-  { n: '新興江', lon: 112.30, lat: 22.85 },
-  { n: '綏江', lon: 112.52, lat: 23.52 },
-  { n: '北江', lon: 113.18, lat: 23.95 },
-  { n: '連江', lon: 112.78, lat: 24.36 },
-  { n: '東江', lon: 114.18, lat: 23.22 },
-  { n: '潭江', lon: 112.52, lat: 22.29 },
-  { n: '漠陽江', lon: 111.84, lat: 22.04 },
-  { n: '鑒江', lon: 110.76, lat: 21.78 },
-  { n: '磨刀門', lon: 113.42, lat: 22.12 },
-  { n: '伶仃洋', lon: 113.78, lat: 22.42 },
+  { n: '左江', en: "Tso-kiang", lon: 107.68, lat: 22.55 },
+  { n: '右江', en: "Yu Kiang", lon: 107.62, lat: 23.18 },
+  { n: '邕江', en: "Yung River", lon: 108.78, lat: 22.68 },
+  { n: '欽江', en: "Yam Kiang", lon: 108.88, lat: 22.20 },
+  { n: '南流江', en: "Lien-kiang", lon: 109.68, lat: 21.96 },
+  { n: '紅水河', en: "Hung-shui River", lon: 108.95, lat: 23.95 },
+  { n: '柳江', en: "Liu-kiang", lon: 109.42, lat: 24.30 },
+  { n: '黔江', en: "Kien-kiang", lon: 109.82, lat: 23.62 },
+  { n: '鬱江', en: "Yuh-kiang", lon: 109.82, lat: 23.22 },
+  { n: '潯江', en: "Hsün Chiang", lon: 110.64, lat: 23.48 },
+  { n: '北流河', en: "Yung-kiang", lon: 110.72, lat: 23.06 },
+  { n: '桂江', en: "Kwei-kiang", lon: 110.92, lat: 23.96 },
+  { n: '賀江', en: "Ho Chiang", lon: 111.66, lat: 23.95 },
+  { n: '羅定江', en: "Nan Chiang", lon: 111.66, lat: 22.92 },
+  { n: '西江', en: "West River", lon: 112.08, lat: 23.09 },
+  { n: '新興江', en: "Hsin Hsing Chiang", lon: 112.30, lat: 22.85 },
+  { n: '綏江', en: "Sui Chiang", lon: 112.52, lat: 23.52 },
+  { n: '北江', en: "North River", lon: 113.18, lat: 23.95 },
+  { n: '連江', en: "Linkiang", lon: 112.78, lat: 24.36 },
+  { n: '東江', en: "East River", lon: 114.18, lat: 23.22 },
+  { n: '潭江', en: "Tam Kiang", lon: 112.52, lat: 22.29 },
+  { n: '漠陽江', en: "Makyeung Ho", lon: 111.84, lat: 22.04 },
+  { n: '鑒江', en: "Kam Kiang", lon: 110.76, lat: 21.78 },
+  { n: '磨刀門', en: "Moto Mun", lon: 113.42, lat: 22.12 },
+  { n: '伶仃洋', en: "Lingding Sea", lon: 113.78, lat: 22.42 },
 ];
 
 export interface PeakSpec {
   n: string;
+  en: string;
   lon: number;
   lat: number;
   y: number;
@@ -142,31 +143,31 @@ export interface PeakSpec {
  */
 export const PEAKS: PeakSpec[] = [
   // ---- 五嶺（嶺南與嶺北天然分界長城，自西向東：越城嶺、都龐嶺、萌渚嶺、騎田嶺、大庾嶺） ----
-  { n: '越城嶺', lon: 110.36, lat: 25.68, y: 0.38, ngling: true, major: true }, // 貓兒山 2142m（華南第一峰，五嶺最西一嶺）
-  { n: '都龐嶺', lon: 111.31, lat: 25.51, y: 0.34, ngling: true, major: true }, // 韭菜嶺 2009m
-  { n: '萌渚嶺', lon: 111.88, lat: 25.04, y: 0.32, ngling: true, major: true }, // 馬塘頂 1787m／姑婆山 1844m
-  { n: '騎田嶺', lon: 112.95, lat: 25.52, y: 0.33, ngling: true, major: true }, // 騎田嶺 1570m—南嶺石坑崆 1902m
-  { n: '大庾嶺', lon: 114.02, lat: 25.29, y: 0.30, ngling: true, major: true }, // 梅嶺（毗鄰梅關古道）
+  { n: '越城嶺', en: "Yüehchengling", lon: 110.36, lat: 25.68, y: 0.38, ngling: true, major: true }, // 貓兒山 2142m（華南第一峰，五嶺最西一嶺）
+  { n: '都龐嶺', en: "Tupangling", lon: 111.31, lat: 25.51, y: 0.34, ngling: true, major: true }, // 韭菜嶺 2009m
+  { n: '萌渚嶺', en: "Mengchuling", lon: 111.88, lat: 25.04, y: 0.32, ngling: true, major: true }, // 馬塘頂 1787m／姑婆山 1844m
+  { n: '騎田嶺', en: "Ketin Ridge", lon: 112.95, lat: 25.52, y: 0.33, ngling: true, major: true }, // 騎田嶺 1570m—南嶺石坑崆 1902m
+  { n: '大庾嶺', en: "Ta-yu-ling", lon: 114.02, lat: 25.29, y: 0.30, ngling: true, major: true }, // 梅嶺（毗鄰梅關古道）
 
   // ---- 嶺南主要名山（嚴格按真實經緯度與流域分水嶺定位） ----
-  { n: '十萬大山', lon: 107.88, lat: 21.92, y: 0.25, major: true }, // 蒔良嶺 1462m
-  { n: '大明山', lon: 108.50, lat: 23.48, y: 0.25, major: true },   // 龍頭山 1760m
-  { n: '六萬大山', lon: 109.64, lat: 22.56, y: 0.20 },              // 1118m
-  { n: '大容山', lon: 110.22, lat: 22.89, y: 0.22 },                // 1275m
-  { n: '大瑤山', lon: 110.12, lat: 24.06, y: 0.31, major: true },   // 聖堂山 1979m
-  { n: '雲開大山', lon: 111.22, lat: 22.32, y: 0.28, major: true }, // 大田頂 1704m（粵西第一峰）
-  { n: '雲霧山', lon: 111.60, lat: 22.42, y: 0.22 },                // 1140m
-  { n: '天露山', lon: 112.26, lat: 22.46, y: 0.21 },                // 1251m
-  { n: '鼎湖山', lon: 112.55, lat: 23.21, y: 0.23, major: true },   // 1000m
-  { n: '羚羊峽', lon: 112.60, lat: 23.12, y: 0.14 },
-  { n: '西樵山', lon: 112.97, lat: 22.94, y: 0.15 },                // 344m（珠江三角洲古火山丘）
-  { n: '丹霞山', lon: 113.74, lat: 25.03, y: 0.23, major: true },   // 619m
-  { n: '九連山', lon: 114.48, lat: 24.53, y: 0.26, major: true },   // 1430m
-  { n: '羅浮山', lon: 114.08, lat: 23.31, y: 0.24, major: true },   // 飛雲頂 1296m（嶺南第一山）
-  { n: '白雲山', lon: 113.28, lat: 23.28, y: 0.14 },                // 摩星嶺 382m
-  { n: '五桂山', lon: 113.45, lat: 22.40, y: 0.15 },                // 531m
-  { n: '大帽山', lon: 114.13, lat: 22.41, y: 0.18 },                // 957m（香港最高峰）
-  { n: '五指山', lon: 109.70, lat: 18.90, y: 0.27, major: true },   // 1867m（海南島第一峰）
+  { n: '十萬大山', en: "Shep-man Shan", lon: 107.88, lat: 21.92, y: 0.25, major: true }, // 蒔良嶺 1462m
+  { n: '大明山', en: "Daaiming Mountain", lon: 108.50, lat: 23.48, y: 0.25, major: true },   // 龍頭山 1760m
+  { n: '六萬大山', en: "Lukmaan Mountains", lon: 109.64, lat: 22.56, y: 0.20 },              // 1118m
+  { n: '大容山', en: "Daaijung Mountain", lon: 110.22, lat: 22.89, y: 0.22 },                // 1275m
+  { n: '大瑤山', en: "Daaijiu Mountains", lon: 110.12, lat: 24.06, y: 0.31, major: true },   // 聖堂山 1979m
+  { n: '雲開大山', en: "Wanhoi Mountains", lon: 111.22, lat: 22.32, y: 0.28, major: true }, // 大田頂 1704m（粵西第一峰）
+  { n: '雲霧山', en: "Wanmou Mountain", lon: 111.60, lat: 22.42, y: 0.22 },                // 1140m
+  { n: '天露山', en: "Tinlou Mountain", lon: 112.26, lat: 22.46, y: 0.21 },                // 1251m
+  { n: '鼎湖山', en: "Ting Wu Shan", lon: 112.55, lat: 23.21, y: 0.23, major: true },   // 1000m
+  { n: '羚羊峽', en: "Ling Yung Hap", lon: 112.60, lat: 23.12, y: 0.14 },
+  { n: '西樵山', en: "Sai-tsiu Hills", lon: 112.97, lat: 22.94, y: 0.15 },                // 344m（珠江三角洲古火山丘）
+  { n: '丹霞山', en: "Tan Ha Hill", lon: 113.74, lat: 25.03, y: 0.23, major: true },   // 619m
+  { n: '九連山', en: "Kau-lin San", lon: 114.48, lat: 24.53, y: 0.26, major: true },   // 1430m
+  { n: '羅浮山', en: "Lo Fou Shan", lon: 114.08, lat: 23.31, y: 0.24, major: true },   // 飛雲頂 1296m（嶺南第一山）
+  { n: '白雲山', en: "White Cloud Hills", lon: 113.28, lat: 23.28, y: 0.14 },                // 摩星嶺 382m
+  { n: '五桂山', en: "Nggwai Mountain", lon: 113.45, lat: 22.40, y: 0.15 },                // 531m
+  { n: '大帽山', en: "Tai Mo Shan", lon: 114.13, lat: 22.41, y: 0.18 },                // 957m（香港最高峰）
+  { n: '五指山', en: "Five-Finger Mountain", lon: 109.70, lat: 18.90, y: 0.27, major: true },   // 1867m（海南島第一峰）
 ];
 
 /** Five-Ridges watershed boundary trace separating 嶺南 (south) from 嶺北 (north). */
@@ -189,44 +190,44 @@ export const NGLING_BOUNDARY: LL[] = [
 ];
 
 export const CULTURE = [
-  { id: 'faasaan', n: '花山岩畫', lon: 107.18, lat: 22.26, y: 0.25 },
-  { id: 'lungzoeng', n: '龍象塔', lon: 108.42, lat: 22.77, y: 0.34 },
-  { id: 'bakhoiConsulate', n: '英國駐北海領事館', lon: 109.28, lat: 21.53, y: 0.20 },
-  { id: 'zanmou', n: '經略台真武閣', lon: 110.58, lat: 22.92, y: 0.25 },
-  { id: 'lungmouStatue', n: '龍母聖像', lon: 111.34, lat: 23.55, y: 0.33 },
-  { id: 'wongjiuStage', n: '黃姚古戲台', lon: 111.43, lat: 24.33, y: 0.19 },
-  { id: 'lungmou', n: '悅城龍母廟', lon: 112.05, lat: 23.14, y: 0.22 },
-  { id: 'lychee', n: '荔枝', lon: 111.05, lat: 21.86, y: 0.15 },
+  { id: 'faasaan', n: '花山岩畫', en: "Faasaan Rock Art", lon: 107.18, lat: 22.26, y: 0.25 },
+  { id: 'lungzoeng', n: '龍象塔', en: "Lungzoeng Pagoda", lon: 108.42, lat: 22.77, y: 0.34 },
+  { id: 'bakhoiConsulate', n: '英國駐北海領事館', en: "British Consulate, Pakhoi", lon: 109.28, lat: 21.53, y: 0.20 },
+  { id: 'zanmou', n: '經略台真武閣', en: "Gingloek Terrace and Zanmou Pavilion", lon: 110.58, lat: 22.92, y: 0.25 },
+  { id: 'lungmouStatue', n: '龍母聖像', en: "Dragon Mother Statue", lon: 111.34, lat: 23.55, y: 0.33 },
+  { id: 'wongjiuStage', n: '黃姚古戲台', en: "Wongjiu Old Opera Stage", lon: 111.43, lat: 24.33, y: 0.19 },
+  { id: 'lungmou', n: '悅城龍母廟', en: "Dragon Mother Temple, Yut Sing", lon: 112.05, lat: 23.14, y: 0.22 },
+  { id: 'lychee', n: '荔枝', en: "Lychee", lon: 111.05, lat: 21.86, y: 0.15 },
   // 畫嘅係細葉榕（Ficus microcarpa）：板根、橫枝、垂落地嘅氣根（榕鬚）。大葉榕（黃葛樹）冇噉嘅榕鬚，所以個名寫明細葉榕。
-  { id: 'banyan', n: '細葉榕', lon: 113.06, lat: 22.46, y: 0.20 },
-  { id: 'legation', n: '法國公使署', lon: 110.44, lat: 21.18, y: 0.23 },
+  { id: 'banyan', n: '細葉榕', en: "Chinese Banyan", lon: 113.06, lat: 22.46, y: 0.20 },
+  { id: 'legation', n: '法國公使署', en: "French Administrator's Residence", lon: 110.44, lat: 21.18, y: 0.23 },
   // 遂溪縣城（遂城）喺 110.25°E 21.38°N，喺望西北嗰個鏡頭（而家係「輸入法」嘅開頭鏡頭）入面啱啱匿咗喺湛江個城名後面，所以隊獅企喺縣城西南、
   // 縣境中部（遂溪由遂城向西去到北部灣）。獅舞（廣東醒獅）2006 年列入第一批國家級非物質文化遺產，遂溪縣係申報地之一。
-  { id: 'singsi', n: '遂溪醒獅', lon: 110.02, lat: 21.26, y: 0.27 },
-  { id: 'muigwaan', n: '梅關古道', lon: 114.34, lat: 25.32, y: 0.22 },
+  { id: 'singsi', n: '遂溪醒獅', en: "Suikai Lion Dance", lon: 110.02, lat: 21.26, y: 0.27 },
+  { id: 'muigwaan', n: '梅關古道', en: "Mei Pass Old Road", lon: 114.34, lat: 25.32, y: 0.22 },
   // 東坡書院喺儋州中和鎮東郊（中和鎮約 109.35°E 19.74°N；書院本身嘅精確座標未查到）。成個書院畫得比實際大好多，
   // 企喺原位嘅話西邊伸咗出儋州灣、東邊冚住「儋州」個城名。所以企喺南面最近、成座（電腦、手機兩個比例）都喺陸地、
   // 又離開個城名嘅位置，用 landPolys 驗過；轉向喺 landmarks/dungbo.ts（頭門向西南，對住「粵拼」第二個鏡頭）。
   // 位置、轉向同嗰個鏡頭係一齊揀嘅：書院要成個喺畫面入面（右下角）。改其中一樣之前要三樣一齊再驗。
-  { id: 'dungbo', n: '東坡書院', lon: 109.31, lat: 19.56, y: 0.2 },
-  { id: 'lingziu', n: '南華寺靈照塔', lon: 113.66, lat: 24.54, y: 0.27 },
-  { id: 'peiwan', n: '披雲樓', lon: 112.456, lat: 23.102, y: 0.25 },
-  { id: 'cingfai', n: '清暉園', lon: 113.19, lat: 22.91, y: 0.22 },
-  { id: 'waterpine', n: '水松', lon: 113.10, lat: 22.80, y: 0.20 },
-  { id: 'boats', n: '龍舟', lon: 112.97, lat: 22.81, y: 0.08 },
-  { id: 'hungtausyun', n: '紅頭船', lon: 113.74, lat: 22.34, y: 0.12 },
+  { id: 'dungbo', n: '東坡書院', en: "Dungbo Academy", lon: 109.31, lat: 19.56, y: 0.2 },
+  { id: 'lingziu', n: '南華寺靈照塔', en: "Lingziu Pagoda, Nam Wa Temple", lon: 113.66, lat: 24.54, y: 0.27 },
+  { id: 'peiwan', n: '披雲樓', en: "Peiwan Tower", lon: 112.456, lat: 23.102, y: 0.25 },
+  { id: 'cingfai', n: '清暉園', en: "Cingfai Garden", lon: 113.19, lat: 22.91, y: 0.22 },
+  { id: 'waterpine', n: '水松', en: "Water Pine", lon: 113.10, lat: 22.80, y: 0.20 },
+  { id: 'boats', n: '龍舟', en: "Dragon Boat", lon: 112.97, lat: 22.81, y: 0.08 },
+  { id: 'hungtausyun', n: '紅頭船', en: "Red-headed Junk", lon: 113.74, lat: 22.34, y: 0.12 },
   // 天星小輪：個名跟住隻船行（scene/vessels.ts 每格話畀 scene/labels.ts 知隻船喺邊），呢度嘅經緯度只係航線中點（同下面 `ferry` 一樣）。
-  { id: 'tinsing', n: '天星小輪', lon: 114.056, lat: 22.238, y: 0.1 },
-  { id: 'cangaaci', n: '陳家祠', lon: 113.05, lat: 23.16, y: 0.21 },
-  { id: 'zijiguk', n: '廣東諮議局', lon: 113.48, lat: 23.18, y: 0.25 },
-  { id: 'kapok', n: '紅棉', lon: 113.66, lat: 23.23, y: 0.22 },
-  { id: 'tower', n: '廣州塔', lon: 113.36, lat: 22.99, y: 0.50 },
-  { id: 'diulau', n: '瑞石樓', lon: 112.62, lat: 22.31, y: 0.32 },
-  { id: 'ruins', n: '大三巴', lon: 113.49, lat: 22.23, y: 0.26 },
-  { id: 'bridge', n: '港珠澳大橋', lon: 113.72, lat: 22.25, y: 0.14 },
-  { id: 'naamtau', n: '南頭古城門', lon: 113.92, lat: 22.54, y: 0.22 },
-  { id: 'wongtaisin', n: '黃大仙祠', lon: 114.122, lat: 22.378, y: 0.16 },
-  { id: 'boctower', n: '中銀大廈', lon: 114.242, lat: 22.228, y: 0.36 },
+  { id: 'tinsing', n: '天星小輪', en: "Star Ferry", lon: 114.056, lat: 22.238, y: 0.1 },
+  { id: 'cangaaci', n: '陳家祠', en: "Chun-Ka-Chie Temple", lon: 113.05, lat: 23.16, y: 0.21 },
+  { id: 'zijiguk', n: '廣東諮議局', en: "Kwangtung Provincial Assembly", lon: 113.48, lat: 23.18, y: 0.25 },
+  { id: 'kapok', n: '紅棉', en: "Cotton Tree", lon: 113.66, lat: 23.23, y: 0.22 },
+  { id: 'tower', n: '廣州塔', en: "Canton Tower", lon: 113.36, lat: 22.99, y: 0.50 },
+  { id: 'diulau', n: '瑞石樓', en: "Seoisek Tower", lon: 112.62, lat: 22.31, y: 0.32 },
+  { id: 'ruins', n: '大三巴', en: "Ruins of St. Paul's", lon: 113.49, lat: 22.23, y: 0.26 },
+  { id: 'bridge', n: '港珠澳大橋', en: "Hong Kong–Zyuhoi–Macao Bridge", lon: 113.72, lat: 22.25, y: 0.14 },
+  { id: 'naamtau', n: '南頭古城門', en: "Nam Tau Old City Gate", lon: 113.92, lat: 22.54, y: 0.22 },
+  { id: 'wongtaisin', n: '黃大仙祠', en: "Wong Tai Sin Temple", lon: 114.122, lat: 22.378, y: 0.16 },
+  { id: 'boctower', n: '中銀大廈', en: "Bank of China Tower", lon: 114.242, lat: 22.228, y: 0.36 },
 ];
 
 // `places` are the cities and ranges a chapter's own copy names (`say` and `reach` in index.astro), spelt as in
