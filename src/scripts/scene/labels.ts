@@ -1,8 +1,9 @@
 // @ts-nocheck
-// 56 Cantonese city markers, off-scene 3D raycast hover proxies & collision-free Syun-paper cartouche placement.
+// 56 Cantonese city markers, off-scene 3D raycast hover/tap proxies & collision-free Syun-paper cartouche placement.
 import * as THREE from 'three';
 import { DATA } from '../../data/river';
 import { RED, INK, GROUND, TELE_MUL, v3, clamp } from './constants';
+import { bindTapSelection } from './tap-selection';
 
 export function createLabelSystem({
   scene,
@@ -77,7 +78,7 @@ export function createLabelSystem({
     scene.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: kind === 'sheer' })));
   }
 
-  // Off-scene 3D raycast hit-volumes for every architectural/cultural model (0 draw calls; reveals name only on hover!)
+  // Off-scene 3D raycast hit-volumes for every architectural/cultural model (0 draw calls; reveals name on hover/tap).
   const hitProxyMat = new THREE.MeshBasicMaterial();
   const sightHitProxies = [];
   const boatHitProxies = [];
@@ -208,7 +209,7 @@ export function createLabelSystem({
   }
   labels.sort((a, b) => a.priority - b.priority);
 
-  // Pointer raycaster to detect hovering any 3D architectural/cultural model
+  // Pointer raycaster shared by mouse hover and touch/pen selection.
   const raycaster = new THREE.Raycaster();
   const pointerNDC = new THREE.Vector2(-99, -99);
   let pointerClientX = -1;
@@ -217,19 +218,65 @@ export function createLabelSystem({
   let pointerOverUI = false;
   let hoveredLabelSight = null;
   let hoveredSight = null;
+  let tappedSight = null;
+  let touchPointer = false;
+
+  function readPointer(e) {
+    touchPointer = e.pointerType !== 'mouse';
+    const rect = pin.getBoundingClientRect();
+    pointerClientX = e.clientX - rect.left;
+    pointerClientY = e.clientY - rect.top;
+    pointerInsidePin =
+      pointerClientX >= 0 && pointerClientX <= rect.width && pointerClientY >= 0 && pointerClientY <= rect.height;
+    const tgt = e.target;
+    hoveredLabelSight = tgt?.closest?.('.lb.cu')?.dataset?.c || null;
+    pointerOverUI =
+      !hoveredLabelSight && Boolean(tgt?.closest?.('.hd, .hero:not(.off), .panel.on, .all.on, .play, button, a, input'));
+  }
+
+  // Hover and taps use the same hit boxes, including the chosen instance of a tree or boat.
+  function sightAtPointer() {
+    if (hoveredLabelSight) return hoveredLabelSight;
+    if (!pointerInsidePin || pointerOverUI || W <= 0 || H <= 0) return null;
+    pointerNDC.set((pointerClientX / W) * 2 - 1, -(pointerClientY / H) * 2 + 1);
+    raycaster.setFromCamera(pointerNDC, camera);
+    const hit = raycaster.intersectObjects(sightHitProxies, false)[0]?.object;
+    const name = hit?.userData.name || null;
+    if (typeof hit?.userData.boatIdx === 'number') activeBoatIdx = hit.userData.boatIdx;
+    if (typeof hit?.userData.hungtausyunIdx === 'number') activeHungtausyunIdx = hit.userData.hungtausyunIdx;
+    if (hit?.userData.at) sightByName.get(name)?.p.copy(hit.userData.at);
+    return name;
+  }
+
+  const clearTappedSight = bindTapSelection(window, {
+    isMapTarget: (e) => {
+      readPointer(e);
+      return pointerInsidePin && !pointerOverUI && pin.contains(e.target);
+    },
+    select: () => {
+      tappedSight = sightAtPointer();
+      // Touch pointerleave follows pointerup; the selected name must survive it.
+      pointerInsidePin = false;
+      hoveredLabelSight = null;
+    },
+    clear: () => {
+      if (!tappedSight) return;
+      tappedSight = null;
+      hoveredSight = null;
+      pointerInsidePin = false;
+      hoveredLabelSight = null;
+    },
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTappedSight();
+  });
 
   window.addEventListener(
     'pointermove',
     (e) => {
-      const rect = pin.getBoundingClientRect();
-      pointerClientX = e.clientX - rect.left;
-      pointerClientY = e.clientY - rect.top;
-      pointerInsidePin =
-        pointerClientX >= 0 && pointerClientX <= rect.width && pointerClientY >= 0 && pointerClientY <= rect.height;
-      const tgt = e.target;
-      hoveredLabelSight = tgt?.closest?.('.lb.cu')?.dataset?.c || null;
-      pointerOverUI =
-        !hoveredLabelSight && Boolean(tgt?.closest?.('.hd, .hero:not(.off), .panel.on, .all.on'));
+      if (e.pointerType !== 'mouse') return;
+      clearTappedSight();
+      readPointer(e);
     },
     { passive: true },
   );
@@ -241,21 +288,8 @@ export function createLabelSystem({
   });
 
   function updateHoveredSight() {
-    if (hoveredLabelSight) {
-      hoveredSight = hoveredLabelSight;
-    } else if (!pointerInsidePin || pointerOverUI || W <= 0 || H <= 0) {
-      hoveredSight = null;
-    } else {
-      pointerNDC.set((pointerClientX / W) * 2 - 1, -(pointerClientY / H) * 2 + 1);
-      raycaster.setFromCamera(pointerNDC, camera);
-      const hits = raycaster.intersectObjects(sightHitProxies, false);
-      const hit = hits.length > 0 ? hits[0].object : null;
-      hoveredSight = hit ? hit.userData.name : null;
-      if (typeof hit?.userData.boatIdx === 'number') activeBoatIdx = hit.userData.boatIdx;
-      if (typeof hit?.userData.hungtausyunIdx === 'number') activeHungtausyunIdx = hit.userData.hungtausyunIdx;
-      if (hit?.userData.at) sightByName.get(hoveredSight)?.p.copy(hit.userData.at); // the name moves to this tree
-    }
-    pin.style.cursor = hoveredSight ? 'pointer' : '';
+    hoveredSight = tappedSight || (touchPointer ? null : sightAtPointer());
+    pin.style.cursor = !tappedSight && hoveredSight ? 'pointer' : '';
   }
 
   function measureLabels() {
@@ -388,7 +422,7 @@ export function createLabelSystem({
       const isHoveredSight = isSight && hoveredSight === l.name;
       const inFrustumZ = tmp.z > -1 && tmp.z < 1;
       if (isSight) {
-        // Architectural/cultural models ONLY show their name cartouche when hovered!
+        // Architectural/cultural names appear on hover or after a touch/pen tap.
         if (isHoveredSight && inFrustumZ) {
           targetOp = 1;
         }
@@ -501,6 +535,7 @@ export function createLabelSystem({
 
   return {
     setLabelViewport,
+    clearTappedSight,
     updateHoveredSight,
     placeLabels,
     setStretch,

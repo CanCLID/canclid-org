@@ -206,6 +206,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
   // steps aside; Esc, the button again, or scrolling the page gives the camera back to the scroll.
   const playBtn = document.querySelector<HTMLButtonElement>('.play-btn');
   const setPlaying = (on: boolean) => {
+    labelSys.clearTappedSight();
     document.documentElement.classList.toggle('playing', on);
     if (!on) {
       nav.turnPages();
