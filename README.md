@@ -47,7 +47,11 @@ Cloudflare 支援以 [版本檔同 packageManager 固定建置工具](https://de
 
 英文地名、河名、山名同景點名按 [譯名表](docs/english-names.md) 維護，原始研究紀錄喺 `docs/name-research/*.json`。表涵蓋地圖上嘅 137 個名，同文案／metadata 用到嘅額外名稱；逐項保留來源、原文寫法、頁碼或者定位、其他寫法、歷史所指、採用規則同把握程度。
 
-改研究紀錄後，執行 `npm run names:sync`，同步生成譯名表、`src/data/english-names.ts` 同 `river.ts` 嘅 `en` 欄位。`npm run check:names` 只檢查，唔寫檔，會擋住來源同生成結果唔一致嘅更改。
+供維護者逐項覆核嘅 [審核表（Markdown）](docs/english-name-review.md) 同 [可搜尋審核表（HTML，下載後用瀏覽器開）](docs/english-name-review.html) 涵蓋全部 147 項，HTML 預設顯示現有研究標籤為歷史來源嘅 102 項，另可篩選 20 項現代官方／通用名同 25 項粵拼後備。每項有中文摘要、來源年份、核證層級、異文同限制；歷史來源標籤唔等於每項都已親見 1958 年前原刊。HTML 審閱結果只存喺當前瀏覽器，可匯出 JSON；唔會自行修改網站或研究記錄。
+
+審核摘要喺 `docs/name-review/*.json`，按中文身份鍵同研究來源配對。改研究內容時要一併修訂相關摘要、年份同限制，唔可以將事件年份當成刊年。`additionalSources` 可記錄有獨立網址、定位同原文嘅補證。
+
+改研究紀錄後，執行 `npm run names:sync`，同步生成兩份審核表、完整譯名表、`src/data/english-names.ts` 同 `river.ts` 嘅 `en` 欄位。只改審核摘要時可用 `npm run names:review`。`npm run check:names` 只檢查，唔寫檔，會擋住來源同所有生成結果唔一致嘅更改；`npm run check:name-review` 可單獨檢查審核表。
 
 用有原始來源支持嘅傳統西文寫法，唔用現代普通話拼音替代。幾個歷史寫法都有根據時，優先用粵音為本嗰個；舊縣名同今日城市唔一定同一個治所，必須核對位置。非拼音嘅官方英文名可以沿用。經研究仍搵唔到傳統譯名先用 `to-jyutping` 生成後備：去聲調數字、連寫、首字母大寫；表內要清楚標成生成後備，唔可以寫成歷史實證。把握唔高嘅項目連同研究表一併提交，交畀維護者事後審閱。
 

@@ -28,19 +28,35 @@
     "n": "南寧",
     "en": "Nanning",
     "sourceType": "historical",
-    "sourceTitle": "Directory of Protestant Missions in China, 1917; Report on the Post Office for 1916",
-    "url": "https://divinity-adhoc.library.yale.edu/directories/new/1917_directory.pdf#page=114",
-    "locator": "1917 directory printed page 89, PDF page 114, left column near bottom; corroboration: 1916 Post Office report printed page 30, PDF page 86, Kwangsi District item 1",
-    "original": "南寧府 Nanning, Si. 1898.",
+    "sourceTitle": "Engineering News and American Railway Journal, 5 July 1900, volume XLIV, no. 1",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Engineering_News-Record_and_American_Railway_Journal_1900-07-05-_Vol_44_Iss_1_%28IA_sim_enr_1900-07-05_44_1%29.pdf#page=4",
+    "locator": "Printed page 4, PDF page 4, lower right column: two occurrences of the exact unhyphenated Nanning in the railway discussion, including a connection with Pa Khoi.",
+    "original": "Nanning",
+    "additionalSources": [
+      {
+        "title": "Imperial Maritime Customs, Index to the Postal Working Map (first issue April 1903; Shanghai printing 1904)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Index_to_the_postal_working_map_%28IA_indextopostalwor00chin%29.pdf#page=108",
+        "locator": "Printed page 94, PDF page 108, last row; publication title page is PDF page 7.",
+        "original": "Nanning-fu — 南寧府 — Kuangsi — Wuchow"
+      },
+      {
+        "title": "Directory of Protestant Missions in China, 1917",
+        "url": "https://divinity-adhoc.library.yale.edu/directories/new/1917_directory.pdf#page=114",
+        "locator": "Printed page 89, PDF page 114, left column near bottom.",
+        "original": "南寧府 Nanning, Si. 1898."
+      }
+    ],
     "alternatives": [],
     "referent": "Historical Nanning urban mission / postal centre; the site marks the city at 108.33 E, 22.81 N, not the full historic prefecture's boundary.",
     "confidence": "high",
     "rule": "Use the directly attested historical spelling. Nanning predates Hanyu Pinyin despite matching its modern spelling.",
-    "notes": "Both original scanned pages were visually checked. No Cantonese-based alternative was established in the bounded search. The 1898 in the directory denotes mission opening, not publication year.",
+    "notes": "The original 1900 journal page and 1904 bilingual postal row and title page were visually checked in the follow-up review. The 1917 directory and Report on the Post Office for 1916, printed page 30 / PDF page 86, Kwangsi District item 1 (Nanning), were visually checked during the initial research; the 1916 report row was checked again in the follow-up. These establish use by 1900, not the first-ever use or the phonetic origin of the spelling. No Cantonese-based alternative was established in the bounded search. Matching the modern toneless Hanyu Pinyin spelling does not make the earlier attestations instances of the 1958 scheme. The 1898 in the directory denotes mission opening, not publication year.",
     "searches": [
       "\"Nanning\" 1911 1910 Kwangsi gazetteer",
       "Directory of Protestant missions 1917 南寧 Nanning",
-      "1916 Report on the Post Office Kwangsi District Nanning"
+      "1916 Report on the Post Office Kwangsi District Nanning",
+      "Engineering News and American Railway Journal 5 July 1900 Nanning Pa Khoi",
+      "Index to the Postal Working Map 1904 Nanning-fu 南寧府 page 94"
     ]
   },
   {

@@ -1,0 +1,219 @@
+[
+  {
+    "n": "花山岩畫",
+    "summary": "按現名生成 Faasaan，再配 Rock Art；指寧明花山岩畫。",
+    "evidence": "UNESCO 頁面確認岩畫及現行名稱 Huashan；Faasaan 由 to-jyutping 生成，並非歷史用例。",
+    "years": "未核刊年；當代機構網頁",
+    "cautions": ["Faasaan Rock Art 並非 UNESCO 正式英文名。", "有限搜尋未核實可用舊名，唔代表舊名不存在。"]
+  },
+  {
+    "n": "龍象塔",
+    "summary": "用粵拼生成 Lungzoeng，配建築類型 Pagoda。",
+    "evidence": "景區營運者中文頁確認龍象塔；未核實傳統拉丁字母名，英文屬項目生成名。",
+    "years": "未核刊年；當代景區網頁",
+    "cautions": ["Lungzoeng Pagoda 唔係已證實歷史譯名。"]
+  },
+  {
+    "n": "英國駐北海領事館",
+    "summary": "採舊地名 Pakhoi，加 British Consulate 說明建築用途。",
+    "evidence": "1922 年《Directory and Chronicle》電子轉錄見 Pakhoi、British Consul；現存館址另有研究者現場攝影支持。",
+    "years": "1922；館址攝影文章 2020",
+    "cautions": ["未逐頁對照 1922 年原刊影像。", "British Consulate, Pakhoi 係編輯組合，唔係原刊逐字全名；1877 係記事日期。"]
+  },
+  {
+    "n": "經略台真武閣",
+    "summary": "經略、真武分別生成 Gingloek、Zanmou，配 Terrace、Pavilion。",
+    "evidence": "機構中文文章支持真武閣及經略台基座嘅關係；英文專名由 to-jyutping 生成。",
+    "years": "來源網址標示 2025；未另核刊年",
+    "cautions": ["來源唔支持整串英文名，屬項目新構成名。"]
+  },
+  {
+    "n": "龍母聖像",
+    "summary": "神號譯作 Dragon Mother，加 Statue，指梧州龍母雕像。",
+    "evidence": "2007 年新聞及照片確認雕像；香港政府文物報告另有 Dragon Mother 神號譯法。",
+    "years": "中文報道 2007；神號英譯報告刊年未核",
+    "cautions": ["Dragon Mother Statue 係編輯組合；機構來源唔等於官方核定全名。", "現有證據唔係歷史英文全名用例。"]
+  },
+  {
+    "n": "黃姚古戲台",
+    "summary": "黃姚生成 Wongjiu，加 Old Opera Stage。",
+    "evidence": "古鎮官網確認中文地標；英文係粵拼配類型譯詞，未核實舊式英文名。",
+    "years": "未核刊年；1524 係戲台始建年",
+    "cautions": ["Wongjiu Old Opera Stage 唔係已證實歷史專名。"]
+  },
+  {
+    "n": "悅城龍母廟",
+    "summary": "保留 Yut Sing，神號及廟宇類型寫作 Dragon Mother Temple。",
+    "evidence": "1904 年 Kerr 原刊印頁 74／PDF 頁 82 已核影像；原文見 Yut Sing、Mother of the Dragon。",
+    "years": "1904",
+    "cautions": ["Dragon Mother Temple, Yut Sing 係舊地名加編輯譯詞，原刊冇逐字使用整串名稱。"]
+  },
+  {
+    "n": "荔枝",
+    "summary": "沿用植物常名 Lychee，對應 Litchi chinensis。",
+    "evidence": "漁護署植物表 PDF 頁 9 直接列中英文名及學名。",
+    "years": "檔名標示 2017；未另核刊年",
+    "cautions": ["屬物種常名，唔係歷史地名；只引用物種名稱，唔移用城門標本位置。"]
+  },
+  {
+    "n": "細葉榕",
+    "summary": "沿用植物常名 Chinese Banyan，對應 Ficus microcarpa。",
+    "evidence": "政府古樹名木記錄直接對應細葉榕、Chinese Banyan 及學名。",
+    "years": "未核刊年；當代政府資料庫",
+    "cautions": ["屬物種常名；場景植物唔係資料庫中嗰棵香港登記樹木。"]
+  },
+  {
+    "n": "法國公使署",
+    "summary": "依原法文職能譯作 French Administrator's Residence，避免誤指外交公使館。",
+    "evidence": "1931 年法文原刊 PDF 頁 27 提取文字見 Résidence actuelle de l’Administrateur en chef；1932 年地方預算另列 Hôtel de la Résidence。",
+    "years": "1931；另引 1932 年度地方預算（刊年未另核）",
+    "cautions": ["只核掃描本提取文字，未睇到該頁像素。", "現用英文係歷史法文稱呼嘅編輯翻譯，唔係 1931 年英文用例。"]
+  },
+  {
+    "n": "遂溪醒獅",
+    "summary": "採縣名舊拼法 Suikai，加 Lion Dance 指遂溪醒獅。",
+    "evidence": "《最新中外地名辭典》附錄印頁 (27)／分卷 10 PDF 頁 138 搜尋索引見 Suikai 遂溪（粵）；非遺名錄另確認項目指涉。",
+    "years": "版次及刊年未核",
+    "cautions": ["下載遇 403，未逐字睇到原頁像素；刊年仍待核。", "Suikai Lion Dance 係舊地名加類型譯詞，唔係已見整串舊英文名。"]
+  },
+  {
+    "n": "梅關古道",
+    "summary": "採 Mei Pass，加 Old Road 說明古道。",
+    "evidence": "1856 年 Meadows 著作 PDF 頁 122 提取文字見 Mei kwan (or Mei pass)；政府資料另支持古道位置。",
+    "years": "1856",
+    "cautions": ["只核掃描本提取文字，未睇到該頁像素。", "Mei 同現代拼音字母相同，但已有 1856 年用例；唔因此證明以粵音為本。", "Old Road 係編輯英譯。"]
+  },
+  {
+    "n": "東坡書院",
+    "summary": "東坡生成 Dungbo，保留 Academy，指海南儋州書院。",
+    "evidence": "海南政府英文頁用 Dongpo Academy；本項目按規則改用粵拼專名 Dungbo。",
+    "years": "來源網址標示 2023；未另核刊年",
+    "cautions": ["Dungbo Academy 係生成名，唔係來源原稱。", "搜尋所見香港 Tung Po 同名機構指涉唔同，未採用。"]
+  },
+  {
+    "n": "南華寺靈照塔",
+    "summary": "塔名生成 Lingziu Pagoda，寺名保留已核舊稱 Nam Wa Temple。",
+    "evidence": "機構中文資料確認靈照塔；Nam Wa Temple 另有 1904 年 Kerr 原刊印頁 82／PDF 頁 90 影像支持。",
+    "years": "寺名用例 1904；塔名中文來源刊年未核",
+    "cautions": ["Lingziu 係生成粵拼；完整標籤係新舊構件組合，唔係 1904 年原刊全名。", "宋代係塔嘅歷史年代，唔係英文用例年代。"]
+  },
+  {
+    "n": "披雲樓",
+    "summary": "披雲生成 Peiwan，加 Tower，指肇慶古城牆上嘅樓。",
+    "evidence": "政府轉載現場報道及圖片支持中文地標；英文由粵拼同類型譯詞組成。",
+    "years": "來源網址標示 2024；未另核刊年",
+    "cautions": ["Peiwan Tower 係生成名，未找到可核實傳統英文名。"]
+  },
+  {
+    "n": "清暉園",
+    "summary": "清暉生成 Cingfai，加 Garden，指順德大良清暉園。",
+    "evidence": "廣東外事辦雙語頁用 Qinghui Garden；Cingfai 係依項目規則生成。",
+    "years": "未核刊年；當代政府網頁",
+    "cautions": ["另見 Ching Fai Garden 活動用例，但未核實 1958 年前原件或權威沿用。", "Cingfai Garden 唔係已證實歷史定名。"]
+  },
+  {
+    "n": "水松",
+    "summary": "沿用植物常名 Water Pine，對應 Glyptostrobus pensilis。",
+    "evidence": "漁護署 2024 年 3 月植物表印頁／PDF 頁 3 直接對應中英文及學名。",
+    "years": "2024",
+    "cautions": ["屬物種常名，唔係地方舊稱；亦唔指某片香港樹林。"]
+  },
+  {
+    "n": "龍舟",
+    "summary": "沿用船類常名 Dragon Boat。",
+    "evidence": "海事處 2026 年第 96 號通告使用 Dragon Boat Race、dragon boats。",
+    "years": "2026",
+    "cautions": ["屬當代機構用語支持嘅普通物件名，唔係歷史地名。", "場景船隻唔代表通告所述青衣賽事。"]
+  },
+  {
+    "n": "紅頭船",
+    "summary": "從 Red-headed Junk Site 抽取船類名 Red-headed Junk。",
+    "evidence": "香港中文大學（深圳）書院 2025 年實地考察文章使用 Red-headed Junk Site。",
+    "years": "2025",
+    "cautions": ["現用船名由遺址名稱抽取，唔係已核舊時英文船名。", "場景船隻唔代表澄海遺址位置。"]
+  },
+  {
+    "n": "天星小輪",
+    "summary": "沿用營運者名稱 Star Ferry。",
+    "evidence": "天星小輪官方網站直接使用 Star Ferry。",
+    "years": "未核刊年；當代營運者網頁",
+    "cautions": ["呢條依據係現行官方用名，未用嚟確立最早歷史用例。"]
+  },
+  {
+    "n": "陳家祠",
+    "summary": "採舊照片題記嘅粵音寫法 Chun-Ka-Chie Temple。",
+    "evidence": "Historical Photographs of China 館藏 Tr02-094 逐字轉錄原裝裱題記 CHUN-KA-CHIE TEMPLE, CANTON.，並識別為陳家祠／陳氏書院。",
+    "years": "照片估計為 1920 年代；非確定刊年",
+    "cautions": ["核實層級係館藏原題記轉錄，唔係本次直接逐字核照片像素。", "照片年代係估計值。"]
+  },
+  {
+    "n": "廣東諮議局",
+    "summary": "採傳統省名 Kwangtung，同檔案編目用語 Provincial Assembly。",
+    "evidence": "哥倫比亞大學檔案編目印頁 4／PDF 頁 5 見 Kwangtung Provincial Assembly；香港教育局古蹟表另支持 Assembly。",
+    "years": "編目約 1988–1991；唔係 1911 年用例",
+    "cautions": ["來源屬後出檔案編目，未證整串英文名喺清末已使用。", "1878–1911 係編目所涵蓋材料年代，唔係英文名稱刊年；同期原刊仍可補強。"]
+  },
+  {
+    "n": "紅棉",
+    "summary": "用植物常名 Cotton Tree，對應 Bombax ceiba。",
+    "evidence": "立法會樹木資料附錄 G 列 Cotton Tree (Bombax ceiba, 木棉)。",
+    "years": "文件歸入 2010–2011 年度；未另核刊年",
+    "cautions": ["屬物種常名；唔單靠 Kapok，以免同 Ceiba pentandra 混淆。"]
+  },
+  {
+    "n": "廣州塔",
+    "summary": "沿用官方非拼音英文名 Canton Tower。",
+    "evidence": "廣州塔營運者英文網站直接使用 Canton Tower。",
+    "years": "未核刊年；當代營運者網頁",
+    "cautions": ["屬現行官方名稱，唔係古蹟歷史譯名。"]
+  },
+  {
+    "n": "瑞石樓",
+    "summary": "瑞石生成 Seoisek，加 Tower，指開平錦江里瑞石樓。",
+    "evidence": "開平政府旅遊冊 PDF 頁 2 寫 Kaiping Ruishi Building；Seoisek 由粵拼生成。",
+    "years": "未核刊年；當代政府旅遊冊",
+    "cautions": ["Seoisek Tower 係項目生成名，唔係旅遊冊原稱。", "Tower 係建築類型譯詞，唔代表官方將 Building 改名。"]
+  },
+  {
+    "n": "大三巴",
+    "summary": "採澳門旅遊局短名 Ruins of St. Paul's。",
+    "evidence": "旅遊局世界遺產冊 PDF 頁 9 第 21 項正文有 Ruins of St. Paul’s，長標題另列學院、教堂、前地及石階。",
+    "years": "未核刊年；當代官方旅遊冊",
+    "cautions": ["本條係現行官方短名依據，未查定最早歷史用例。"]
+  },
+  {
+    "n": "港珠澳大橋",
+    "summary": "保留 Hong Kong、Macao，將 Zhuhai 按規則替換為粵拼生成嘅 Zyuhoi。",
+    "evidence": "官方網站使用 Hong Kong-Zhuhai-Macao Bridge；現用中間構件由珠海嘅粵拼生成。",
+    "years": "未核刊年；當代政府網頁",
+    "cautions": ["Hong Kong–Zyuhoi–Macao Bridge 係項目構成名，唔係政府正式橋名或歷史用例。"]
+  },
+  {
+    "n": "南頭古城門",
+    "summary": "採機構名稱表所載 Nam Tau，配 Old City Gate 指南頭古城南門。",
+    "evidence": "香港天主教教區檔案館名稱表直接對應 Nam Tau／Nantou／南頭；深圳政府景點頁另支持城門指涉。",
+    "years": "名稱表刊年未核",
+    "cautions": ["未證名稱表屬 1958 年前原刊，故只列機構沿用名。", "Old City Gate 係編輯描述，唔係名稱表所載整串專名。"]
+  },
+  {
+    "n": "黃大仙祠",
+    "summary": "採管理機構用名 Wong Tai Sin Temple，指香港九龍嗇色園。",
+    "evidence": "嗇色園官方常見問題頁直接使用 Wong Tai Sin Temple。",
+    "years": "未核刊年；當代管理機構網頁",
+    "cautions": ["依據係現行官方名稱，未查定最早歷史用例；唔移用至其他同名廟宇。"]
+  },
+  {
+    "n": "中銀大廈",
+    "summary": "採香港中銀官方名稱 Bank of China Tower，只省去括號縮寫 BOC。",
+    "evidence": "中銀香港官方頁確認中環花園道大廈名稱；場景建築註解亦指香港貝聿銘作品。",
+    "years": "未核香港頁刊年；澳門對照頁網址標示 2009",
+    "cautions": ["場景座標經佈局移位，唔應按示意座標誤認澳門建築。", "澳門官方名稱為 Bank of China Building；正文提兩座時用描述性複數 Bank of China buildings。"]
+  },
+  {
+    "n": "南華寺",
+    "summary": "採原刊直接對應南華古寺嘅 Nam Wa Temple。",
+    "evidence": "1904 年 Kerr 原刊印頁 82／PDF 頁 90 已核影像，Nam Wa Temple 同南華古寺並列；1886 年 Henry 著作章目另見 Nam-wa Monastery。",
+    "years": "主證 1904；另一形式見 1886",
+    "cautions": ["主證係已核影像嘅 1904 年用例；1886 年另一形式未在此升格成同等影像核證。"]
+  }
+]

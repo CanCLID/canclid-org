@@ -15,6 +15,14 @@ for (const row of records) {
   assert.ok(['high', 'medium', 'low'].includes(row.confidence), `${row.n}: unknown confidence`);
   assert.ok(Array.isArray(row.alternatives), `${row.n}: alternatives must be an array`);
   assert.ok(Array.isArray(row.searches) && row.searches.length, `${row.n}: research log is required`);
+  if (row.additionalSources !== undefined) {
+    assert.ok(Array.isArray(row.additionalSources), `${row.n}: additionalSources must be an array`);
+    for (const source of row.additionalSources) {
+      for (const key of ['title', 'url', 'locator', 'original']) {
+        assert.ok(typeof source[key] === 'string' && source[key].trim(), `${row.n}: additional source ${key} is required`);
+      }
+    }
+  }
   assert.ok(!byName.has(row.n), `Duplicate research: ${row.n}`);
   assert.ok(!/\p{Script=Han}/u.test(row.en), `English display name contains Chinese: ${row.n}`);
   byName.set(row.n, row);
@@ -55,7 +63,8 @@ for (const [group, names] of sections) {
   doc += `\n## ${group}（${names.length}）\n\n| 中文身份鍵 | 英文顯示名／類型／把握 | 原樣寫法及其他寫法 | 出處／定位 | 所指地點 | 採用規則及備註 |\n|---|---|---|---|---|---|\n`;
   for (const n of names) {
     const r = byName.get(n);
-    doc += `| ${cell(n)} | ${cell(r.en)}<br>${r.sourceType} / ${r.confidence} | ${cell(r.original)}<br>其他：${cell(r.alternatives.length ? r.alternatives : '無另採用')} | [${cell(r.sourceTitle)}](${r.url})<br>${cell(r.locator)} | ${cell(r.referent)} | ${cell(r.rule)}<br>${cell(r.notes)} |\n`;
+    const extraSources = (r.additionalSources ?? []).map(source => `<br>[${cell(source.title)}](${source.url})：${cell(source.locator)}；原文：${cell(source.original)}`).join('');
+    doc += `| ${cell(n)} | ${cell(r.en)}<br>${r.sourceType} / ${r.confidence} | ${cell(r.original)}<br>其他：${cell(r.alternatives.length ? r.alternatives : '無另採用')} | [${cell(r.sourceTitle)}](${r.url})<br>${cell(r.locator)}${extraSources} | ${cell(r.referent)} | ${cell(r.rule)}<br>${cell(r.notes)} |\n`;
   }
 }
 doc += '\n正文別稱：陳氏書院 → 陳家祠；真武閣 → 經略台真武閣。兩者共享同一份研究記錄，唔另創拼法。\n';

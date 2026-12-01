@@ -12,8 +12,10 @@
     "preview": "astro preview",
     "font": "node scripts/subset-font.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "names:sync": "node scripts/sync-english-names.mjs",
-    "check:names": "node scripts/sync-english-names.mjs --check",
+    "names:sync": "node scripts/sync-english-names.mjs && node scripts/build-name-review.mjs",
+    "check:names": "node scripts/sync-english-names.mjs --check && node scripts/build-name-review.mjs --check",
+    "names:review": "node scripts/build-name-review.mjs",
+    "check:name-review": "node scripts/build-name-review.mjs --check",
     "og": "node scripts/make-og.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "deploy": "wrangler deploy"
