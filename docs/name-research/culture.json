@@ -1,0 +1,635 @@
+[
+  {
+    "n": "花山岩畫",
+    "en": "Faasaan Rock Art",
+    "sourceType": "jyutping",
+    "sourceTitle": "UNESCO World Heritage Centre — Zuojiang Huashan Rock Art Cultural Landscape",
+    "url": "https://whc.unesco.org/en/list/1508",
+    "locator": "Title; Protection and management requirements (Ningming Huashan)",
+    "original": "Zuojiang Huashan Rock Art Cultural Landscape",
+    "alternatives": [
+      "Huashan Rock Art"
+    ],
+    "referent": "Ningming Huashan rock paintings on the Ming River, part of the UNESCO property; not the entirety of all 38 rock-art sites.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component.",
+    "notes": "花山由 to-jyutping 產生 faa1 saan1。來源用 Huashan；Faasaan Rock Art 係依本項目規則構成，唔係 UNESCO 正式英文名。已查 UNESCO 同舊式寫法，未核實可用嘅傳統英文名；唔表示舊名不存在。",
+    "searches": [
+      "site:whc.unesco.org Zuojiang Huashan Rock Art Cultural Landscape",
+      "\"Huashan\" \"Fashan\" rock art historical"
+    ]
+  },
+  {
+    "n": "龍象塔",
+    "en": "Lungzoeng Pagoda",
+    "sourceType": "jyutping",
+    "sourceTitle": "南寧青秀山風景區 — 龍象塔",
+    "url": "https://www.qxsfjq.com/Introduction.html?Title=%E9%BE%99%E8%B1%A1%E5%A1%94&bindStyle=list&columnId=47&fy=2&type=2",
+    "locator": "Attraction title 龍象塔",
+    "original": "龙象塔",
+    "alternatives": [
+      "Longxiang Tower",
+      "青山塔"
+    ],
+    "referent": "Longxiang Pagoda on Qingxiu Mountain in Nanning.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component.",
+    "notes": "官方營運者中文頁確認景點；Lungzoeng 由 lung4 zoeng6 產生，Pagoda 係建築類型嘅英譯。搜尋見現代 Longxiang 寫法，未查得合規傳統名。",
+    "searches": [
+      "\"Longxiang Pagoda\" official",
+      "\"Longxiang\" \"Pagoda\"",
+      "龙象塔 site:gov.cn",
+      "\"龙象塔\" 青秀山 官方"
+    ]
+  },
+  {
+    "n": "英國駐北海領事館",
+    "en": "British Consulate, Pakhoi",
+    "sourceType": "historical",
+    "sourceTitle": "The Directory and Chronicle for China, Japan etc. (1922), Pakhoi section",
+    "url": "https://www.histsyn.com/1980/01/directoryandchronicle1922part023.html",
+    "locator": "Pakhoi heading and paragraph about the British Consul raising his flag on 1 May 1877",
+    "original": "Pakhoi; British Consul",
+    "alternatives": [
+      "Pak-hoi",
+      "Beihai"
+    ],
+    "referent": "Former British consulate building in present-day Beihai, built in 1885 and later relocated within the school grounds.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "Pakhoi 係當時地名；British Consulate, Pakhoi 係以原文地名配上建築類型，唔聲稱整串名稱逐字見於原刊。此頁係原刊電子轉錄，本次未逐頁對照1922影像。現存建築由 Bristol 研究者現場攝影確認：https://hpchina.blogs.bristol.ac.uk/2020/05/07/trading-places-a-photographic-journey-through-chinas-former-treaty-ports/ 。",
+    "searches": [
+      "\"British Consulate\" \"Pakhoi\"",
+      "\"Pakhoi\" \"Consulate\" site:discovery.nationalarchives.gov.uk",
+      "\"British Consulate\" \"Beihai\" museum"
+    ]
+  },
+  {
+    "n": "經略台真武閣",
+    "en": "Gingloek Terrace and Zanmou Pavilion",
+    "sourceType": "jyutping",
+    "sourceTitle": "廣西紀檢監察網 — 散文丨真武承廉",
+    "url": "https://www.gxjjw.gov.cn/staticpages/20250813/gxjjw689c0287-198570.shtml",
+    "locator": "Opening paragraphs identifying Rong County Zhenwu Pavilion and its Jinglüetai foundation",
+    "original": "容县真武阁；经略台",
+    "alternatives": [
+      "Zhenwu Pavilion"
+    ],
+    "referent": "Zhenwu Pavilion on Jinglüetai in Rong County, Guangxi.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component.",
+    "notes": "經略 ging1 loek6、真武 zan1 mou5 由套件產生；Terrace、Pavilion 係普通名詞英譯。來源只支持中文名稱及兩者關係，唔係英文全名來源。短名真武閣可另作 Zanmou Pavilion。",
+    "searches": [
+      "\"Zhenwu Pavilion\" \"gov\"",
+      "\"真武阁\" site:gov.cn",
+      "真武阁 English Guangxi official tourism"
+    ]
+  },
+  {
+    "n": "龍母聖像",
+    "en": "Dragon Mother Statue",
+    "sourceType": "official",
+    "sourceTitle": "廣西新聞網 — 全國最高的龍母像在廣西梧州落成（組圖）",
+    "url": "https://v.gxnews.com.cn/a/958274",
+    "locator": "2007-02-10 report and reporter photographs of the 38-metre Wuzhou statue",
+    "original": "龙母像",
+    "alternatives": [
+      "Lung Mo"
+    ],
+    "referent": "The large Dragon Mother statue at the Wuzhou temple/park, not the separate Yuecheng temple.",
+    "confidence": "medium",
+    "rule": "Translate the deity title and the ordinary object noun; do not transfer a place-name romanization between different temples.",
+    "notes": "2007年現場報道及照片核實梧州雕像。Dragon Mother 係神號意譯，Statue 係普通名詞，英文全稱係編輯組合；並非報道原有英文名。神號英譯另見香港政府文物報告「Lung Mo 龍母 [Dragon Mother]」PDF頁318：https://www.heritage.gov.hk/filemanager/heritage/en/content_246/kowlooncityfinalreport.pdf 。sourceType official 指有機構來源嘅譯法，唔表示全名獲官方命名。",
+    "searches": [
+      "\"Dragon Mother\" statue Wuzhou government",
+      "龙母圣像 梧州 site:gov.cn",
+      "\"Lung Mo\" \"Dragon Mother\" site:gov.hk"
+    ]
+  },
+  {
+    "n": "黃姚古戲台",
+    "en": "Wongjiu Old Opera Stage",
+    "sourceType": "jyutping",
+    "sourceTitle": "黃姚古鎮官方網站 — 古戲台",
+    "url": "https://huangyao.cn/articleDetail.html?articleId=143&columnId=27",
+    "locator": "Title and first paragraph: the sole old stage in Huangyao, begun in 1524",
+    "original": "古戏台；黄姚古镇",
+    "alternatives": [
+      "Huangyao Ancient Stage"
+    ],
+    "referent": "Historic opera stage in Huangyao Ancient Town, Hezhou.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component.",
+    "notes": "黃姚由 wong4 jiu4 產生；Old Opera Stage 係類型英譯，唔係已證實傳統英文專名。查過政府及景區來源，未查得舊式英文名。",
+    "searches": [
+      "黄姚 古戏台 site:gov.cn",
+      "\"Huangyao ancient stage\""
+    ]
+  },
+  {
+    "n": "悅城龍母廟",
+    "en": "Dragon Mother Temple, Yut Sing",
+    "sourceType": "historical",
+    "sourceTitle": "John Glasgow Kerr, A Guide to the City and Suburbs of Canton (1904)",
+    "url": "https://static1.squarespace.com/static/5eb38e390317134fef4df566/t/64fa80f8bffcb50717f3894f/1694138623370/Kerr%2C%2BJohn%2BGlasgow%2C%2BA%2BGuide%2Bto%2Bthe%2BCity%2Band%2BSuburbs%2Bof%2BCanton%2B%281904%29.pdf#page=82",
+    "locator": "Printed p. 74; PDF p. 82; paragraph beginning 悅城 At Yut Sing",
+    "original": "Yut Sing; Mother of the Dragon",
+    "alternatives": [
+      "Yuecheng Dragon Mother Temple"
+    ],
+    "referent": "Dragon Mother temple at Yuecheng on the West River, not the Wuzhou statue.",
+    "confidence": "high",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "已逐字睇過原刊影像。原文用 Yut Sing 並描述供奉 Mother of the Dragon 嘅廟；本標籤把神號慣用英譯 Dragon Mother、類型 Temple 同傳統地名組合，唔聲稱整串係原刊逐字稱呼。",
+    "searches": [
+      "悅城 龍母廟 English \"Temple\"",
+      "Kerr 1904 Guide Canton Yut Sing Dragon"
+    ]
+  },
+  {
+    "n": "荔枝",
+    "en": "Lychee",
+    "sourceType": "official",
+    "sourceTitle": "Agriculture, Fisheries and Conservation Department — Plant List of Shing Mun Arboretum",
+    "url": "https://www.afcd.gov.hk/english/conservation/con_flo/con_flo_shing/files/20170804_Plant_List_of_Shing_Mun_Arboretum_website_use.pdf#page=9",
+    "locator": "PDF p. 9; Terrace S row for Litchi chinensis",
+    "original": "Litchi chinensis | 荔枝 | Lychee",
+    "alternatives": [
+      "Litchi chinensis"
+    ],
+    "referent": "The lychee species represented by the landscape trees, not a named arboretum tree.",
+    "confidence": "high",
+    "rule": "Ordinary species or vessel names are translated using an attested English common name; they are not place-name romanizations.",
+    "notes": "引用植物表核對同一物種嘅中英文名；唔將城門標本位置套到地圖植物。",
+    "searches": [
+      "site:afcd.gov.hk \"Litchi chinensis\" \"Lychee\""
+    ]
+  },
+  {
+    "n": "細葉榕",
+    "en": "Chinese Banyan",
+    "sourceType": "official",
+    "sourceTitle": "Register of Old and Valuable Trees — Tree Detail",
+    "url": "https://ovt.greening.gov.hk/detail.aspx?id=566&lang=en&m=13",
+    "locator": "Botanical Name, Common Name and Chinese Name fields",
+    "original": "Ficus microcarpa; Chinese Banyan; 榕樹（細葉榕）",
+    "alternatives": [
+      "Ficus microcarpa"
+    ],
+    "referent": "Ficus microcarpa represented in the scene, as explicitly identified in river.ts; not a specific registered tree.",
+    "confidence": "high",
+    "rule": "Ordinary species or vessel names are translated using an attested English common name; they are not place-name romanizations.",
+    "notes": "政府植物記錄直接對應細葉榕及 Chinese Banyan。此處只借用物種名稱；地圖唔係畫香港登記樹木。",
+    "searches": [
+      "site:gov.hk \"Ficus microcarpa\" \"Chinese Banyan\""
+    ]
+  },
+  {
+    "n": "法國公使署",
+    "en": "French Administrator's Residence",
+    "sourceType": "historical",
+    "sourceTitle": "Alfred Bonningue, La France à Kouang-Tchéou-Wan (1931)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/La_France_%C3%A0_Kouang-Tch%C3%A9ou-Wan.pdf#page=27",
+    "locator": "PDF p. 27; footnote under the account of taking possession",
+    "original": "Résidence actuelle de l’Administrateur en chef",
+    "alternatives": [
+      "Hôtel de la Résidence"
+    ],
+    "referent": "Former residence and offices of the French chief administrator at Fort-Bayard, now the Guangzhou Bay French administration heritage building in Xiashan, Zhanjiang.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "French Administrator’s Residence 係法文原稱嘅編輯英譯，唔聲稱係1931年英文名稱；保留中文 identity key 法國公使署，但唔照字面誤譯作外交 legation。法文原刊此句今次由掃描本電子提取核對，未成功取得該頁像素。1932地方預算亦列 Fort-Bayard 行政建築 Hôtel de la Résidence：https://upload.wikimedia.org/wikipedia/commons/5/5d/Compte_administratif_du_budget_local_du_territoire_de_Kouang-Tch%C3%A9ou-Wan_exercice_1932.pdf#page=18 。現存館址識別：https://www.zhanjiang.gov.cn/bmsd/content/post_2217313.html 。",
+    "searches": [
+      "\"Kouang\" \"Résidence\" \"Fort-Bayard\"",
+      "广州湾法国公使署旧址 site:zhanjiang.gov.cn"
+    ]
+  },
+  {
+    "n": "遂溪醒獅",
+    "en": "Suikai Lion Dance",
+    "sourceType": "historical",
+    "sourceTitle": "葛綏成編，最新中外地名辭典 — 英譯中國重地要名表",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/SSID-13275477_%E6%9C%80%E6%96%B0%E4%B8%AD%E5%A4%96%E5%9C%B0%E5%90%8D%E8%BE%AD%E5%85%B8_part_10.pdf#page=138",
+    "locator": "Appendix printed p. (27), PDF part 10 p. 138, left column",
+    "original": "Suikai 遂溪（粵）",
+    "alternatives": [
+      "Suixi",
+      "Seoikai"
+    ],
+    "referent": "Lion dance tradition associated with Suixi County in western Guangdong; the troupe is intentionally placed away from the town centre.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "Suikai 直接配對遂溪（粵），採傳統縣名加普通名詞 Lion Dance；唔聲稱整串係舊英文項目名。掃描本搜尋索引可見條目，本次下載遭403，未逐字睇到原頁像素，亦未確定此分卷版次年份，須在審閱時保留呢個限制。項目所指由國家非遺名錄確認：https://www.ihchina.cn/project_details/12871 （狮舞（广东醒狮），申報地遂溪縣）。",
+    "searches": [
+      "\"Sui-kai\" \"Suikai\"",
+      "\"Suikai\" \"遂溪\"",
+      "site:ihchina.cn 遂溪 醒狮"
+    ]
+  },
+  {
+    "n": "梅關古道",
+    "en": "Mei Pass Old Road",
+    "sourceType": "historical",
+    "sourceTitle": "Thomas Taylor Meadows, The Chinese and Their Rebellions (1856)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/The_Chinese_and_their_rebellions%3B_%28IA_chinesetheirrebe00mead%29.pdf#page=122",
+    "locator": "PDF p. 122; passage describing the Mei kwan / Mei ling crossing",
+    "original": "Mei kwan (or Mei pass)",
+    "alternatives": [
+      "Mei-ling Pass",
+      "Muigwaan Old Road"
+    ],
+    "referent": "Historic road through Mei Pass on the Guangdong–Jiangxi watershed near Nanxiong.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "Mei pass 係拼音制度之前嘅實際用例，唔因 Mei 同現代拼音表面相同而捨棄；Old Road 係古道嘅編輯英譯。只核對到掃描本提取文字，未成功睇到本頁像素。古道與梅關位置由南雄政府核實：https://www.gdnx.gov.cn/sgnxwgj/gkmlpt/content/2/2804/post_2804394.html 。有限搜尋未查得可採用嘅粵音傳統拼法。",
+    "searches": [
+      "\"Mui-ling\" pass",
+      "\"Mui-ling Pass\" China",
+      "\"Mei Kwan\" pass",
+      "\"Mei kwan\" \"Chinese and their rebellions\"",
+      "梅关古道 site:gdnx.gov.cn"
+    ]
+  },
+  {
+    "n": "東坡書院",
+    "en": "Dungbo Academy",
+    "sourceType": "jyutping",
+    "sourceTitle": "Hainan Provincial Government — “I am from Danzhou”: a two-day, one-night tour",
+    "url": "https://en.hainan.gov.cn/englishsite/Routes/202302/dbc763c6e1514bc1948314f5411615d0.shtml",
+    "locator": "Day 1 itinerary: Dongpo Academy — Zhonghe Ancient Town",
+    "original": "Dongpo Academy",
+    "alternatives": [
+      "Dongpo Academy"
+    ],
+    "referent": "Dongpo Academy in Zhonghe, Danzhou, Hainan; not a similarly named institution elsewhere.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component.",
+    "notes": "Dungbo 由 dung1 bo1 產生。政府英文頁採 Dongpo；本項目用粵拼後備改專名，保留 Academy。搜尋見香港 Tung Po 同名機構，因指涉不同未採用。",
+    "searches": [
+      "\"東坡書院\" \"Tung\"",
+      "Dongpo Academy site:en.hainan.gov.cn",
+      "Dongpo Academy Danzhou official"
+    ]
+  },
+  {
+    "n": "南華寺靈照塔",
+    "en": "Lingziu Pagoda, Nam Wa Temple",
+    "sourceType": "jyutping",
+    "sourceTitle": "廣東文史網 — 禪宗祖庭：南華禪寺",
+    "url": "https://www.gdwsw.gov.cn/wsbl/content/post_31318.html",
+    "locator": "Paragraph naming the Song-era 靈照塔 at 南華禪寺",
+    "original": "南华禅寺；灵照塔",
+    "alternatives": [
+      "Lingzhao Pagoda"
+    ],
+    "referent": "Lingzhao Pagoda inside Nanhua Temple at Qujiang, Shaoguan.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component. The parent temple retains its separately verified traditional name.",
+    "notes": "靈照由 ling4 ziu3 產生；查過塔名，未核實傳統拉丁字母寫法。Nam Wa Temple 另據 Kerr1904印頁82（PDF90）原刊像素逐字核實；本條係新舊構件組合，唔係原刊完整名稱。參見南華寺獨立記錄。",
+    "searches": [
+      "\"靈照塔\" \"Ling\"",
+      "\"Ling Chiu\" pagoda Nanhua",
+      "南华寺 灵照塔 site:gov.cn"
+    ]
+  },
+  {
+    "n": "披雲樓",
+    "en": "Peiwan Tower",
+    "sourceType": "jyutping",
+    "sourceTitle": "南京市文化和旅遊局轉載羊城晚報 — 肇慶古城牆相關報道",
+    "url": "https://wlj.nanjing.gov.cn/ztzl/mcq/gzqk/202409/t20240909_4760421.html",
+    "locator": "Photograph caption: 肇庆古城墙上的披云楼，为城墙制高点",
+    "original": "披云楼",
+    "alternatives": [
+      "Piyun Tower"
+    ],
+    "referent": "Piyun Tower on the old city wall of Zhaoqing.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component.",
+    "notes": "Peiwan 由 pei1 wan4 產生。來源係政府刊載嘅現場報道及圖片，支持地標中文識別；英文標籤由粵拼同 Tower 組成，未找到可核實傳統英文名。",
+    "searches": [
+      "site:zhaoqing.gov.cn \"Piyun\"",
+      "\"Pei Wan\" \"Tower\"",
+      "披云楼 肇庆 site:gov.cn"
+    ]
+  },
+  {
+    "n": "清暉園",
+    "en": "Cingfai Garden",
+    "sourceType": "jyutping",
+    "sourceTitle": "廣東省人民政府外事辦公室 — 清暉園 Qinghui Garden",
+    "url": "https://www.gdfao.gov.cn/zwgk/zdly/fss/content/post_1333503.html",
+    "locator": "Bilingual title and description of the Shunde garden",
+    "original": "清晖园 Qinghui Garden",
+    "alternatives": [
+      "Qinghui Garden",
+      "Ching Fai Garden"
+    ],
+    "referent": "Qinghui Garden in Daliang, Shunde, Foshan.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component.",
+    "notes": "Cingfai 由 cing1 fai1 產生。官方頁採 Qinghui；搜尋另見建築講座活動頁 Ching Fai Garden，但未核實1958年前原件或權威沿用情況，故唔冒認傳統定名。",
+    "searches": [
+      "\"清暉園\" \"Ching\" garden",
+      "\"清晖园\" \"Ching Fai\" site:gov.hk",
+      "清晖园 Qinghui Garden site:gdfao.gov.cn"
+    ]
+  },
+  {
+    "n": "水松",
+    "en": "Water Pine",
+    "sourceType": "official",
+    "sourceTitle": "Agriculture, Fisheries and Conservation Department — Plant List of Shing Mun Arboretum (March 2024)",
+    "url": "https://www.afcd.gov.hk/english/conservation/con_flo/con_flo_shing/files/common/2024Mar_Plant_List_of_Shing_Mun_Arboretum.pdf#page=3",
+    "locator": "Printed/PDF p. 3; Terrace D row, Taxodiaceae",
+    "original": "Glyptostrobus pensilis | 水松 | Water Pine",
+    "alternatives": [
+      "Chinese Swamp Cypress",
+      "Glyptostrobus pensilis"
+    ],
+    "referent": "Glyptostrobus pensilis trees represented in the river landscape, not a particular Hong Kong grove.",
+    "confidence": "high",
+    "rule": "Ordinary species or vessel names are translated using an attested English common name; they are not place-name romanizations.",
+    "notes": "官方植物表直接對應中英文同學名；選短而準確嘅 Water Pine。Chinese Swamp Cypress 亦見立法會文件，但唔需要把植物名轉成粵拼。",
+    "searches": [
+      "site:gov.hk \"Glyptostrobus pensilis\" \"Chinese Swamp\"",
+      "\"水松\" \"Glyptostrobus pensilis\" site:afcd.gov.hk"
+    ]
+  },
+  {
+    "n": "龍舟",
+    "en": "Dragon Boat",
+    "sourceType": "official",
+    "sourceTitle": "Hong Kong Marine Department Notice No. 96 of 2026",
+    "url": "https://www.mardep.gov.hk/filemanager/en/share/notices/pdf/mdn26096.pdf#page=1",
+    "locator": "Notice title and opening paragraph about the dragon boat race off Tsing Yi",
+    "original": "Dragon Boat Race; dragon boats",
+    "alternatives": [],
+    "referent": "Generic dragon boats animated on the river, not the specific 2026 race.",
+    "confidence": "high",
+    "rule": "Ordinary species or vessel names are translated using an attested English common name; they are not place-name romanizations.",
+    "notes": "引用海事處實際用語核對船類英文名；標籤單數符合現場個體名稱用法，唔將通告賽事位置移入地圖。",
+    "searches": [
+      "Dragon Boat site:mardep.gov.hk notice 2026"
+    ]
+  },
+  {
+    "n": "紅頭船",
+    "en": "Red-headed Junk",
+    "sourceType": "official",
+    "sourceTitle": "Duan Family College, The Chinese University of Hong Kong, Shenzhen — Chaoshan Study Tour: Tracing Cultural Roots",
+    "url": "https://duanfamily.cuhk.edu.cn/en/article/148",
+    "locator": "2025-07-03 field-study account, cultural-landmark itinerary",
+    "original": "Red-headed Junk Site",
+    "alternatives": [
+      "Red-headed Boat"
+    ],
+    "referent": "The traditional red-headed junk type represented as a vessel; not a fixed location in Chenghai.",
+    "confidence": "medium",
+    "rule": "Ordinary species or vessel names are translated using an attested English common name; they are not place-name romanizations.",
+    "notes": "大學實地考察文章用 Red-headed Junk Site；抽取船類名稱 Red-headed Junk 作普通物件譯名，唔把地圖船當成該遺址。原詞指涉紅頭船，沒有假造地方舊稱。",
+    "searches": [
+      "\"Red-headed Junk\"",
+      "红头船 English university"
+    ]
+  },
+  {
+    "n": "天星小輪",
+    "en": "Star Ferry",
+    "sourceType": "official",
+    "sourceTitle": "The Star Ferry Company — official website",
+    "url": "https://www.starferry.com.hk/en/home",
+    "locator": "Site heading and introductory paragraph on Victoria Harbour crossings",
+    "original": "Star Ferry",
+    "alternatives": [
+      "The “Star” Ferry"
+    ],
+    "referent": "The Star Ferry service/vessel crossing Victoria Harbour; its map label moves with the vessel.",
+    "confidence": "high",
+    "rule": "Issue #1 v3: retain an established official English form that is not Hanyu Pinyin.",
+    "notes": "沿用營運者英文名；唔把天星逐字翻譯。",
+    "searches": [
+      "Star Ferry official"
+    ]
+  },
+  {
+    "n": "陳家祠",
+    "en": "Chun-Ka-Chie Temple",
+    "sourceType": "historical",
+    "sourceTitle": "Historical Photographs of China — Ah Fong photograph, Trobridge collection Tr02-094",
+    "url": "https://www.hpcbristol.sjtu.edu.cn/visual/Tr02-094",
+    "locator": "Original mount caption, catalogue Identifier Tr02-094 (estimated 1920s)",
+    "original": "CHUN-KA-CHIE TEMPLE, CANTON.",
+    "alternatives": [
+      "Chun-Ka-Chie",
+      "Chen Clan Ancestral Hall",
+      "Chen Clan Academy"
+    ],
+    "referent": "Chen Clan Ancestral Hall / Chen Clan Academy in Canton, also 陳氏書院.",
+    "confidence": "high",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "館藏記錄逐字轉錄原照片裝裱題記，並明確識別陳家祠堂／陳氏書院；採照片當時嘅粵音寫法。此處核實層級係館藏原題記轉錄，未以現代網頁標題冒充舊名。",
+    "searches": [
+      "\"Chen Clan\" \"Chun\" \"Temple\"",
+      "Chun-Ka-Chie site:hpcbristol.sjtu.edu.cn"
+    ]
+  },
+  {
+    "n": "廣東諮議局",
+    "en": "Kwangtung Provincial Assembly",
+    "sourceType": "historical",
+    "sourceTitle": "Columbia University Libraries — Leslie H. Chen historiographic materials finding aid",
+    "url": "https://www.columbia.edu/cu/libraries/inside/projects/findingaids/scans/pdfs2/09_CHAP-COH_06.pdf#page=5",
+    "locator": "Printed p. 4 / PDF p. 5; Early Years [1878–1911] contents",
+    "original": "Kwangtung Provincial Assembly",
+    "alternatives": [
+      "Site of Guangdong Provincial Assembly"
+    ],
+    "referent": "The former Guangdong Consultative Assembly building in Canton, now a revolutionary-history museum.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "檔案編目用 Kwangtung Provincial Assembly 指1911年前政治活動；此編目約1988–1991，唔聲稱呢頁本身係清末原刊。Kwangtung 係傳統省名，Assembly 亦由香港教育局雙語古蹟表直接支持：https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/references-and-resources/geography/Cultural_heritage_conservation_E.pdf#page=24 ，附錄3第6項 Site of Guangdong Provincial Assembly。需要進一步原刊核查時可從同期1911資料補強；今次唔把檔案材料年份當作英文用例刊年。",
+    "searches": [
+      "\"廣東諮議局\" English \"Assembly\"",
+      "\"Guangdong Provincial Assembly\" museum",
+      "\"Kwangtung\" \"Provincial Assembly\" \"1911\""
+    ]
+  },
+  {
+    "n": "紅棉",
+    "en": "Cotton Tree",
+    "sourceType": "official",
+    "sourceTitle": "Hong Kong Legislative Council — Information on Common Tree Species in Hong Kong",
+    "url": "https://www.legco.gov.hk/yr10-11/english/panels/dev/papers/devcb1-2225-2-e.pdf#page=32",
+    "locator": "Annex G, heading Cotton Tree (Bombax ceiba, 木棉)",
+    "original": "Cotton Tree (Bombax ceiba, 木棉)",
+    "alternatives": [
+      "Bombax ceiba",
+      "Kapok"
+    ],
+    "referent": "Bombax ceiba / red cotton tree depicted in the scene; not Ceiba pentandra.",
+    "confidence": "high",
+    "rule": "Ordinary species or vessel names are translated using an attested English common name; they are not place-name romanizations.",
+    "notes": "紅棉／木棉用植物英文常名 Cotton Tree。資料 ID kapok 不構成英文名稱依據；避免單靠 Kapok 混淆另一物種。",
+    "searches": [
+      "\"Bombax ceiba\" \"Cotton Tree\" site:gov.hk"
+    ]
+  },
+  {
+    "n": "廣州塔",
+    "en": "Canton Tower",
+    "sourceType": "official",
+    "sourceTitle": "Canton Tower — official English website",
+    "url": "https://www.cantontower.com/en/wedding/service/",
+    "locator": "English site heading and service text",
+    "original": "Canton Tower",
+    "alternatives": [],
+    "referent": "The observation/television tower in Canton.",
+    "confidence": "high",
+    "rule": "Issue #1 v3: retain an established official English form that is not Hanyu Pinyin.",
+    "notes": "營運者已有非拼音英文名稱 Canton Tower，直接沿用。",
+    "searches": [
+      "Canton Tower official site:cantontower.com"
+    ]
+  },
+  {
+    "n": "瑞石樓",
+    "en": "Seoisek Tower",
+    "sourceType": "jyutping",
+    "sourceTitle": "Kaiping municipal government — Kaiping Diaolou bilingual tourism brochure",
+    "url": "https://www.kaiping.gov.cn/attachment/0/96/96958/1195423.pdf#page=2",
+    "locator": "PDF p. 2; caption 開平·瑞石樓 / Kaiping Ruishi Building",
+    "original": "Kaiping Ruishi Building",
+    "alternatives": [
+      "Ruishi Building",
+      "Ruishi Lou"
+    ],
+    "referent": "Ruishi Lou at Jinjiangli, Kaiping; the nine-storey diaolou represented in the scene.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component.",
+    "notes": "瑞石由 seoi6 sek6 產生為 Seoisek。官方旅遊材料只見 Ruishi；Tower 係碉樓建築嘅普通名詞，唔係聲稱官方將 Building 改名。有限搜尋未核實可用嘅傳統拼法。",
+    "searches": [
+      "\"瑞石樓\" \"Sui\" tower",
+      "瑞石楼 English site:kaiping.gov.cn",
+      "Kaiping Ruishi Building official"
+    ]
+  },
+  {
+    "n": "大三巴",
+    "en": "Ruins of St. Paul's",
+    "sourceType": "official",
+    "sourceTitle": "Macao Government Tourism Office — Macao World Heritage brochure",
+    "url": "https://content.macaotourism.gov.mo/uploads/mgto_brochures/5500ccaf828ea5a540e428577b0984dcb8d3f133.pdf#page=9",
+    "locator": "PDF p. 9; entry 21, heading and first paragraph",
+    "original": "Ruins of St. Paul’s",
+    "alternatives": [
+      "Ruins of St. Paul’s College (Former Mater Dei Church, forecourt and staircase)"
+    ],
+    "referent": "The surviving façade, forecourt and steps of the former Mater Dei church at St Paul’s College in Macao.",
+    "confidence": "high",
+    "rule": "Issue #1 v3: retain an established official English form that is not Hanyu Pinyin.",
+    "notes": "旅遊局正文沿用短名 Ruins of St. Paul’s；長標題列學院、教堂、前地及石階。標籤用已見於官方正文嘅簡稱，唔用粵拼替換。",
+    "searches": [
+      "site.macaotourism.gov.mo/en \"Ruins of St.\" \"College\""
+    ]
+  },
+  {
+    "n": "港珠澳大橋",
+    "en": "Hong Kong–Zyuhoi–Macao Bridge",
+    "sourceType": "jyutping",
+    "sourceTitle": "Hong Kong-Zhuhai-Macao Bridge Hong Kong Project — Cross-boundary Traffic",
+    "url": "https://www.hzmb.gov.hk/en/cross-boundary.html",
+    "locator": "Page heading and references to the bridge",
+    "original": "Hong Kong-Zhuhai-Macao Bridge",
+    "alternatives": [
+      "Hong Kong-Zhuhai-Macao Bridge"
+    ],
+    "referent": "The Hong Kong–Zhuhai–Macao crossing shown in the estuary.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3 rules 4–5: use generated, toneless, joined Jyutping for the proper component when bounded research has not established a suitable traditional form; translate the generic component. Preserve Hong Kong and Macao; replace only the pinyin-only modern proper component.",
+    "notes": "官方全名含 Zhuhai；本標籤按 issue 已定案規則用珠海 zyu1 hoi2 生成 Zyuhoi，其餘沿用官方英文。Hong Kong–Zyuhoi–Macao Bridge 係項目構成名，唔宣稱係政府正式橋名。",
+    "searches": [
+      "Hong Kong Zhuhai Macao Bridge site:hzmb.gov.hk"
+    ]
+  },
+  {
+    "n": "南頭古城門",
+    "en": "Nam Tau Old City Gate",
+    "sourceType": "official",
+    "sourceTitle": "Hong Kong Catholic Diocesan Archives — Glossario dei Nomi Cinesi",
+    "url": "https://archives.catholic.org.hk/Glossary/GDNC.htm",
+    "locator": "Glossary row mapping Nam Tau / Nantou / 南頭 / 南头",
+    "original": "Nam Tau | Nantou | 南頭 | 南头",
+    "alternatives": [
+      "Nantau",
+      "Nantou Ancient Town"
+    ],
+    "referent": "The old south city gate of Nantou in present-day Nanshan, Shenzhen.",
+    "confidence": "medium",
+    "rule": "Issue #1 v3: retain an established official English form that is not Hanyu Pinyin. Use the attested Cantonese traditional locality name with an editorial descriptive noun.",
+    "notes": "教區檔案館名稱表保留 Nam Tau；Old City Gate 係地標類型嘅編輯英譯，唔係表中整串專名。城門指涉另據深圳政府歷史景點頁：https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11889388.html 。此名稱表未核定刊年，所以 sourceType official，唔冒認1958年前原刊。",
+    "searches": [
+      "\"Nam Tau\" \"1899\" gate",
+      "\"Nam Tau\" site:gov.hk \"1898\"",
+      "Nam Tau Nantou site:archives.catholic.org.hk",
+      "Nantou Ancient Town south gate site:sz.gov.cn"
+    ]
+  },
+  {
+    "n": "黃大仙祠",
+    "en": "Wong Tai Sin Temple",
+    "sourceType": "official",
+    "sourceTitle": "Sik Sik Yuen — Frequently Asked Questions",
+    "url": "https://www2.siksikyuen.org.hk/en/aboutssy/faq",
+    "locator": "Questions about Sik Sik Yuen and Wong Tai Sin Temple",
+    "original": "Wong Tai Sin Temple",
+    "alternatives": [],
+    "referent": "Sik Sik Yuen Wong Tai Sin Temple in Kowloon, Hong Kong.",
+    "confidence": "high",
+    "rule": "Issue #1 v3: retain an established official English form that is not Hanyu Pinyin.",
+    "notes": "直接採管理機構英文名稱；唔將同名神祇喺其他地方嘅廟混入。",
+    "searches": [
+      "Wong Tai Sin Temple site:siksikyuen.org.hk"
+    ]
+  },
+  {
+    "n": "中銀大廈",
+    "en": "Bank of China Tower",
+    "sourceType": "official",
+    "sourceTitle": "Bank of China (Hong Kong) — About BOC Tower",
+    "url": "https://www.bochk.com/en/aboutus/corpprofile/boctower.html",
+    "locator": "Opening paragraph; address 1 Garden Road, Central, Hong Kong",
+    "original": "Bank of China (BOC) Tower",
+    "alternatives": [
+      "BOC Tower"
+    ],
+    "referent": "I. M. Pei’s Bank of China Tower in Central, Hong Kong; not the Bank of China building in Macao.",
+    "confidence": "high",
+    "rule": "Issue #1 v3: retain an established official English form that is not Hanyu Pinyin.",
+    "notes": "river.ts座標因場景佈局移位，但 landmarks/estuary.ts 第962行註解直接寫香港中環、貝聿銘，所以按香港物件核實，唔按示意座標誤認澳門。英文標籤只移除官方名稱中嘅縮寫括號。",
+    "searches": [
+      "Bank of China Tower site:bochk.com"
+    ]
+  },
+  {
+    "n": "南華寺",
+    "en": "Nam Wa Temple",
+    "sourceType": "historical",
+    "sourceTitle": "John Glasgow Kerr, A Guide to the City and Suburbs of Canton (1904)",
+    "url": "https://static1.squarespace.com/static/5eb38e390317134fef4df566/t/64fa80f8bffcb50717f3894f/1694138623370/Kerr%2C%2BJohn%2BGlasgow%2C%2BA%2BGuide%2Bto%2Bthe%2BCity%2Band%2BSuburbs%2Bof%2BCanton%2B%281904%29.pdf#page=90",
+    "locator": "Printed p. 82; PDF p. 90; paragraph identifying 南華古寺",
+    "original": "Nam Wa Temple",
+    "alternatives": [
+      "Nam-wa Monastery",
+      "Nanhua Temple"
+    ],
+    "referent": "Nanhua Temple at Qujiang near Shaoguan, the temple containing Lingzhao Pagoda.",
+    "confidence": "high",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "已直接睇過1904原刊影像，英文 Nam Wa Temple 與中文南華古寺並列。此條係正文額外需要嘅寺名，唔係從南華寺靈照塔英文標籤刪字推導。Nam-wa Monastery 另見 B. C. Henry, Ling-Nam (1886) 章目，但此處主證仍係已核影像嘅 Kerr。",
+    "searches": [
+      "Nam Wa Temple Kerr Canton 1904",
+      "Nam-wa Monastery Henry Ling Nam"
+    ]
+  }
+]

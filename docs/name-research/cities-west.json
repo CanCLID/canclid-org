@@ -1,0 +1,629 @@
+[
+  {
+    "n": "崇左",
+    "en": "Sungzo",
+    "sourceType": "jyutping",
+    "sourceTitle": "Installed to-jyutping; bounded searches of historical Tsungtso / Chungtso and predecessor 崇善",
+    "url": "https://web.stanford.edu/group/tomzgroup/pmwiki/uploads/2929-1966-09-18-PQ-m-SV.pdf",
+    "locator": "Local getJyutpingText('崇左'); NYT clipping dated 18 September 1966, PDF page 1, searched as a historical candidate",
+    "original": "sung4 zo2 (actual program output; not a historical quotation)",
+    "alternatives": [
+      "Tsungtso (attested in a 1966 newspaper, after the requested pre-pinyin period)",
+      "Tsungshan (1940 telegraph directory: 崇善, a predecessor county, not the modern merged name)"
+    ],
+    "referent": "Modern 崇左 label at 107.36 E, 22.40 N. 崇善 and 左縣 were distinct predecessor counties; no claim that their historical territorial extents equal modern 崇左.",
+    "confidence": "low",
+    "rule": "No directly matching pre-pinyin spelling was verified in the bounded search. Generate Jyutping using installed to-jyutping, remove tone digits and spaces, capitalize initial.",
+    "notes": "The search did locate Tsungtso in a contemporary 1966 NYT clipping, but this does not establish use before 1958. The 1940 directory indexes 崇善 as Tsungshan (Taipingtsi); that predecessor spelling has not been substituted without a stronger referent check. Sungzo is explicitly a generated fallback, not an attested traditional name.",
+    "searches": [
+      "\"Chungtso\" China 1930",
+      "\"崇左\" \"Tsungtso\"",
+      "\"Tsungtso\" China gazetteer",
+      "\"Tsungtso\" 1954 map",
+      "\"Tsungtso\" 1955",
+      "\"崇善\" \"Tsungshan\""
+    ]
+  },
+  {
+    "n": "南寧",
+    "en": "Nanning",
+    "sourceType": "historical",
+    "sourceTitle": "Directory of Protestant Missions in China, 1917; Report on the Post Office for 1916",
+    "url": "https://divinity-adhoc.library.yale.edu/directories/new/1917_directory.pdf#page=114",
+    "locator": "1917 directory printed page 89, PDF page 114, left column near bottom; corroboration: 1916 Post Office report printed page 30, PDF page 86, Kwangsi District item 1",
+    "original": "南寧府 Nanning, Si. 1898.",
+    "alternatives": [],
+    "referent": "Historical Nanning urban mission / postal centre; the site marks the city at 108.33 E, 22.81 N, not the full historic prefecture's boundary.",
+    "confidence": "high",
+    "rule": "Use the directly attested historical spelling. Nanning predates Hanyu Pinyin despite matching its modern spelling.",
+    "notes": "Both original scanned pages were visually checked. No Cantonese-based alternative was established in the bounded search. The 1898 in the directory denotes mission opening, not publication year.",
+    "searches": [
+      "\"Nanning\" 1911 1910 Kwangsi gazetteer",
+      "Directory of Protestant missions 1917 南寧 Nanning",
+      "1916 Report on the Post Office Kwangsi District Nanning"
+    ]
+  },
+  {
+    "n": "防城港",
+    "en": "Fongsinggong",
+    "sourceType": "jyutping",
+    "sourceTitle": "Installed to-jyutping; 防城港市《高標準農田建設規劃（2021—2030 年）》 for place history",
+    "url": "https://www.fcgs.gov.cn/nyncj/zfxxgk/fdzdgknr/zwgk/P020230309623814296253.pdf#page=5",
+    "locator": "Planning document chapter 1, printed page 2; local getJyutpingText('防城港')",
+    "original": "fong4 sing4 gong2 (actual program output; not a historical quotation)",
+    "alternatives": [
+      "Fangchenggang (modern Mandarin pinyin)",
+      "Fang-ch’eng (historical 防城 town, not established as a name for the modern port)"
+    ],
+    "referent": "Modern 防城港 city / port; the government document records port construction in 1968 and city establishment in 1993. It is not automatically identical to the old 防城 county seat.",
+    "confidence": "low",
+    "rule": "Bounded search did not establish a historical non-pinyin name matching the modern port. Use installed to-jyutping, strip tone digits and spaces, capitalize initial.",
+    "notes": "No historical spelling is claimed. The official English investment guide uses FANGCHENGGANG, which is Mandarin pinyin and therefore not selected under the issue policy. The generated form is a fallback, not a historical attestation.",
+    "searches": [
+      "\"Fangcheng\" \"Fong\" port history",
+      "\"防城港\" \"1968\" \"建港\" gov.cn"
+    ]
+  },
+  {
+    "n": "欽州",
+    "en": "Yamchow",
+    "sourceType": "historical",
+    "sourceTitle": "交通部《電報局名簿》 / Ministry of Communications, List of Telegraph Offices, May 1940",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=151",
+    "locator": "Printed page 140, PDF page 151, left column; corroborated in 1916 Post Office report printed page 30, Kwangtung District item 8",
+    "original": "Yamchow (See Yam-hsien); Yamhsien (Yamchow) 欽縣",
+    "alternatives": [
+      "Yamhsien (the 1940 primary entry for 欽縣)",
+      "Yamchowshing (candidate from a customs-report electronic transcription, not independently scan-verified)"
+    ],
+    "referent": "欽縣 telegraph office, explicitly cross-referenced to Yamchow; selected as the historical city name, not a claim that the old county and modern prefecture boundaries coincide.",
+    "confidence": "medium",
+    "rule": "Prefer the directly attested Cantonese-based historical Yamchow spelling.",
+    "notes": "The 1940 cover and original entry were visually checked by the coastal-name researcher; 1916 Yamchow was independently visually checked. Exact correspondence between the site's point and the historical telegraph-office building was not established.",
+    "searches": [
+      "\"Yamchow\" \"1910\"",
+      "\"交通部電報局名簿\" \"Yamchow\"",
+      "1940 original alphabetical index YAA–YEN"
+    ]
+  },
+  {
+    "n": "北海",
+    "en": "Pakhoi",
+    "sourceType": "historical",
+    "sourceTitle": "交通部《電報局名簿》 / Ministry of Communications, List of Telegraph Offices, May 1940",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=131",
+    "locator": "Printed page 120, PDF page 131, left column Pakhoi entry; also 1916 Post Office report printed page 30, Kwangtung District item 2",
+    "original": "Pakhoi 北海 9",
+    "alternatives": [
+      "Peihai (1911 Encyclopaedia Britannica electronic transcription alternative)"
+    ],
+    "referent": "北海 city and treaty port / telegraph office; the historic name is used for the urban point, without equating administrative boundaries across periods.",
+    "confidence": "high",
+    "rule": "Use the directly bilingual, Cantonese-based historical port spelling.",
+    "notes": "1940 original scan visually checked by the coastal-name researcher; 1916 original postal listing independently visually checked. Britannica transcription is supplementary only.",
+    "searches": [
+      "Pakhoi Lienchow Kwangtung 1911 customs report",
+      "\"Pakhoi\" \"1911 Encyclopædia\"",
+      "1940 original alphabetical index PAA–PAO"
+    ]
+  },
+  {
+    "n": "合浦",
+    "en": "Hoppo",
+    "sourceType": "historical",
+    "sourceTitle": "交通部《電報局名簿》 / Ministry of Communications, List of Telegraph Offices, May 1940",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=112",
+    "locator": "Printed page 101, PDF page 112, right column Hoppo entry",
+    "original": "Hoppo (Limchow) 合浦 15",
+    "alternatives": [
+      "Limchow (explicit same-entry alternative, 廉州)",
+      "Hop’u-hs. (1903 postal working-map index printed page 71, PDF page 85)",
+      "Limchowfu (1916 postal listing, prefectural-name form)"
+    ],
+    "referent": "合浦 telegraph office / 廉州 city; Hoppo and Limchow are explicitly linked in the original. This does not equate historic 廉州府 boundaries with modern 合浦縣.",
+    "confidence": "medium",
+    "rule": "Choose the directly attested name of 合浦 rather than substituting the prefecture name or constructing a spelling.",
+    "notes": "1940 original scan visually checked by the coastal-name researcher. The 1903 original bilingual Hop’u-hs. entry and 1916 Limchowfu listing were independently visually checked. Hoppo here denotes 合浦 and must not be confused with the identically spelt customs-office title.",
+    "searches": [
+      "\"Hoppu\" China",
+      "\"Hoppo\" \"Limchow\"",
+      "\"Hepu\" \"Hopu\"",
+      "1903 postal working-map index Hop’u-hs."
+    ]
+  },
+  {
+    "n": "橫州",
+    "en": "Hengchow",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Index to the Postal Working Map, first issue April 1903, Shanghai printing 1904",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Index_to_the_postal_working_map_(IA_indextopostalwor00chin).pdf#page=85",
+    "locator": "Printed page 71, PDF page 85, first row",
+    "original": "Hengchow — 橫州 — Kuangsi — Nanning-fu — Wuchow",
+    "alternatives": [
+      "Henghsien (橫縣 in Rice Statistics, July 1934, table 57)",
+      "Waangzau (generated fallback candidate, not selected)"
+    ],
+    "referent": "Historic 橫州 in Guangxi under Nanning-fu, explicitly distinct on the next row from 湖南衡州府 Hengchow-fu. The current point 109.26 E, 22.69 N matches GeoNames' 橫州鎮 town point approximately; the old prefecture and modern county-level city are not asserted to have identical boundaries.",
+    "confidence": "medium",
+    "rule": "Use directly attested pre-pinyin Hengchow. No independently attested Cantonese alternative was established in the bounded search.",
+    "notes": "Original scanned bilingual row visually checked. GeoNames https://www.geonames.org/1808361/heng.html lists 109.25713 E, 22.68314 N and the aliases Hengchow / 横州镇; this is supplementary modern referent evidence, not the authority for the historical spelling. A 1908 atlas also prints Hengchow, Kwangsi, but its approximate old coordinates should not override the current map point.",
+    "searches": [
+      "\"Hengchow\" \"Kwangsi\" 1917",
+      "\"橫州\" \"Wangchow\"",
+      "\"横州\" \"Hengchow\" 1908",
+      "\"Henghsien\" \"横\" gazetteer",
+      "\"橫縣\" \"Wang\" 郵政",
+      "GeoNames 1808361 Heng"
+    ]
+  },
+  {
+    "n": "貴港",
+    "en": "Kweihsien",
+    "sourceType": "historical",
+    "sourceTitle": "國民政府全國經濟委員會農業處《米穀統計》 / Rice Statistics, July 1934; Report on the Post Office for 1916",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/NLC511-027032013012285-18948_%E7%B1%B3%E8%B0%B7%E7%B5%B1%E8%A8%88.pdf#page=88",
+    "locator": "Table 57, Price Index of Rice of Kwangsi by Hsiens, PDF page 88, 貴縣 row; 1916 report printed page 30, Kwangsi District item 6",
+    "original": "貴縣 — Kweihsien",
+    "alternatives": [
+      "Kuei-hsien (alternate historical romanization candidate)",
+      "Guigang (modern Mandarin pinyin; not selected)"
+    ],
+    "referent": "Historical 貴縣, transferred to the modern 貴港 city label under the issue's explicitly adopted predecessor-name policy. The statistical source covers the county, not an exact urban coordinate or the full later prefecture-level city.",
+    "confidence": "medium",
+    "rule": "The issue explicitly selects old 貴縣 terminology for 貴港. Preserve its directly attested historical spelling Kweihsien and disclose the transfer of referent.",
+    "notes": "Both original scanned entries visually checked. A later discussion in 貴州文史叢刊 2020 issue 4, PDF page 69, cites 貴港市志 (1993), page 94, and records the 1988 county-to-city change: https://wsg.guizhou.gov.cn/gbqk/wsck/202012/P020201204617761779119.pdf#page=69 . This later historical discussion was read as web-extracted text, not independently visually checked; no claim of precise office-site identity is made.",
+    "searches": [
+      "\"Kweihsien\" \"Kweichow\" Kwangsi",
+      "\"貴縣\" \"Kweihsien\" 1917",
+      "\"貴港\" \"貴縣\" \"1988\"",
+      "\"贵县\" \"贵港市\" \"1988\" site:gov.cn",
+      "\"贵港\" \"县治\" \"贵城\" site:gov.cn"
+    ]
+  },
+  {
+    "n": "博白",
+    "en": "Pokpak",
+    "sourceType": "historical",
+    "sourceTitle": "國民政府全國經濟委員會農業處《米穀統計》 / Rice Statistics, July 1934",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/NLC511-027032013012285-18948_%E7%B1%B3%E8%B0%B7%E7%B5%B1%E8%A8%88.pdf#page=88",
+    "locator": "Table 57, Price Index of Rice of Kwangsi by Hsiens, PDF page 88, 博白 row",
+    "original": "博白 — Pokpak",
+    "alternatives": [
+      "Po-pai (alternative historical romanization candidate)"
+    ],
+    "referent": "博白 county; used as its town label at 109.97 E, 22.27 N. The county table establishes the name pairing, not a street-level location.",
+    "confidence": "high",
+    "rule": "Select the directly bilingual, Cantonese-based historical spelling.",
+    "notes": "Original table visually checked. 張慎伯《華英中國地名表》 also appears as 博白（桂）Pokpak in indexed PDF page 14, but its scan could not be downloaded during this search and is supplementary only.",
+    "searches": [
+      "\"Pokpak\" Kwangsi",
+      "\"Bobai\" \"Pok\" name historical",
+      "\"博白\" \"Pokpak\"",
+      "Rice Statistics July 1934 table 57 博白"
+    ]
+  },
+  {
+    "n": "桂平",
+    "en": "Kwaiping",
+    "sourceType": "historical",
+    "sourceTitle": "Directory of Protestant Missions in China, 1917",
+    "url": "https://divinity-adhoc.library.yale.edu/directories/new/1917_directory.pdf#page=114",
+    "locator": "Printed page 89, PDF page 114, right column under 潯州府 Sünchow",
+    "original": "潯州府 Sünchow, 桂平 (Kwaiping) Si. 1897.",
+    "alternatives": [
+      "Kweiping (Rice Statistics, July 1934, table 57)",
+      "Sünchow (潯州府, the prefecture seated with 桂平; a different Chinese name)"
+    ],
+    "referent": "桂平 mission station, explicitly paired with the historical seat of 潯州府. Choose the spelling attached to 桂平 rather than substituting the prefecture name.",
+    "confidence": "high",
+    "rule": "Prefer the directly attested Cantonese-based Kwaiping over the alternative Kweiping under the issue's preference rule.",
+    "notes": "Original bilingual scanned entry visually checked. The 1897 denotes mission opening, not publication year. The 1917 China Mission Year Book, printed page 179, separately describes Kwaiping on the West River between Wuchow and Nanning, but that additional text was read from search extraction only.",
+    "searches": [
+      "\"Kweiping\" 1911 China",
+      "\"桂平\" \"Kwaiping\"",
+      "1917 Directory Protestant missions 桂平 Kwaiping",
+      "1917 China Mission Year Book Kwaiping Sun Chow"
+    ]
+  },
+  {
+    "n": "鬱林",
+    "en": "Watlam",
+    "sourceType": "historical",
+    "sourceTitle": "國民政府全國經濟委員會農業處編《米穀統計》／Rice Statistics，1934年7月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/NLC511-027032013012285-18948_%E7%B1%B3%E8%B0%B7%E7%B5%B1%E8%A8%88.pdf#page=88",
+    "locator": "第五十七表：廣西省各縣稻價指數；PDF第88頁",
+    "original": "鬱林 Watlam",
+    "alternatives": [],
+    "referent": "原刊廣西鬱林縣；現圖保留鬱林中文名，位於110.16,22.63嘅城區標籤。",
+    "confidence": "high",
+    "rule": "採用原刊直接中英對照嘅歷史拼法，保留原拼字；唔將舊縣轄境等同現代市域。",
+    "notes": "已目視原刊中英表頭及本行，唔係靠搜尋摘要還原拼法；原刊PDF第5頁說明縣名拼法依郵局名錄。亦目視1940年《交通部電報局名簿》p90/PDF101中英對照，作鬱林 Watlam 廣西。未另作現代坐標測繪核證。",
+    "searches": [
+      "\"鬱林\" \"Watlam\"",
+      "\"Watlam\" \"米穀統計\""
+    ]
+  },
+  {
+    "n": "北流",
+    "en": "Paklow",
+    "sourceType": "historical",
+    "sourceTitle": "國民政府全國經濟委員會農業處編《米穀統計》／Rice Statistics，1934年7月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/NLC511-027032013012285-18948_%E7%B1%B3%E8%B0%B7%E7%B5%B1%E8%A8%88.pdf#page=88",
+    "locator": "第五十七表：廣西省各縣稻價指數；PDF第88頁",
+    "original": "北流 Paklow",
+    "alternatives": [],
+    "referent": "原刊廣西北流縣；用作北流縣城延續嘅城市點標籤。",
+    "confidence": "high",
+    "rule": "採用原刊直接中英對照嘅歷史拼法，保留原拼字；唔將舊縣轄境等同現代市域。",
+    "notes": "已目視原刊中英表頭及本行，唔係靠搜尋摘要還原拼法；原刊PDF第5頁說明縣名拼法依郵局名錄。1938年《農情報告》第6卷第6期p73/PDF10亦見同拼法。未另作現代坐標測繪核證。",
+    "searches": [
+      "\"北流\" \"Paklow\"",
+      "\"Paklow\" \"米穀統計\""
+    ]
+  },
+  {
+    "n": "平南",
+    "en": "Pingnam",
+    "sourceType": "historical",
+    "sourceTitle": "國民政府全國經濟委員會農業處編《米穀統計》／Rice Statistics，1934年7月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/NLC511-027032013012285-18948_%E7%B1%B3%E8%B0%B7%E7%B5%B1%E8%A8%88.pdf#page=88",
+    "locator": "第五十七表：廣西省各縣稻價指數；PDF第88頁",
+    "original": "平南 Pingnam",
+    "alternatives": [
+      "Pingnamyün：1916年郵政報告英文p30/PDF86嘅局名。"
+    ],
+    "referent": "廣西平南縣，唔係福建屏南；原刊省名及中文配對可區分。",
+    "confidence": "high",
+    "rule": "採用原刊直接中英對照嘅歷史拼法，保留原拼字；唔將舊縣轄境等同現代市域。",
+    "notes": "已目視原刊中英表頭及本行，唔係靠搜尋摘要還原拼法；原刊PDF第5頁說明縣名拼法依郵局名錄。1916年郵政報告英文p30/PDF86另見Pingnamyün；採1934年同頁雙語縣名較短形式。未另作現代坐標測繪核證。",
+    "searches": [
+      "\"平南\" \"Pingnam\"",
+      "\"Pingnam\" \"米穀統計\""
+    ]
+  },
+  {
+    "n": "容縣",
+    "en": "Jungyün",
+    "sourceType": "historical",
+    "sourceTitle": "《農情報告》／Crop Reports，第6卷第6期，1938年",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/NLC404-01J002326-48850_%E8%BE%B2%E6%83%85%E5%A0%B1%E5%91%8A_1938%E5%B9%B46%E5%8D%B76%E6%9C%9F.pdf#page=10",
+    "locator": "印刷頁73；PDF第10頁，上半表Kwangsi／廣西段",
+    "original": "容縣 Jungyün",
+    "alternatives": [
+      "Yunghsien：1934年《米穀統計》第57表/PDF88。",
+      "Junghsiensi：1940年《交通部電報局名簿》p40/PDF51。"
+    ],
+    "referent": "廣西容縣；同頁另一個融縣作Junghsien，兩者已按漢字逐行分開。",
+    "confidence": "high",
+    "rule": "採用原刊直接中英對照嘅歷史拼法，保留原拼字；唔將舊縣轄境等同現代市域。",
+    "notes": "已目視原刊完整p73，u上兩點清楚。1934年《米穀統計》第57表/PDF88作Yunghsien；1940年《交通部電報局名簿》p40/PDF51作Junghsiensi。採可直接對應容縣嘅較本地化歷史形式，唔靠拼音自行改寫。未另作現代坐標測繪核證。",
+    "searches": [
+      "\"容縣\" \"Jungyun\"",
+      "\"容縣\" \"Yunghsien\"",
+      "\"容縣\" \"農情報告\""
+    ]
+  },
+  {
+    "n": "藤縣",
+    "en": "Tengyün",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電政司編《交通部電報局名簿》／List of Telegraph Offices，1940年5月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=97",
+    "locator": "印刷頁86；PDF第97頁，藤縣一行",
+    "original": "藤縣 Tengyün 廣西",
+    "alternatives": [
+      "Tengyun：1934年《米穀統計》第57表/PDF88，冇分音符。"
+    ],
+    "referent": "廣西藤縣電報局；使用原刊縣名，唔係同形字嘅其他地方。",
+    "confidence": "high",
+    "rule": "採用原刊直接中英對照嘅歷史拼法，保留原拼字；唔將舊縣轄境等同現代市域。",
+    "notes": "已目視1940年中英並列原刊，保留ü。1916年郵政報告p30/PDF86亦見Tengyün；1934年《米穀統計》第57表/PDF88作Tengyun。未另作現代坐標測繪核證。",
+    "searches": [
+      "\"藤縣\" \"Tengyun\"",
+      "\"藤縣\" \"Tengyün\""
+    ]
+  },
+  {
+    "n": "梧州",
+    "en": "Wuchow",
+    "sourceType": "historical",
+    "sourceTitle": "Dr. Kerr, A Guide to the City and Suburbs of Canton，revised edition，Kelly & Walsh，1904",
+    "url": "https://static1.squarespace.com/static/5eb38e390317134fef4df566/t/64fa80f8bffcb50717f3894f/1694138623370/Kerr%2C%2BJohn%2BGlasgow%2C%2BA%2BGuide%2Bto%2Bthe%2BCity%2Band%2BSuburbs%2Bof%2BCanton%2B%281904%29.pdf#page=82",
+    "locator": "印刷頁74；此掃描PDF第82頁，最末段",
+    "original": "梧州 Wuchow",
+    "alternatives": [],
+    "referent": "原刊敘述西江與Fu Ho匯流處嘅梧州府城，與本案城區名對應；唔代表現代地級市全部轄境。",
+    "confidence": "high",
+    "rule": "採用原刊直接中英對照嘅歷史拼法，保留原拼字；唔將舊縣轄境等同現代市域。",
+    "notes": "已目視原刊p74完整頁，中文梧州與英文Wuchow並列。1916年郵政報告p30/PDF86亦見Wuchow。呢度只聲稱係原刊傳統英文寫法，唔聲稱係現代粵拼。未另作現代坐標測繪核證。",
+    "searches": [
+      "\"梧州\" \"Wuchow\" \"Canton\"",
+      "\"Wuchow\" \"1916\" post office"
+    ]
+  },
+  {
+    "n": "賀州",
+    "en": "Patpo",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電政司編《交通部電報局名簿》／List of Telegraph Offices，1940年5月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=12",
+    "locator": "印刷頁1；PDF第12頁，八步一行",
+    "original": "八步 Patpo 廣西",
+    "alternatives": [
+      "Hohsien：1934年《米穀統計》第57表/PDF88對應賀縣。1940年以前縣城喺賀街，故唔直接搬到現八步點位。"
+    ],
+    "referent": "採現代賀州城區所在地八步嘅歷史聚落名。原圖點111.55,24.41用作城市中心；Patpo原證對應八步，唔係賀州兩字嘅直接羅馬化。",
+    "confidence": "medium",
+    "rule": "舊縣曾遷治，先分清城區指稱；採現城八步有原證嘅歷史拼法，明示轉用而唔把賀縣舊治當成同一聚落。",
+    "notes": "已目視1940年原刊。中國地方志工作辦公室中國地情網〈志說·賀州建置〉據《賀州市志》記錄賀縣1952年9月由賀街遷治八步，1997年縣級賀州市亦駐八步；https://zhongguodiqing.cn/dqwh/dqwh_zszg/202006/t20200623_5146699.shtml 。已讀該官方網頁，未直接讀《賀州市志》紙本。選Patpo係按城市點嘅現城所在地作名稱轉用；未完成歷史測繪坐標疊合，故標medium，唔宣稱舊八步全域等同現賀州市。",
+    "searches": [
+      "\"賀州\" \"賀縣\" \"1952\" \"八步\"",
+      "\"八步\" \"Patpo\"",
+      "\"Patpo\" \"List of Telegraph Offices\""
+    ]
+  },
+  {
+    "n": "封開",
+    "en": "Funghoi",
+    "sourceType": "jyutping",
+    "sourceTitle": "to-jyutping 3.1.1：getJyutpingText(封開) 實際生成結果",
+    "url": "https://github.com/CanCLID/to-jyutping",
+    "locator": "本地已安裝to-jyutping 3.1.1；2026-11-30執行getJyutpingText，再移除聲調數字及空格、首字母大寫",
+    "original": "fung1 hoi1",
+    "alternatives": [],
+    "referent": "現名封開縣／其縣城點；唔將封川、開建兩個舊縣任一名稱直接當成封開。",
+    "confidence": "low",
+    "rule": "依已定案後備規則，以工具生成粵拼，去聲調數字、連寫及首字母大寫；明示係本次生成，唔冒稱郵政／歷史拼法。",
+    "notes": "本輪有界檢索未確立封開合成現名嘅傳統英文原證，唔表示不存在。按Issue #1第三版規則2及5生成後備。另已讀廣東省人民政府地方志辦公室供稿〈封川古城牆〉，確認舊封川城位於今封開縣江口街道，舊縣治延續至20世紀50年代；該中文官方材料只用於指稱區分，唔係Funghoi歷史拼法證據：https://www.gdwsw.gov.cn/wsxsj/content/post_39629.html 。",
+    "searches": [
+      "\"Fengkai\" \"1961\" \"Fengchuan\" county",
+      "封开县 1961 建县 site:fengkai.gov.cn",
+      "\"封开县\" \"1961年\" \"政府\"",
+      "\"封开\" \"历史沿革\" \"gov.cn\"",
+      "site:gov.cn 封开县 封川 开建 1961",
+      "開啟https://www.fengkai.gov.cn/：逾時，冇將未讀網站當成證據"
+    ]
+  },
+  {
+    "n": "鬱南",
+    "en": "Yunam",
+    "sourceType": "historical",
+    "sourceTitle": "國民政府全國經濟委員會農業處編《米穀統計》／Rice Statistics，1934年7月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/NLC511-027032013012285-18948_%E7%B1%B3%E8%B0%B7%E7%B5%B1%E8%A8%88.pdf#page=87",
+    "locator": "中文第五十六表：廣東省各縣稻價指數；PDF第87頁（英文字頭誤印Table 54）",
+    "original": "鬱南 Yunam",
+    "alternatives": [
+      "Watnam：二手郵戳資料庫及網帖有線索，未見本輪原刊證據，唔當成確證。"
+    ],
+    "referent": "廣東鬱南縣；原刊係縣名資料，唔以名稱相似直接借用其他縣。",
+    "confidence": "medium",
+    "rule": "先採用已目視原刊直接配對嘅歷史拼法；粵音候選未核得原件時唔憑二手清單改寫。",
+    "notes": "已目視原刊中英表頭及本行，唔係靠搜尋摘要還原拼法；原刊PDF第5頁說明縣名拼法依郵局名錄。原刊此行清楚印Yunam，保留m，唔自行改成Yunan。較合粵音嘅Watnam本輪只找到二手線索，未讀到支持該拼法嘅原刊，因此未採用。歷史拼法本身有原證；考慮可有較合粵音嘅待核異文、且未另作縣治與現代點位坐標核證，標medium。",
+    "searches": [
+      "\"鬱南\" \"Wattnam\"",
+      "\"鬱南\" \"WATNAM\"",
+      "\"Watnam\" \"1933\"",
+      "\"Watnam\" \"郁南\" 郵政",
+      "\"Watnam\" \"鬱南\" -\"wikipedia\" -\"bbs.cantonese\"",
+      "\"Watnam\" \"Postal\" 1936 -site:wikipedia.org -site:en.wiktionary.org",
+      "\"Watnam\" \"pdf\"",
+      "\"鬱南\" \"華英中國地名表\""
+    ]
+  },
+  {
+    "n": "羅定",
+    "en": "Loting",
+    "sourceType": "historical",
+    "sourceTitle": "國民政府全國經濟委員會農業處編《米穀統計》／Rice Statistics，1934年7月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/NLC511-027032013012285-18948_%E7%B1%B3%E8%B0%B7%E7%B5%B1%E8%A8%88.pdf#page=87",
+    "locator": "中文第五十六表：廣東省各縣稻價指數；PDF第87頁（英文字頭誤印Table 54）",
+    "original": "羅定 Loting",
+    "alternatives": [
+      "Lotingtung：1940年電報局名簿p86/PDF97。",
+      "Lotingchow：1916年郵政報告p30/PDF86。"
+    ],
+    "referent": "原刊廣東羅定縣；用作現代羅定城區標籤。",
+    "confidence": "high",
+    "rule": "採用原刊直接中英對照嘅歷史拼法，保留原拼字；唔將舊縣轄境等同現代市域。",
+    "notes": "已目視原刊中英表頭及本行，唔係靠搜尋摘要還原拼法；原刊PDF第5頁說明縣名拼法依郵局名錄。另目視1940年《交通部電報局名簿》p86/PDF97作羅定 Lotingtung 廣東；1916年郵政報告p30/PDF86有Lotingchow。採原刊直接配對現中文名嘅較短形式。未另作現代坐標測繪核證。",
+    "searches": [
+      "\"羅定\" \"Loting\"",
+      "\"Lotingtung\" \"羅定\""
+    ]
+  },
+  {
+    "n": "德慶",
+    "en": "Takhing",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電政司編《交通部電報局名簿》，1940年5月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=83",
+    "locator": "印刷頁 72；PDF 第 83 頁，中文局名／羅馬字拼音／省名對照；版權頁 PDF 第199頁",
+    "original": "德慶 Takhing 廣東",
+    "alternatives": [],
+    "referent": "廣東德慶電報局；今德慶縣城點位標籤，唔係同名浙江德清。",
+    "confidence": "high",
+    "rule": "採用已目視原刊中英對照嘅粵音歷史寫法；保留原刊拼字。",
+    "notes": "已下載原刊並逐頁目視核對字形、中文對應及省名；亦目視版權頁確認1940年5月。當前 river.ts 點位已讀，但未另作現代地圖坐標核證。",
+    "searches": [
+      "\"德慶\" \"Takhing\""
+    ]
+  },
+  {
+    "n": "雲浮",
+    "en": "Wanfow",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電政司編《交通部電報局名簿》，1940年5月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=69",
+    "locator": "印刷頁 58；PDF 第 69 頁，中文局名／羅馬字拼音／省名對照；版權頁 PDF 第199頁",
+    "original": "雲浮 Wanfow 廣東",
+    "alternatives": [],
+    "referent": "廣東雲浮電報局；原刊本身已用雲浮，唔係借用舊東安縣嘅名稱。",
+    "confidence": "high",
+    "rule": "採用已目視原刊中英對照嘅粵音歷史寫法；保留原刊拼字。",
+    "notes": "已下載原刊並逐頁目視核對字形、中文對應及省名；亦目視版權頁確認1940年5月。當前 river.ts 點位已讀，但未另作現代地圖坐標核證。呢個拼法喺原刊已直接對應雲浮，故毋須將 Tong On 或東安轉用到現代城市。",
+    "searches": [
+      "\"雲浮\" \"Wanfow\"",
+      "\"雲浮\" \"Wanfow\" site:upload.wikimedia.org",
+      "\"Wanfow\" telegraph"
+    ]
+  },
+  {
+    "n": "懷集",
+    "en": "Waitsap",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電政司編《交通部電報局名簿》，1940年5月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=96",
+    "locator": "印刷頁 85；PDF 第 96 頁，中文局名／羅馬字拼音／省名對照；版權頁 PDF 第199頁",
+    "original": "懷集 Waitsap 廣西",
+    "alternatives": [],
+    "referent": "原刊廣西懷集電報局；即後來劃歸廣東嘅懷集縣，唔係另一個同名縣。",
+    "confidence": "high",
+    "rule": "採用已目視原刊中英對照嘅粵音歷史寫法；保留原刊拼字。",
+    "notes": "已下載原刊並逐頁目視核對字形、中文對應及省名；亦目視版權頁確認1940年5月。當前 river.ts 點位已讀，但未另作現代地圖坐標核證。原刊省名為廣西，不能因今屬廣東而改寫原文。1952 年轉隸廣東另見《肇慶年鑑2018》建置沿革，PDF 第58頁：https://gdxk.southcn.com/attachment/0/35/35586/1223607.pdf#page=58；此補充已讀網頁轉錄，未目視該年鑑掃描。",
+    "searches": [
+      "\"懷集\" \"Waichap\"",
+      "\"懷集\" \"Waichap\" gazetteer",
+      "\"懷集\" 英文 郵政 懷集 Waising",
+      "\"Hwaitsap\" \"懷集\"",
+      "\"懷集\" \"電報局名簿\"",
+      "怀集 1952 广西 广东 县政府"
+    ]
+  },
+  {
+    "n": "新興",
+    "en": "Sunhing",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電政司編《交通部電報局名簿》，1940年5月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=70",
+    "locator": "印刷頁 59；PDF 第 70 頁，中文局名／羅馬字拼音／省名對照；版權頁 PDF 第199頁",
+    "original": "新興 Sunhing 廣東",
+    "alternatives": [],
+    "referent": "廣東新興電報局；對應新興縣城，而唔係同名企業。",
+    "confidence": "high",
+    "rule": "採用已目視原刊中英對照嘅粵音歷史寫法；保留原刊拼字。",
+    "notes": "已下載原刊並逐頁目視核對字形、中文對應及省名；亦目視版權頁確認1940年5月。當前 river.ts 點位已讀，但未另作現代地圖坐標核證。",
+    "searches": [
+      "\"新興\" \"Sunhing\""
+    ]
+  },
+  {
+    "n": "廣寧",
+    "en": "Kwongning",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電政司編《交通部電報局名簿》，1940年5月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=82",
+    "locator": "印刷頁 71；PDF 第 82 頁，中文局名／羅馬字拼音／省名對照；版權頁 PDF 第199頁",
+    "original": "廣寧 Kwongning 廣東",
+    "alternatives": [
+      "Kwangning：首輪檢索命中奉天廣寧，唔係本案廣東廣寧，排除。"
+    ],
+    "referent": "廣東廣寧電報局；原刊同頁另有已改稱北鎮嘅廣寧，兩者已分開。",
+    "confidence": "high",
+    "rule": "採用已目視原刊中英對照嘅粵音歷史寫法；保留原刊拼字。",
+    "notes": "已下載原刊並逐頁目視核對字形、中文對應及省名；亦目視版權頁確認1940年5月。當前 river.ts 點位已讀，但未另作現代地圖坐標核證。原刊省名明確係廣東；同頁另一廣寧條註 See Pehchen／見北鎮，並非本條。",
+    "searches": [
+      "\"廣寧\" \"Kwangning\" 1910",
+      "\"廣寧\" \"Kwongning\" site:upload.wikimedia.org"
+    ]
+  },
+  {
+    "n": "肇慶",
+    "en": "Shiuhing",
+    "sourceType": "historical",
+    "sourceTitle": "Directory of Protestant Missions in China, 1919",
+    "url": "https://divinity-adhoc.library.yale.edu/directories/new/1919_directory.pdf#page=137",
+    "locator": "印刷頁104；PDF 第137頁，右欄 Evangel Mission 首行",
+    "original": "肇慶府 Shiuhing, Tung. 1904",
+    "alternatives": [],
+    "referent": "名錄中肇慶府城嘅傳教站所在地；用作現代肇慶城區點位標籤，唔將舊府轄境等同現代地級市。",
+    "confidence": "high",
+    "rule": "採用原刊直接對應肇慶嘅粵音歷史寫法；保留連寫。",
+    "notes": "已下載並目視中英並列；行末1904係名錄對傳教站所列年份，唔係書籍出版年。另目視《中華民國五年郵政事務總論》英文p30/PDF86廣東區第54號，亦作Shiuhing。當前river.ts點位已讀，但未另作現代地圖坐標核證。",
+    "searches": [
+      "\"肇慶\" \"Shiuhing\"",
+      "\"肇慶\" \"Shiuhing\" site:upload.wikimedia.org",
+      "\"肇慶\" \"Shiuhing\" \"電報\"",
+      "\"肇慶\" \"Shiuhing\" 1904 guide",
+      "\"Shiuhing\" \"1916\" post office"
+    ]
+  },
+  {
+    "n": "四會",
+    "en": "Szewui",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電政司編《交通部電報局名簿》，1940年5月",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=21",
+    "locator": "印刷頁 10；PDF 第 21 頁，中文局名／羅馬字拼音／省名對照；版權頁 PDF 第199頁",
+    "original": "四會 Szewui 廣東",
+    "alternatives": [],
+    "referent": "廣東四會電報局；對應四會縣城名稱。",
+    "confidence": "high",
+    "rule": "採用已目視原刊中英對照嘅粵音歷史寫法；保留原刊拼字。",
+    "notes": "已下載原刊並逐頁目視核對字形、中文對應及省名；亦目視版權頁確認1940年5月。當前 river.ts 點位已讀，但未另作現代地圖坐標核證。",
+    "searches": [
+      "\"四會\" \"Szewui\"",
+      "\"四會\" \"Szewui\" \"電報\""
+    ]
+  },
+  {
+    "n": "清遠",
+    "en": "Tsing Yuen",
+    "sourceType": "historical",
+    "sourceTitle": "Dr. Kerr, A Guide to the City and Suburbs of Canton, revised edition, Kelly & Walsh, 1904",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/A_guide_to_the_city_and_suburbs_of_Canton_1904.pdf#page=90",
+    "locator": "印刷頁 80；PDF 第 90 頁，末段",
+    "original": "清遠 Tsing Yuen",
+    "alternatives": [
+      "T’sing Yuen：同書p81嘅T’sing Yuen Gorge所見，係峽谷名稱。"
+    ],
+    "referent": "北江沿岸清遠縣城；原刊稱district city，唔係現代清遠地級市全部轄境。",
+    "confidence": "high",
+    "rule": "採用原刊已證實嘅粵音歷史寫法；保留原刊分詞。",
+    "notes": "研究子agent已目視原刊封面及完整頁80至82。現代地圖點位未獨立核對。保留原刊分詞；冇將未核得同拼法原刊嘅檢索候選Tsingyun當作已證實異名。",
+    "searches": [
+      "\"Tsingyun\" old China book",
+      "\"Tsing-yuen\" Canton book 1900",
+      "\"清遠\" \"Tsing Yuen\" 1904"
+    ]
+  },
+  {
+    "n": "英德",
+    "en": "Ying Tak",
+    "sourceType": "historical",
+    "sourceTitle": "Dr. Kerr, A Guide to the City and Suburbs of Canton, revised edition, Kelly & Walsh, 1904",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/A_guide_to_the_city_and_suburbs_of_Canton_1904.pdf#page=91",
+    "locator": "印刷頁 81；PDF 第 91 頁，盲仔峽段落末",
+    "original": "英德縣城 Ying Tak district city",
+    "alternatives": [],
+    "referent": "北江盲仔峽上端附近嘅英德縣城；唔係現代英德市全部行政範圍。",
+    "confidence": "high",
+    "rule": "採用原刊已證實嘅粵音歷史寫法；保留原刊分詞。",
+    "notes": "研究子agent已目視原刊封面及完整頁80至82。現代地圖點位未獨立核對。同頁觀音岩段再重複Ying Tak，可交叉檢查字形。",
+    "searches": [
+      "\"Yingtak\" book Canton",
+      "\"Yingtak\" \"Twentieth century impressions\"",
+      "\"英德\" \"Ying Tak\" Canton guide"
+    ]
+  },
+  {
+    "n": "韶關",
+    "en": "Shiu Kwan",
+    "sourceType": "historical",
+    "sourceTitle": "Dr. Kerr, A Guide to the City and Suburbs of Canton, revised edition, Kelly & Walsh, 1904",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/A_guide_to_the_city_and_suburbs_of_Canton_1904.pdf#page=91",
+    "locator": "印刷頁 81；PDF 第 91 頁，末段，描述續p82",
+    "original": "韶州府城 Shaochau City (locally called, 韶關 Shiu Kwan)",
+    "alternatives": [
+      "Shaochau：同條原刊韶州府城名稱，唔選為韶關顯示名。"
+    ],
+    "referent": "原刊明確將韶關Shiu Kwan稱為韶州府城嘅本地名稱；指府城聚落，唔係現代韶關地級市全部轄境。",
+    "confidence": "high",
+    "rule": "採用原刊已證實嘅粵音歷史寫法；保留原刊分詞。",
+    "notes": "研究子agent已目視原刊封面及完整頁80至82。現代地圖點位未獨立核對。同一城市已有直接對應韶關嘅原刊粵音名稱，毋須借用韶州。Shiu與Kwan喺原刊跨行但冇連字號，保留空格。",
+    "searches": [
+      "\"Shiuchow\" site:en.wikisource.org",
+      "\"Shiuchow\" \"1911\"",
+      "\"韶關\" \"Shiu Kwan\" 1904"
+    ]
+  }
+]
