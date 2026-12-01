@@ -420,7 +420,7 @@ b {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  padding: 3px 9px 3px 8px;
+  padding: 2.5px 8px 2.5px 7px;
   background: rgba(252, 250, 245, 0.93);
   border: 1px solid rgba(18, 21, 28, 0.26);
   border-left: 2.5px solid #1a202c;
@@ -448,15 +448,15 @@ b {
   font-family: var(--serif);
   font-weight: 400;
   font-synthesis: none;
-  font-size: 16.5px;
+  font-size: 15px;
   line-height: 1.18;
-  letter-spacing: 0.10em;
+  letter-spacing: 0.08em;
   color: #10141b;
   white-space: nowrap;
 }
 /* Member Core Metropolises: Cinnabar Seal Slip ("朱欄素綾主城題籤") */
 .lb.mem-city {
-  padding: 4px 11px 4px 9px;
+  padding: 3px 10px 3px 8px;
   background: rgba(253, 250, 244, 0.96);
   border: 1px solid rgba(200, 52, 34, 0.45);
   border-left: 3.5px solid var(--red);
@@ -465,7 +465,7 @@ b {
     0 0 0 1.5px rgba(245, 245, 245, 0.78);
 }
 .lb.mem-city .ln {
-  font-size: 18.5px;
+  font-size: 17px;
   color: #0d1016;
 }
 .lb :is(.lj, .lh) {
@@ -505,10 +505,10 @@ b {
   }
 }
 .near .lb .ln {
-  font-size: 19px;
+  font-size: 17.5px;
 }
 .near .lb.mem-city .ln {
-  font-size: 21px;
+  font-size: 19px;
 }
 /* Rank 2 Corridor Cities: Indigo Water-Course Slip ("花青州邑題籤") */
 .lb.city-r2 {
@@ -516,26 +516,26 @@ b {
   border-left: 2.5px solid var(--blue);
 }
 .lb.city-r2 .ln {
-  font-size: 15.5px;
-  letter-spacing: 0.09em;
+  font-size: 14px;
+  letter-spacing: 0.07em;
 }
 .near .lb.city-r2 .ln {
-  font-size: 17.5px;
+  font-size: 16px;
 }
 /* Rank 3 Riverside County Towns: Compact Ink Slip ("淡墨縣埠小籤") */
 .lb.city-r3 {
-  padding: 2px 7px 2px 6px;
+  padding: 1.5px 6px 1.5px 5px;
   background: rgba(251, 249, 244, 0.89);
   border-color: rgba(18, 21, 28, 0.20);
   border-left: 2px solid #555e6c;
 }
 .lb.city-r3 .ln {
-  font-size: 14.5px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  letter-spacing: 0.06em;
   color: #1f2532;
 }
 .near .lb.city-r3 .ln {
-  font-size: 16px;
+  font-size: 14.5px;
 }
 /* Cultural & Architectural Landmarks: Mineral-Jade Colophon Slip ("石綠名勝題跋籤" — Hidden by default, shown on 3D model hover) */
 .lb.cu {
@@ -556,44 +556,44 @@ b {
 }
 .lb.cu .ln,
 .near .lb.cu .ln {
-  font-size: 15.5px;
-  letter-spacing: 0.10em;
+  font-size: 14px;
+  letter-spacing: 0.08em;
   color: #114c3a;
 }
 .near .lb.cu .ln {
-  font-size: 17px;
+  font-size: 15.5px;
 }
 /* Rivers: Subtle Translucent Mist Tag ("水脈題字") */
 .lb.rv {
-  padding: 1.5px 7px;
+  padding: 1px 6px;
   background: rgba(245, 247, 249, 0.84);
   border: 1px solid rgba(63, 124, 171, 0.24);
   border-left-width: 1px;
   box-shadow: 0 1px 4px rgba(18, 21, 28, 0.05);
 }
 .lb.rv .ln {
-  font-size: 13.5px;
-  letter-spacing: 0.20em;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
   color: #224d74;
 }
 /* Mountains & Five Ridges Northern Boundary: Mineral-Qinglü & Ngling Border Cartouches ("石青名山籤 · 五嶺界山籤") */
 .lb.pk {
-  padding: 2px 7.5px 2px 6.5px;
+  padding: 1.5px 6.5px 1.5px 5.5px;
   background: rgba(247, 248, 246, 0.90);
   border: 1px solid rgba(36, 78, 92, 0.28);
   border-left: 2px solid #285666;
   box-shadow: 0 1px 5px rgba(18, 21, 28, 0.07);
 }
 .lb.pk .ln {
-  font-size: 13.5px;
-  letter-spacing: 0.16em;
+  font-size: 12.5px;
+  letter-spacing: 0.13em;
   color: #1b3d4a;
 }
 .lb.pk.pk-maj .ln {
-  font-size: 14px;
+  font-size: 13px;
 }
 .lb.pk.ngling {
-  padding: 2.5px 9px 2.5px 8px;
+  padding: 2px 8px 2px 7px;
   background: rgba(250, 248, 243, 0.94);
   border: 1px solid rgba(30, 58, 76, 0.36);
   border-left: 3px solid #1e3a4c;
@@ -601,12 +601,12 @@ b {
   box-shadow: 0 2px 7px rgba(18, 21, 28, 0.10);
 }
 .lb.pk.ngling .ln {
-  font-size: 14.5px;
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  letter-spacing: 0.15em;
   color: #162b38;
 }
 .near .lb.pk.ngling .ln {
-  font-size: 16.5px;
+  font-size: 15px;
 }
 
 /* ---- Borderless, Shadowless Editorial Typography on #F5F5F5 (Tighter width so map expands wider!) ---- */
@@ -2461,10 +2461,10 @@ a.wk:hover .ic,
     display: none;
   }
   .lb .ln {
-    font-size: 15px;
+    font-size: 14px;
   }
   .near .lb .ln {
-    font-size: 17px;
+    font-size: 15.5px;
   }
   .stop {
     --gap: 24px;
@@ -2509,18 +2509,16 @@ a.wk:hover .ic,
     font-size: 12px;
     letter-spacing: 0.02em;
   }
-  /* The names on the map a size smaller, the members' cities' included (their plates are set at the
-     desktop's 18.5px on every phone): on a screen this narrow the plates of 廣州 and 香港 stand 35px apart
-     and are 32px high, and with the room a plate keeps round it they ran into each other by 2px, so the
-     map named only one of the two. */
+  /* Keep member-city plates smaller on the narrowest phones so 廣州 and 香港 can both fit
+     in the overview, including the space the collision check leaves around each plate. */
   .lb .ln {
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .lb.mem-city {
-    padding: 3px 9px 3px 8px;
+    padding: 2.5px 8px 2.5px 7px;
   }
   .lb.mem-city .ln {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 
