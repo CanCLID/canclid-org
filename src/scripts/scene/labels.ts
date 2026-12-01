@@ -15,6 +15,7 @@ export function createLabelSystem({
   allSection,
   panels,
   S,
+  flyingSights,
   FS,
   fat,
   still,
@@ -163,6 +164,13 @@ export function createLabelSystem({
       addSightHitBox(r.n, r.x, r.z, 0.175 * FS, 0.160 * FS, hHit);
     } else if (r.id === 'wongtaisin') {
       addSightHitBox(r.n, r.x, r.z, 0.125 * FS, 0.115 * FS, hHit);
+    } else if (flyingSights.has(r.id)) {
+      const { anchor, targets } = flyingSights.get(r.id);
+      entry.flyingAnchor = anchor;
+      for (const target of targets) {
+        target.userData.name = r.n;
+        sightHitProxies.push(target);
+      }
     } else if (r.id === 'singsi') {
       addSightHitBox(r.n, r.x, r.z, 0.22 * FS, 0.22 * FS, hHit); // the round the three lions walk
       // the row of 梅花樁 north of it and the lion up on them (POLE_X, POLE_Z in landmarks/singsi.ts, times the troupe's 1.6)
@@ -413,6 +421,7 @@ export function createLabelSystem({
 
     for (const l of lit ? lit.order : labels) {
       if (!l.el) continue;
+      if (l.flyingAnchor) l.p.setFromMatrixPosition(l.flyingAnchor.matrixWorld);
       tmp.copy(l.p).project(camera);
       let sx = (tmp.x * 0.5 + 0.5) * W;
       let sy = (-tmp.y * 0.5 + 0.5) * H - 9;
@@ -421,6 +430,9 @@ export function createLabelSystem({
       let overviewCallout = false;
       const w = l.w || 74;
       const h = l.h || 26;
+      // 陽江's kites fly just inland. Put the city plate below its dot so the
+      // sails and their flying lines stay visible immediately north of it.
+      if (l.name === '陽江') sy = anchorY + h + 9;
       // The name of a range stands over its summit. Where that would put the plate in the margin under the
       // header, it is let down on to the summit, a little more than its own height at most, instead of
       // being left out: at the end of the scroll 越城嶺, the westernmost and highest of the Five Ridges,

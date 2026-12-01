@@ -190,6 +190,8 @@ export const NGLING_BOUNDARY: LL[] = [
   [114.96, 25.52],
 ];
 
+const KITE_FIELD = { lon: 111.9873, lat: 21.8642 }; // 陽江鴛鴦湖畔南國風箏場 (WGS84)
+
 export const CULTURE = [
   { id: 'faasaan', n: '花山岩畫', en: "Faasaan Rock Art", lon: 107.18, lat: 22.26, y: 0.25 },
   { id: 'lungzoeng', n: '龍象塔', en: "Lungzoeng Pagoda", lon: 108.42, lat: 22.77, y: 0.34 },
@@ -205,6 +207,9 @@ export const CULTURE = [
   // 遂溪縣城（遂城）喺 110.25°E 21.38°N，喺望西北嗰個鏡頭（而家係「輸入法」嘅開頭鏡頭）入面啱啱匿咗喺湛江個城名後面，所以隊獅企喺縣城西南、
   // 縣境中部（遂溪由遂城向西去到北部灣）。獅舞（廣東醒獅）2006 年列入第一批國家級非物質文化遺產，遂溪縣係申報地之一。
   { id: 'singsi', n: '遂溪醒獅', en: "Suikai Lion Dance", lon: 110.02, lat: 21.26, y: 0.27 },
+  { id: 'lingzhiKite', n: '陽江靈芝風箏', en: "Yeungkong Lingzhi Kite", ...KITE_FIELD, y: 0.25 },
+  { id: 'dragonKite', n: '陽江龍串風箏', en: "Yeungkong Dragon Kite", ...KITE_FIELD, y: 0.25 },
+  { id: 'goldfishKite', n: '陽江金魚風箏', en: "Yeungkong Goldfish Kite", ...KITE_FIELD, y: 0.25 },
   { id: 'muigwaan', n: '梅關古道', en: "Mei Pass Old Road", lon: 114.34, lat: 25.32, y: 0.22 },
   // 東坡書院喺儋州中和鎮東郊（中和鎮約 109.35°E 19.74°N；書院本身嘅精確座標未查到）。成個書院畫得比實際大好多，
   // 企喺原位嘅話西邊伸咗出儋州灣、東邊冚住「儋州」個城名。所以企喺南面最近、成座（電腦、手機兩個比例）都喺陸地、
@@ -535,6 +540,7 @@ export const DATA = {
     lychee: sight('lychee'),
     legation: sight('legation'),
     singsi: sight('singsi'),
+    kiteField: sight('lingzhiKite'),
     muigwaan: sight('muigwaan'),
     dungbo: sight('dungbo'),
     lingziu: sight('lingziu'),

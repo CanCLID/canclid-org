@@ -92,7 +92,7 @@ const captureStyle = `
   .hd::before { filter: none !important; }
   .hd .bn { font-size: 20px !important; }
   .hd .be { font-size: 12px !important; }
-  .hd .ext-nav, .hero .org, .hero .lede, .hero .hint { display: none !important; }
+  .hd .ext-nav, .hero .org, .hero .lede, .hero .hint, .play { display: none !important; }
   .hd .river-marks { position: fixed !important; top: auto !important; bottom: 30px !important; left: 52px !important; right: 52px !important; display: flex !important; justify-content: flex-start !important; gap: 30px !important; padding: 0 !important; }
   .river-marks .mark { padding: 0 !important; font-size: 17px !important; color: var(--mu) !important; }
   .river-marks .mark[data-idx="-1"], .river-marks .prog-bar { display: none !important; }

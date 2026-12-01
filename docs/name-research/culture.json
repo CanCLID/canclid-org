@@ -227,6 +227,110 @@
     ]
   },
   {
+    "n": "陽江靈芝風箏",
+    "en": "Yeungkong Lingzhi Kite",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=68",
+    "locator": "Printed p.57; PDF p.68; 陽江 entry",
+    "original": "陽江 Yeungkong 廣東",
+    "alternatives": [
+      "Yangjiang (modern place name)"
+    ],
+    "referent": "陽江傳統靈芝風箏。圖中三款箏以江城鴛鴦湖畔嘅南國風箏場定位。",
+    "confidence": "high",
+    "rule": "地名沿用已核證嘅 Yeungkong；Lingzhi Kite 按當地箏式同當代英文報道嘅用詞翻譯。",
+    "notes": "1940 年原刊見證地名 Yeungkong。全名係本圖將地名同箏式合成嘅描述。場點按高德 POI B0296005B2 嘅 GCJ-02 座標換算至 WGS84，約 111.9873°E、21.8642°N。",
+    "searches": [
+      "1940 List of Telegraph Offices, 陽江 Yeungkong, printed p. 57",
+      "陽江非遺知多少 靈芝風箏",
+      "Yangjiang lingzhi kite festival, INFO Guangdong",
+      "鴛鴦湖 南國風箏場 靈芝風箏"
+    ],
+    "additionalSources": [
+      {
+        "title": "陽江市文化廣電旅遊體育局，《「陽江非遺知多少」——陽江風箏》",
+        "url": "https://www.yangjiang.gov.cn/yjwgdlt/gkmlpt/content/0/609/post_609237.html",
+        "locator": "風箏品種第 1 項",
+        "original": "灵芝风筝"
+      },
+      {
+        "title": "INFO Guangdong, “Colourful skies as Yangjiang hosts record-breaking international kite festival”",
+        "url": "https://info.newsgd.com/node_a5647c5969/0db6839dc9.shtml",
+        "locator": "2025-10-30，海陵島賽事報道第 2 段，形容箏式",
+        "original": "kites shaped like lingzhi mushrooms"
+      },
+      {
+        "title": "《陽江日報》，〈鴛鴦湖畔彩鳶乘興競逐風〉",
+        "url": "https://www.yjwmw.com.cn/15838.html",
+        "locator": "2024-10-12 報道前一日賽事，導語及市總工會隊梁淑嫻訪問",
+        "original": "位于市区鸳鸯湖畔的阳江南国风筝场"
+      },
+      {
+        "title": "高德地圖，鴛鴦湖廣場－南國風箏競賽場",
+        "url": "https://www.amap.com/place/B0296005B2",
+        "locator": "江城區景點 B0296005B2，地理坐標（緯度、經度）",
+        "original": "21.861478,111.992412"
+      }
+    ]
+  },
+  {
+    "n": "陽江龍串風箏",
+    "en": "Yeungkong Dragon Kite",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=68",
+    "locator": "Printed p.57; PDF p.68; 陽江 entry",
+    "original": "陽江 Yeungkong 廣東",
+    "alternatives": [
+      "Yangjiang (modern place name)"
+    ],
+    "referent": "陽江分節串起長身嘅龍頭百足箏。",
+    "confidence": "high",
+    "rule": "歷史地名用 Yeungkong，箏款按造型譯成英文。",
+    "notes": "全名係本圖嘅描述性譯名。模型外形及配色參考用戶提供嘅相片。",
+    "searches": [
+      "1940 List of Telegraph Offices, 陽江 Yeungkong, printed p. 57",
+      "陽江 梁治昂 “龙头蜈蚣”龙串风筝"
+    ],
+    "additionalSources": [
+      {
+        "title": "《南方工報》記者黃細英訪陽江風箏藝人梁治昂，〈梁治昂：讓「南海一號」飛上天〉",
+        "url": "https://www.gdftu.org.cn/ztzl/14da/gj/content/mpost_226332.html",
+        "locator": "2019-11-21，製作間現場及風箏比賽訪問",
+        "original": "“龙头蜈蚣”龙串风筝"
+      }
+    ]
+  },
+  {
+    "n": "陽江金魚風箏",
+    "en": "Yeungkong Goldfish Kite",
+    "sourceType": "historical",
+    "sourceTitle": "交通部電報局名簿 / List of Telegraph Offices (1940)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=68",
+    "locator": "Printed p.57; PDF p.68; 陽江 entry",
+    "original": "陽江 Yeungkong 廣東",
+    "alternatives": [
+      "Yangjiang (modern place name)"
+    ],
+    "referent": "陽江金魚造型嘅紙鷂。",
+    "confidence": "high",
+    "rule": "歷史地名用 Yeungkong，箏款按造型譯成英文。",
+    "notes": "全名係本圖嘅描述性譯名。模型外形及配色參考用戶提供嘅相片。",
+    "searches": [
+      "1940 List of Telegraph Offices, 陽江 Yeungkong, printed p. 57",
+      "陽江 梁治昂 金鱼风筝"
+    ],
+    "additionalSources": [
+      {
+        "title": "《南方工報》記者黃細英訪陽江風箏藝人梁治昂，〈梁治昂：讓「南海一號」飛上天〉",
+        "url": "https://www.gdftu.org.cn/ztzl/14da/gj/content/mpost_226332.html",
+        "locator": "2019-11-21，製作間現場及風箏比賽訪問",
+        "original": "金鱼风筝"
+      }
+    ]
+  },
+  {
     "n": "梅關古道",
     "en": "Mei Pass Old Road",
     "sourceType": "historical",

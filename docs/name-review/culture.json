@@ -77,6 +77,31 @@
     "cautions": ["下載遇 403，未逐字睇到原頁像素；刊年仍待核。", "Suikai Lion Dance 係舊地名加類型譯詞，唔係已見整串舊英文名。"]
   },
   {
+    "n": "陽江靈芝風箏",
+    "summary": "沿用地名 Yeungkong，加 Lingzhi Kite 點明係靈芝款風箏。",
+    "evidence": "《交通部電報局名簿》印頁 57 見 Yeungkong。市文廣旅體局記錄靈芝箏式，南方英文報道用 lingzhi mushrooms 形容箏形。鴛鴦湖畔嘅場地另有當地參賽者訪問佐證。",
+    "years": "1940（地名原刊）、2024（鴛鴦湖賽事報道）、2025（英文箏形描述）",
+    "cautions": ["歷史原刊只見證地名。整串英文係本圖嘅描述性譯名。"]
+  },
+  {
+    "n": "陽江龍串風箏",
+    "summary": "Yeungkong Dragon Kite 用陽江舊拼法配箏款。",
+    "evidence": "1940 年名簿原刊印 Yeungkong；2019 年《南方工報》記者到訪梁治昂工作室，報道呢款箏。",
+    "years": "1940（地名原刊）、2019（藝人訪問）",
+    "cautions": [
+      "歷史原刊只見證地名。英文箏名係按造型翻譯。"
+    ]
+  },
+  {
+    "n": "陽江金魚風箏",
+    "summary": "Yeungkong Goldfish Kite 用陽江舊拼法配箏款。",
+    "evidence": "1940 年名簿原刊印 Yeungkong；2019 年《南方工報》記者到訪梁治昂工作室，報道呢款箏。",
+    "years": "1940（地名原刊）、2019（藝人訪問）",
+    "cautions": [
+      "歷史原刊只見證地名。英文箏名係按造型翻譯。"
+    ]
+  },
+  {
     "n": "梅關古道",
     "summary": "採 Mei Pass，加 Old Road 說明古道。",
     "evidence": "1856 年 Meadows 著作 PDF 頁 122 提取文字見 Mei kwan (or Mei pass)；政府資料另支持古道位置。",

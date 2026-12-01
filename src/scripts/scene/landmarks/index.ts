@@ -5,6 +5,7 @@ import { buildNglingJyutbakLandmarks } from './ngling-jyutbak';
 import { buildGwongzauSeijapLandmarks } from './gwongzau-seijap';
 import { buildEstuaryLandmarks } from './estuary';
 import { buildSingsiTroupe } from './singsi';
+import { buildYeungkongKites } from './yeungkong-kite';
 import { buildDungboAcademy } from './dungbo';
 import { buildCangaaci } from './cangaaci';
 
@@ -25,5 +26,7 @@ export async function buildAllLandmarks(ctx: any, breathe: () => Promise<void>) 
   const { starFerry } = buildEstuaryLandmarks(ctx);
   await breathe();
   const { updateSingsi } = buildSingsiTroupe(ctx);
-  return { starFerry, updateSingsi };
+  await breathe();
+  const kites = buildYeungkongKites(ctx);
+  return { starFerry, updateSingsi, kites };
 }

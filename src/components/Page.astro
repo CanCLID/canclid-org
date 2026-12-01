@@ -496,13 +496,18 @@ const googleFontHref =
                             );
                         })}
 
-                        <div class="play">
-                            <p class="play-keys">
+                        <div class="play" inert>
+                            <p class="play-keys" id="play-keys">
                                 {t.playKeys}
                             </p>
-                            <button class="play-btn" type="button">
+                            <button class="play-btn" type="button" aria-describedby="play-keys">
                                 <span class="play-go">{t.playGo}</span>
-                                <span class="play-back">{t.playBack}</span>
+                                <span class="play-back">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                        <path d="m9 6-6 6 6 6M3 12h12a5 5 0 0 0 5-5V4" />
+                                    </svg>
+                                    {t.playBack}
+                                </span>
                             </button>
                         </div>
                     </div>

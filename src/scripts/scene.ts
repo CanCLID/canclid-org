@@ -7,7 +7,8 @@
 // - scene/terrain.ts            : Five-Ridges (五嶺) & Lingnan mountains, clouds & 41 rivers
 // - scene/kit.ts                : Gungbat 3D primitives, Lingnan flora (細葉榕・水松・熱帶椰葵・紅棉), petals & smoke
 // - scene/landmarks/*           : Regional 3D Gungbat architectural & cultural landmarks across 5 corridors
-//   (landmarks/singsi.ts        : 遂溪醒獅, the one sight that is a rig of moving parts: three lions, drum, 大頭佛)
+//   landmarks/singsi.ts         : 遂溪醒獅, lions, musicians and 大頭佛
+//   landmarks/yeungkong-kite.ts : 陽江風箏, the lingzhi, dragon train and goldfish
 // - scene/vessels.ts            : Three-mast Cantonese Red-Headed Junks (紅頭戎克船) & racing dragon boats
 // - scene/labels.ts             : 56 Cantonese city marks, 3D raycast hover detection & Syun-paper cartouches
 // - scene/camera.ts             : Telephoto oblique camera choreography & responsive widescreen framing
@@ -199,7 +200,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
   populateMountainTrees(treeAnchors);
   reached('mountain-trees');
   await breathe();
-  const { starFerry, updateSingsi } = await buildAllLandmarks(ctx, breathe);
+  const { starFerry, updateSingsi, kites } = await buildAllLandmarks(ctx, breathe);
   reached('landmarks');
   populateFloraGroves();
   reached('groves');
@@ -219,6 +220,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
     allSection,
     panels,
     S,
+    flyingSights: kites.sights,
     FS: ctx.FS,
     fat,
     still,
@@ -342,6 +344,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
 
     updateVessels(time, near, still, labelSys.syncBoatHitbox);
     updateSingsi(time); // 遂溪醒獅: time stands still under reduced motion, and so does the troupe
+    kites.update(time);
 
     for (let i = 0; i < ctx.swayingFlags.length; i++) {
       ctx.swayingFlags[i].rotation.z = still ? 0 : Math.sin(time * 2.1 + i * 1.4) * 0.14;
