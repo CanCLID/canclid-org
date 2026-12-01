@@ -7,6 +7,7 @@ export const preservedContent = {
     },
     exceptions: [
         { selector: ".hd .brand .bn", reason: "The header preserves the Cantonese organization name in both editions." },
+        { selector: ".labels .lh", reason: "English map labels reveal the original Cantonese place names alongside Jyutping on hover." },
         { selector: ".seal", reason: "The four Cantonese seals are decorative artwork." },
         { selector: ".zg-quote", reason: "The recording's original Cantonese quotation is followed by an English gloss." },
         { selector: ".jt-stage, .jt-cand, [data-typing-glyphs]", reason: "The IME demonstrates Cantonese input and candidates; controls are translated." },

@@ -468,7 +468,7 @@ b {
   font-size: 18.5px;
   color: #0d1016;
 }
-.lb .lj {
+.lb :is(.lj, .lh) {
   display: block;
   block-size: 0;
   margin-bottom: 0;
@@ -489,18 +489,18 @@ b {
     transition: none;
   }
 }
-.lb:hover .lj {
+.lb:hover :is(.lj, .lh) {
   block-size: auto;
   margin-bottom: 2px;
   opacity: 1;
 }
 @supports not (interpolate-size: allow-keywords) {
-  .lb .lj {
+  .lb :is(.lj, .lh) {
     block-size: auto;
     max-height: 0;
   }
-  .lb:hover .lj,
-  .lb.cu.on-hover .lj {
+  .lb:hover :is(.lj, .lh),
+  .lb.cu.on-hover :is(.lj, .lh) {
     max-height: 20px;
   }
 }
@@ -549,7 +549,7 @@ b {
     0 4px 14px rgba(18, 21, 28, 0.18),
     0 0 0 2px rgba(245, 245, 245, 0.90);
 }
-.lb.cu.on-hover .lj {
+.lb.cu.on-hover :is(.lj, .lh) {
   block-size: auto;
   margin-bottom: 2px;
   opacity: 1;
@@ -2875,6 +2875,12 @@ html[lang='en'] .ft > div {
   html[lang='en'].js:not(.nogl) .panel:not(.rows-c) .wk {
     padding-block: 8px;
   }
+}
+/* English plates reveal the original Han name between its Jyutping and English name. */
+html[lang='en'] .labels .lb .lh {
+  font-size: 14px;
+  letter-spacing: 0.10em;
+  color: #10141b;
 }
 html[lang='en'] .labels .lb .ln {
   letter-spacing: normal;

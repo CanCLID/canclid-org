@@ -43,6 +43,7 @@ export function createLabelSystem({
     geo.dispose();
   };
   const labels = [];
+  const hasHanNames = Boolean(labelBox.querySelector('.lh'));
   for (const c of DATA.cities) {
     const p = v3([c.x, c.z], 0.004);
     const rIn = (c.r === 1 ? 0.0110 : c.r === 2 ? 0.0080 : 0.0056) * fat;
@@ -348,6 +349,7 @@ export function createLabelSystem({
     const camSpan = camDistToLook / lensMul;
     const isHorizonView = camera.fov > 18;
     const lit = !zoomed && stretch >= 0 ? stretches[stretch] : null;
+    const hoveredPlate = hasHanNames ? labelBox.querySelector('.lb:hover') : null;
 
     for (const l of lit ? lit.order : labels) {
       if (!l.el) continue;
@@ -433,11 +435,17 @@ export function createLabelSystem({
       l.el.style.pointerEvents = l.op > 0.35 ? 'auto' : 'none';
       if (vis) {
         const clampedX = isSight ? clamp(sx, w / 2 + 14, W - w / 2 - 14) : sx;
-        const bottomY = isSight ? clamp(sy, 76 + h + 18, H - 14) : sy;
+        let bottomY = isSight ? clamp(sy, 76 + h + 18, H - 14) : sy;
         const distScale =
           !isSight && isHorizonView
             ? clamp(1.16 - (camera.position.distanceTo(l.p) / Math.max(1.2, camDistToLook)) * 0.20, 0.78, 1.02)
             : 1;
+        // The English hover adds Han and Jyutping above the name. Keep the whole expanded plate
+        // below the header without changing collision boxes, which could hide it under the pointer.
+        if (hasHanNames && (l.el === hoveredPlate || isHoveredSight)) {
+          const expandedHeight = (l.el.offsetHeight || h) * distScale;
+          bottomY = Math.min(H - 14, Math.max(bottomY, topEdge + 1 + expandedHeight));
+        }
         l.el.style.transform =
           distScale !== 1
             ? `translate3d(${clampedX.toFixed(1)}px,${bottomY.toFixed(1)}px,0) translate(-50%,-100%) scale(${distScale.toFixed(3)})`
