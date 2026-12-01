@@ -2523,3 +2523,365 @@ a.wk:hover .ic,
     font-size: 16px;
   }
 }
+
+/* ---- English edition: shared artwork, with Latin text sized for the same scroll ---- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 28px;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+/* Keep the new language link beside the full Cantonese name on small phones. */
+@media (max-width: 400px) {
+  html[lang='yue-Hant'] .hd {
+    column-gap: 2px;
+  }
+}
+@media (max-width: 370px) {
+  html[lang='yue-Hant'] .brand .logo {
+    width: 24px;
+    height: 24px;
+  }
+  html[lang='yue-Hant'] .bn {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+}
+html[lang='en'] :is(.bn, .be, .mark, .ext-nav, .t1, .t2, .t3, .org, .org span,
+  .lede, .ph, .reach, .ps, .ww, .wd, .sh, .stop h3, .more, .ft p,
+  .jt-badge, .jt-step, .sheet-tog, .play-keys, .play-btn, .lb .ln) {
+  letter-spacing: normal;
+}
+html[lang='en'] .t1 {
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.3;
+}
+html[lang='en'] .t2 {
+  font-size: clamp(30px, 2.75vw, 44px);
+  line-height: 1.14;
+}
+html[lang='en'] .t3 {
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.3;
+}
+html[lang='en'] .org {
+  display: block;
+  font-size: 16px;
+  line-height: 1.45;
+}
+html[lang='en'] .org span {
+  display: inline-block;
+  margin-left: 0.6em;
+}
+html[lang='en'] .lede {
+  font-size: 16px;
+  line-height: 1.7;
+}
+html[lang='en'] .ph {
+  display: block;
+  font-size: clamp(26px, 2.25vw, 36px);
+  line-height: 1.12;
+}
+html[lang='en'] .ph .pj {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+html[lang='en'] .reach {
+  font-size: 12px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+html[lang='en'] .ps {
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.65;
+}
+html[lang='en'] .wn {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+html[lang='en'] .wp {
+  display: inline;
+}
+html[lang='en'] .ww {
+  font-size: 18px;
+  line-height: 1.15;
+  white-space: normal;
+}
+html[lang='en'] .zg-gloss {
+  margin: 6px 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mu);
+}
+html[lang='en'] .stop h3 {
+  writing-mode: horizontal-tb;
+}
+html[lang='en'] .contact .sh {
+  flex-wrap: wrap;
+}
+html[lang='en'] .ft > div {
+  min-width: 0;
+}
+
+@media (min-width: 821px) {
+  html[lang='en'].js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) {
+    width: min(30.5vw, 500px);
+    max-width: 500px;
+  }
+  html[lang='en'].js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .ps {
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  html[lang='en'].js:not(.nogl) .panel.rows-c .wn {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  html[lang='en'].js:not(.nogl) .panel.rows-c .ww {
+    font-size: 15px;
+  }
+  html[lang='en'].js:not(.nogl) .all {
+    width: min(36vw, 510px);
+    max-width: 510px;
+  }
+  html[lang='en'] .idx-pin .all-in {
+    padding-top: clamp(92px, 12.4svh, 112px);
+  }
+  html[lang='en'].js:not(.nogl) .idx-pin .sh {
+    font-size: clamp(21px, 2.8svh, 26px);
+    line-height: 1.15;
+  }
+  html[lang='en'] .idx-pin .stop {
+    --gap: clamp(9px, 1.4svh, 15px);
+    grid-template-columns: var(--seal-w) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+  html[lang='en'] .idx-pin .stop .seal {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  html[lang='en'] .idx-pin .stop h3 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: clamp(16px, 2.05svh, 19px);
+    line-height: 1.15;
+    white-space: normal;
+  }
+  html[lang='en'] .idx-pin .stop .wl {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  html[lang='en'].js:not(.nogl) .idx-pin .wk {
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    column-gap: 8px;
+    padding: clamp(4px, 0.55svh, 5px) 0;
+    font-size: 13px;
+  }
+  html[lang='en'].js:not(.nogl) .idx-pin .ww {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  html[lang='en'].js:not(.nogl) .idx-pin .wn {
+    font-size: clamp(14px, 1.8svh, 16px);
+    line-height: 1.2;
+  }
+  html[lang='en'].js:not(.nogl) .idx-pin .wd {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  html[lang='en'].js:not(.nogl) .idx-pin .more {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1100px) {
+  html[lang='en'] .be {
+    display: none;
+  }
+  html[lang='en'] .hd {
+    column-gap: 12px;
+  }
+  html[lang='en'] .ext-nav {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 820px) {
+  html[lang='en'] .hd {
+    column-gap: 8px;
+  }
+  html[lang='en'] .brand {
+    flex: 1 1 auto;
+  }
+  html[lang='en'] .bn {
+    font-size: 18px;
+  }
+  html[lang='en'] .ext-nav {
+    gap: 9px;
+  }
+  html[lang='en'] .mark {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+  html[lang='en'] .t1 {
+    font-size: 16px;
+  }
+  html[lang='en'] .t2 {
+    display: block;
+    font-size: clamp(25px, 6.8vw, 45px);
+    white-space: normal;
+  }
+  html[lang='en'] .t2 br {
+    display: initial;
+  }
+  html[lang='en'] .t3 {
+    font-size: 17px;
+  }
+  html[lang='en'] .org {
+    margin-top: 18px;
+    padding-top: 10px;
+    font-size: 13.5px;
+  }
+  html[lang='en'] .ph-row {
+    gap: 8px;
+  }
+  html[lang='en'] .ph {
+    font-size: clamp(21px, 5.9vw, 28px);
+  }
+  html[lang='en'] .ph .pj {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+  html[lang='en'].js:not(.nogl) .sheet-tog {
+    font-size: 11.5px;
+    padding-inline: 3px;
+    margin-right: -3px;
+  }
+  html[lang='en'] .reach {
+    font-size: 11.5px;
+  }
+  html[lang='en'] .ps {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  html[lang='en'].js:not(.nogl) .panel.rows-c .wk {
+    align-items: baseline;
+  }
+  html[lang='en'].js:not(.nogl) .panel.rows-c .ww {
+    font-size: 15px;
+  }
+  html[lang='en'].js:not(.nogl) .panel.rows-c .wb {
+    flex-basis: 60%;
+  }
+  html[lang='en'].js:not(.nogl) .panel.rows-c .wn {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  html[lang='en'] .wk,
+  html[lang='en'].js:not(.nogl) .all .wk {
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    column-gap: 9px;
+    font-size: 14px;
+  }
+  html[lang='en'] .ww,
+  html[lang='en'].js:not(.nogl) .all .ww {
+    font-size: 15px;
+  }
+  html[lang='en'] .wn,
+  html[lang='en'].js:not(.nogl) .all .wn {
+    font-size: 15px;
+  }
+  html[lang='en'] .wd,
+  html[lang='en'].js:not(.nogl) .all .wd {
+    font-size: 12.5px;
+  }
+  html[lang='en'] .jt-head {
+    gap: 5px;
+  }
+  html[lang='en'] .jt-badge {
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+  html[lang='en'] .jt-step {
+    font-size: 11px;
+  }
+  html[lang='en'] .all .sh {
+    font-size: 26px;
+  }
+  html[lang='en'] .ft .en {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 821px) and (max-height: 820px) {
+  html[lang='en'].js:not(.nogl) .ch-ime .ph {
+    font-size: 28px;
+  }
+  html[lang='en'].js:not(.nogl) .ch-ime .reach {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  html[lang='en'].js:not(.nogl) .ch-ime .ps {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  html[lang='en'] .ch-ime .ime-aside {
+    margin-top: 10px;
+  }
+  html[lang='en'] .ch-ime .jt-stage {
+    margin-top: 6px;
+    min-height: 44px;
+  }
+  html[lang='en'] .ch-ime .jt-row {
+    min-height: 22px;
+    font-size: 17px;
+  }
+  html[lang='en'] .ch-ime .jt-cand {
+    min-height: 104px;
+  }
+  html[lang='en'] .ch-ime .jt-cand-item {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  html[lang='en'] .ch-ime :is(.jt-badge, .jt-step) {
+    font-size: 11.5px;
+  }
+}
+
+@media (min-width: 821px) and (max-height: 740px) {
+  html[lang='en'].js:not(.nogl) .panel:is(.side-left, .side-right) {
+    top: 82px;
+    transform: none;
+  }
+  html[lang='en'].js:not(.nogl) .panel .ph {
+    font-size: 28px;
+  }
+  html[lang='en'].js:not(.nogl) .panel .reach {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  html[lang='en'].js:not(.nogl) .panel .ps {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  html[lang='en'].js:not(.nogl) .panel:not(.rows-c) .wk {
+    padding-block: 8px;
+  }
+}
+html[lang='en'] .labels .lb .ln {
+  letter-spacing: normal;
+}
+
+@media (min-width: 821px) and (max-height: 740px) {
+  html[lang='en'].js:not(.nogl) .panel.ch-ime.pos-top-left {
+    padding-bottom: 4px;
+  }
+}

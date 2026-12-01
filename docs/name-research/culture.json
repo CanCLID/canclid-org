@@ -606,9 +606,10 @@
     "referent": "I. M. Pei’s Bank of China Tower in Central, Hong Kong; not the Bank of China building in Macao.",
     "confidence": "high",
     "rule": "Issue #1 v3: retain an established official English form that is not Hanyu Pinyin.",
-    "notes": "river.ts座標因場景佈局移位，但 landmarks/estuary.ts 第962行註解直接寫香港中環、貝聿銘，所以按香港物件核實，唔按示意座標誤認澳門。英文標籤只移除官方名稱中嘅縮寫括號。",
+    "notes": "river.ts座標因場景佈局移位，但 landmarks/estuary.ts 第962行註解直接寫香港中環、貝聿銘，所以按香港物件核實，唔按示意座標誤認澳門。英文標籤只移除官方名稱中嘅縮寫括號。 正文同時提及港澳兩座中銀大廈，故用描述性複數 Bank of China buildings，唔將香港 Bank of China Tower 名稱套到澳門。澳門中國銀行自身建築介紹明稱 Bank of China Building：https://www.bankofchina.com/mo/en/aboutus/ab1/200912/t20091210_935791.html（本次已讀原網頁）。",
     "searches": [
-      "Bank of China Tower site:bochk.com"
+      "Bank of China Tower site:bochk.com",
+      "site:bocmacau.com \"Bank of China Building\"；開啟中國銀行澳門分行官方建築介紹"
     ]
   },
   {
