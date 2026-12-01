@@ -65,7 +65,9 @@ export function createScrollNavigation(els: ScrollNavElements) {
 
   function fitIndex() {
     if (!allSection || !allIn) return;
-    let pinIt = isPinnedMode() && window.matchMedia('(min-width: 821px)').matches;
+    // Keep the English index as a plain list in short windows, even when its compact rows fit.
+    const englishHasHeight = document.documentElement.lang !== 'en' || window.innerHeight >= 740;
+    let pinIt = isPinnedMode() && window.matchMedia('(min-width: 821px)').matches && englishHasHeight;
     allSection.classList.toggle('idx-pin', pinIt);
     if (pinIt) {
       // offsetTop is not moved by the entrance transforms, a client rect would be

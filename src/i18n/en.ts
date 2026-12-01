@@ -83,7 +83,7 @@ export const en = {
             zh: "Speech Datasets",
             nav: "Speech",
             seal: preservedContent.seals[3],
-            reach: reach(n("陳氏書院"), n("廣東諮議局"), n("廣州塔"), at("開平", "瑞石樓"), `${n("中銀大廈")}, ${n("香港")} and ${n("澳門")}`),
+            reach: reach(n("陳氏書院"), n("廣東諮議局"), n("廣州塔"), at("開平", "瑞石樓"), `Bank of China buildings in ${n("香港")} and ${n("澳門")}`),
             say: `Beneath kapok trees, along the ${n("珠江")}, through the emigrant hometowns of the ${n("四邑")} and the waterfronts of ${n("香港")} and ${n("澳門")}: Zoeng Jyut Gaai’s radio storytelling from the 1980s. We share 188.25 hours and 2,903,094 characters, manually transcribed and proofread, under CC0, alongside conversation corpora and speech recognition benchmarks.`,
             cat: "語音數據集",
         },
