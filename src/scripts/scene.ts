@@ -162,6 +162,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
   // fps) stay comparable. ?fps shows the frame rate, the measured GPU time of a frame and the buffer size.
   const query = new URLSearchParams(window.location.search);
   const governor = createRenderGovernor({ hold: query.has('hold'), paper: paperPass });
+  const phoneInput = window.matchMedia('(max-width: 820px) and (pointer: coarse)');
   const glx = gl.getContext() as WebGL2RenderingContext;
   // The GPU's own stopwatch, where the browser has one: it tells the governor what a frame costs without
   // holding the frame up.
@@ -282,27 +283,35 @@ async function startScene(gl: THREE.WebGLRenderer) {
   let sizedH = 0;
   let viewW = 0; // what the camera and the names were last fitted to
   let viewH = 0;
+  let deviceDpr = 0;
+  let refitTimer = 0;
   // The cheap half of fitting the scene to its box: the camera's shape and where the names go.
-  function fitView(W: number, H: number) {
-    viewW = W;
-    viewH = H;
-    kapokFallScale.value = H * 0.5 * curDpr * 0.064 * fat * view().getLensMul();
-    scrollCam.setViewport(W, H);
-    play.setViewport(W, H);
-    labelSys.setLabelViewport(W, H);
-  }
-  // The whole of it: the drawing buffer as well, which is allocated afresh.
-  function size() {
-    if (startupFailed) return;
+  function readViewport() {
     const W = pin.clientWidth;
     const H = pin.clientHeight;
-    sizedW = W;
-    sizedH = H;
-    curDpr = governor.fit(W, H, window.devicePixelRatio || 1);
-    gl.setPixelRatio(curDpr);
-    gl.setSize(W, H, false);
+    const dpr = window.devicePixelRatio || 1;
+    if (!W || !H || (W === viewW && H === viewH && dpr === deviceDpr)) return false;
+    if (W !== viewW || H !== viewH) {
+      viewW = W;
+      viewH = H;
+      scrollCam.setViewport(W, H);
+      play.setViewport(W, H);
+      labelSys.setLabelViewport(W, H);
+    }
+    deviceDpr = dpr;
+    return true;
+  }
+  function resizeBuffer() {
+    if (startupFailed || !viewW || !viewH) return;
+    resizeDue = false;
+    const nextDpr = governor.fit(viewW, viewH, deviceDpr);
+    if (sizedW === viewW && sizedH === viewH && curDpr === nextDpr) return;
+    sizedW = viewW;
+    sizedH = viewH;
+    curDpr = nextDpr;
+    // setPixelRatio() calls setSize() internally. Set the dimensions and scale together.
+    gl.setDrawingBufferSize(viewW, viewH, curDpr);
     resizeWash(gl, curDpr);
-    fitView(W, H);
   }
 
   function updateScenery(dt: number, time: number) {
@@ -398,6 +407,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
   };
 
   const stopFrame = () => {
+    if (governor.interrupt()) resizeDue = true;
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;
@@ -457,6 +467,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
     }
   }
 
+  let previousProgress = 0;
   function frame(now: number) {
     rafId = 0;
     if (startupFailed || !onScreen || document.hidden) return;
@@ -477,10 +488,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
     last = now;
     const p = nav.readScroll();
     if (!play.active) nav.turnPages();
-    if (resizeDue) {
-      resizeDue = false;
-      size();
-    }
+    if (resizeDue && !refitTimer) resizeBuffer();
     if (fpsEl) {
       fpsSum += gap;
       if (++fpsN >= 30) {
@@ -494,7 +502,11 @@ async function startScene(gl: THREE.WebGLRenderer) {
     first = false;
     if (play.active) play.step(dt);
     else scrollCam.step(k);
-    kapokFallScale.value = pin.clientHeight * 0.5 * curDpr * 0.064 * fat * view().getLensMul();
+    const phoneScroll = phoneInput.matches && !still && !play.active;
+    const moving = phoneScroll && (p !== previousProgress || scrollCam.isMoving());
+    if (governor.scrollFrame(gap, phoneScroll, moving)) resizeDue = true;
+    previousProgress = p;
+    kapokFallScale.value = viewH * 0.5 * curDpr * 0.064 * fat * view().getLensMul();
     labelSys.updateHoveredSight();
 
     if (!still) {
@@ -512,10 +524,10 @@ async function startScene(gl: THREE.WebGLRenderer) {
       const ms = glx.getQueryParameter(timedFrame, glx.QUERY_RESULT) / 1e6;
       glx.deleteQuery(timedFrame);
       timedFrame = null;
-      if (clean) resizeDue = governor.measured(ms);
+      if (clean && governor.measured(ms)) resizeDue = true;
     }
     // At rest the frames are far apart on purpose: that says nothing of what the page can do.
-    const timing = !resting && governor.due(gap) && !timedFrame;
+    const timing = !resting && governor.due(gap, !!timedFrame);
     if (timing && stopwatch) {
       timedFrame = glx.createQuery();
       glx.beginQuery(stopwatch.TIME_ELAPSED_EXT, timedFrame);
@@ -523,7 +535,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
     renderWithWash(gl, scene, camera, governor.paper);
     if (timing) {
       if (stopwatch) glx.endQuery(stopwatch.TIME_ELAPSED_EXT);
-      else resizeDue = governor.measured(-1); // no stopwatch: the governor goes by the frame rate alone
+      else if (governor.measured(-1)) resizeDue = true; // no stopwatch: use frame intervals
     }
     labelSys.setStretch(play.active ? -1 : nav.getStretch());
     labelSys.placeLabels(dt, view().getWide(), view().look);
@@ -534,36 +546,34 @@ async function startScene(gl: THREE.WebGLRenderer) {
     scheduleFrame();
   }
 
-  window.addEventListener('resize', () => {
-    size();
-    if (!rafId && onScreen && !document.hidden) scheduleFrame(true);
-  });
-  // The pin is 100dvh tall (global.css), and on a phone that changes while the page scrolls, as the
-  // browser's bars slide away or back, with no resize of the window to announce it in every browser. So
-  // the scene follows the pin itself. The camera and the names are refitted at once: the picture is then
-  // drawn in its right proportions into the buffer it has, which the page stretches by a few percent.
-  // The buffer is allocated afresh only when the size has stood still for a moment, not on every step of
-  // the slide.
-  let refitTimer = 0;
-  new ResizeObserver(() => {
-    const W = pin.clientWidth;
-    const H = pin.clientHeight;
-    if (!W || !H) return;
-    if (W !== viewW || H !== viewH) {
-      fitView(W, H);
-      if (!rafId && onScreen && !document.hidden) scheduleFrame(true);
-    }
+  // A sliding browser bar may resize the 100dvh pin, the window, or both. Reproject immediately,
+  // then apply the latest viewport and quality decision together once the slide settles.
+  function viewportChanged() {
+    if (startupFailed || !readViewport()) return;
+    governor.pauseForRefit();
+    touched();
+    scheduleFrame(true);
     window.clearTimeout(refitTimer);
-    if (W === sizedW && H === sizedH) return;
     refitTimer = window.setTimeout(() => {
-      if (pin.clientWidth === sizedW && pin.clientHeight === sizedH) return;
-      size();
-      if (!rafId && onScreen && !document.hidden) scheduleFrame(true);
+      refitTimer = 0;
+      resizeBuffer();
+      scheduleFrame(true);
     }, 120);
-  }).observe(pin);
+  }
+  new ResizeObserver(viewportChanged).observe(pin);
+  window.addEventListener('resize', viewportChanged);
+  // A zoom or a move between displays can change DPR without resizing the CSS viewport.
+  function watchPixelRatio() {
+    matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', () => {
+      viewportChanged();
+      watchPixelRatio();
+    }, { once: true });
+  }
+  watchPixelRatio();
   reached('built');
   await breathe();
-  size();
+  readViewport();
+  resizeBuffer();
   const initP = nav.readScroll();
   scrollCam.aim(initP);
   scrollCam.snap();

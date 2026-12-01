@@ -70,6 +70,53 @@ try {
           const nextChapter = await assertSheetState(1, false);
           checks.sheetManualCollapse = { fromChapter: 1, toChapter: 2, persistedAfterChapterChange: true, afterManualCollapse, nextChapter };
           await checkHan('manual sheet collapse and next chapter');
+
+          // Headless Chrome has no sliding address bar. Stretch its pin by the same amount and
+          // also send window resize events, as browsers which report both changes do.
+          const resize = await page.evaluate(async () => {
+            const pin = document.querySelector('.pin');
+            const canvas = pin.querySelector('.gl');
+            const sheet = pin.querySelector('.panel.on');
+            const labels = [...pin.querySelectorAll('.lb')].filter(el => Number(el.style.opacity) > .35);
+            const projected = labels.map(el => el.style.transform);
+            const height = pin.clientHeight;
+            const originalBuffer = canvas.height;
+            const pageHeight = document.documentElement.scrollHeight;
+            const mutations = [];
+            const obs = new MutationObserver(records => mutations.push(...records.map(r => r.attributeName)));
+            obs.observe(canvas, { attributes: true, attributeFilter: ['width', 'height'] });
+            try {
+              const intermediate = [];
+              for (const growth of [20, 48, 84]) {
+                pin.style.height = `${height + growth}px`;
+                pin.style.marginBottom = `${-growth}px`;
+                window.dispatchEvent(new Event('resize'));
+                intermediate.push(canvas.height);
+              }
+              const deadline = performance.now() + 5000;
+              while (performance.now() < deadline && (canvas.height === originalBuffer || !labels.some((el, i) => el.style.transform !== projected[i]))) {
+                await new Promise(resolve => requestAnimationFrame(resolve));
+              }
+              return {
+                deferred: intermediate.every(h => h === originalBuffer),
+                finalBuffer: canvas.height, expected: height + 84, // context DPR 1, fixed ?hold
+                widthWrites: mutations.filter(key => key === 'width').length,
+                heightWrites: mutations.filter(key => key === 'height').length,
+                labelsMoved: labels.some((el, i) => el.style.transform !== projected[i]),
+                sheetAtFoot: Math.abs(sheet.getBoundingClientRect().bottom - pin.getBoundingClientRect().bottom) < 1,
+                pageHeightStable: pageHeight === document.documentElement.scrollHeight,
+              };
+            } finally {
+              obs.disconnect();
+              pin.style.removeProperty('height');
+              pin.style.removeProperty('margin-bottom');
+            }
+          });
+          checks.browserBarResize = resize;
+          assert(resize.deferred && resize.finalBuffer === resize.expected && resize.widthWrites === 1 && resize.heightWrites === 1,
+            `${label}: browser-bar resize allocated an intermediate or duplicate buffer: ${JSON.stringify(resize)}`);
+          assert(resize.labelsMoved && resize.sheetAtFoot && resize.pageHeightStable,
+            `${label}: pin contents or page height lost their position during browser-bar resize: ${JSON.stringify(resize)}`);
           save();
         } else {
           await jump(page, .337);

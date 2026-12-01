@@ -246,6 +246,11 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     camera.updateMatrixWorld();
   }
 
+  function isMoving() {
+    return camera.position.distanceToSquared(goalPos) > 1e-6 || look.distanceToSquared(goalLook) > 1e-6 ||
+      Math.abs(curFov - goalFov) > 0.005 || Math.abs(curShift - goalShift) > 0.0005;
+  }
+
   // Free roaming (scene/play.ts) borrows the camera. lend(): the lens and the sideways set of the view as
   // the scroll has them now. takeBack(): where the reader left things, so that step() eases home from
   // there instead of jumping.
@@ -264,6 +269,7 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     setViewport,
     step,
     snap,
+    isMoving,
     lend,
     takeBack,
     look,

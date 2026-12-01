@@ -118,11 +118,16 @@ node scripts/qa/interactions.mjs http://127.0.0.1:4372/
 node scripts/qa/fallback.mjs http://127.0.0.1:4372/ --viewports 1440x900,375x667,320x568
 node scripts/qa/benchmark.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ --rounds 3 --out /tmp/canclid-english-qa/perf-yue
 node scripts/qa/benchmark.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/en/ --rounds 3 --out /tmp/canclid-english-qa/perf-en
+QA_RENDERER=native node scripts/qa/benchmark.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ --mobile --rounds 5 --out /tmp/canclid-mobile-perf
 ```
 
 `capture` 預設包括上面六個尺寸；`interactions` 同 `fallback` 會測兩種語言。各腳本有 `--help`；`--out` 可改輸出位置，Linux 預設係 `/tmp/canclid-english-qa`。檢查 JSON 結果之餘，仍然要睇截圖。瀏覽器可以用 `CHROME_PATH` 指定；預設係 SwiftShader 軟件渲染，`QA_RENDERER=native` 可改用原生渲染，兩者嘅性能唔可以混作同一種數據。
 
 Benchmark 要單獨跑，先關閉其他截圖／互動測試瀏覽器，避免爭用 GPU。腳本喺同一 tab 交替載入，使用冷快取、CPU 4 倍減速、1.6 Mbps 下載／750 Kbps 上載、150 ms 延遲；`observedBlockingMs` 係自訂觀測值，唔係 Lighthouse TBT。檢查範圍、已完成結果同限制記喺 [英文版驗收記錄](docs/english-qa.md)。
+
+手機效能測試（`--mobile`）用 DPR 2、觸控同正常動畫。兩版要用相同壓縮設定；比較 `sceneReadyMs`（第一幀連地名畫好）同 `terrainMs`。轉去靜態地圖嘅載入會另記。每次開頁用十秒捲過四章，返到總覽再行一次；`scrolls` 逐章記低瀏覽器幀間距嘅中位數、P95、最大值同超過 50 ms 嘅次數。模擬手機仍然用緊電腦嘅 GPU。
+
+2026-12-01 喺 Apple M5 用 Chrome、375×667 同 Brotli 建置做五輪交替冷載入，以上一版 `31f3528` 做基準。地形階段中位數由 3.15 秒降到 0.47 秒，第一幅連地名嘅地圖由 7.24 秒降到 4.52 秒。十次都畫出 WebGL 地圖，兩版逐章嘅 P95 幀間距中位數都係 16.7 至 16.8 ms。呢組結果可以用嚟比較程式改動；低階 Android 幀率要用實機量度。
 
 ### Workers Assets 路由同回應標頭
 

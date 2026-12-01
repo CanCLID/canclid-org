@@ -40,10 +40,10 @@ const FAST_BEATS = 8; // so many such gaps, and more than 3 in a hundred
 const EVERY = 30; // frames between measurements; three measurements make a decision
 const SETTLE = 20; // frames left alone after a change, while buffers are rebuilt
 
-const median = (a: number[]) => a.toSorted((x, y) => x - y)[a.length >> 1];
+const median = (a: number[]) => a.sort((x, y) => x - y)[a.length >> 1];
 
 // hold: never change anything (for screenshots).  paper: whether there is a paper pass to give up at all.
-export function createRenderGovernor({ hold = false, paper: hasPaper = true } = {}) {
+function createBaseGovernor({ hold = false, paper: hasPaper = true } = {}) {
   let area = 1;
   let sMax = 1;
   let sMid = 1;
@@ -197,8 +197,16 @@ export function createRenderGovernor({ hold = false, paper: hasPaper = true } = 
     fit,
     due,
     measured,
+    bufferChanged() {
+      gapSum = gapN = 0;
+      costs.length = 0;
+      quiet = Math.max(quiet, SETTLE);
+    },
     get scale() {
       return scale;
+    },
+    get floor() {
+      return sMin;
     },
     get paper() {
       return paper;
@@ -208,5 +216,152 @@ export function createRenderGovernor({ hold = false, paper: hasPaper = true } = 
     get cost() {
       return lastCost;
     },
+  };
+}
+
+// During a phone scroll the camera has about a second to reach the next view. Use elapsed
+// foreground time for this decision: waiting for a fixed number of frames takes longest on
+// the very phones that need help. The resting governor keeps its budget throughout the scroll.
+const SCROLL_WINDOW_MS = 1000;
+const SCROLL_SAMPLE_MS = 200;
+const SCROLL_FLOOR_DPR = 1.25;
+const SCROLL_RETRY_MS = 12000;
+const SCROLL_INTERRUPTION_MS = 1000;
+
+export function createRenderGovernor(options: { hold?: boolean; paper?: boolean } = {}) {
+  const base = createBaseGovernor(options);
+  let moving = false;
+  let steps = 0;
+  let elapsed = 0;
+  let frames = 0;
+  let late = 0;
+  let longestGap = 0;
+  let nextSample = 0;
+  let settling = 0;
+  let retryIn = 0;
+  let beforeTrial = 0; // mean frame gap at the previous, sharper step
+  let epoch = 0;
+  let sampledEpoch = 0;
+  let timerless = false;
+  let invalidCosts = 0;
+  let lastCost = 0;
+  let refitting = false;
+  const costs: number[] = [];
+  const scrollScale = (n = steps) => Math.max(Math.min(base.floor, SCROLL_FLOOR_DPR), base.scale * STEP ** n);
+
+  function resetWindow() {
+    elapsed = frames = late = longestGap = 0;
+    nextSample = 0;
+    costs.length = 0;
+    epoch++; // pending timer queries belong to the old view / resolution
+  }
+
+  function interrupt() {
+    const changed = steps > 0;
+    steps = 0;
+    moving = false;
+    beforeTrial = 0;
+    settling = 0;
+    resetWindow();
+    return changed;
+  }
+
+  function scrollFrame(gap: number, eligible: boolean, cameraMoving: boolean) {
+    if (refitting) return false;
+    if (options.hold || !eligible) return (moving || steps > 0) && interrupt();
+    if (cameraMoving !== moving) {
+      moving = cameraMoving;
+      resetWindow();
+    }
+    // Multi-second suspensions give no evidence about the foreground frame rate.
+    if (gap <= 0 || (moving && gap >= SCROLL_INTERRUPTION_MS)) {
+      if (moving || steps) resetWindow();
+      return false;
+    }
+    // At rest a very slow device should still regain sharpness, one step at a time.
+    const elapsedFrame = moving ? gap : Math.min(gap, 250);
+    retryIn = Math.max(0, retryIn - elapsedFrame);
+    if (!moving && steps === 0) return false;
+    if (settling > 0) {
+      settling -= elapsedFrame;
+      return false;
+    }
+    elapsed += elapsedFrame;
+    if (!moving) {
+      if (elapsed < SCROLL_WINDOW_MS) return false;
+      steps--;
+      beforeTrial = 0;
+      resetWindow();
+      return true;
+    }
+
+    frames++;
+    if (gap > LATE_MS) late++;
+    longestGap = Math.max(longestGap, gap);
+    if (elapsed < SCROLL_WINDOW_MS || frames < 4) return false;
+    // Give one isolated stall no vote in the mean or the duration of the window. A
+    // real 3 fps phone still supplies four comparable frames in just over a second.
+    const meanGap = (elapsed - longestGap) / (frames - 1);
+    if (meanGap * frames < SCROLL_WINDOW_MS) return false;
+    const frequentlyLate = meanGap > LATE_MS && late - 1 >= (frames - 1) / 3;
+    // At very low rates even an asynchronous timer can take several frames to answer.
+    if (frequentlyLate && !beforeTrial && !timerless && costs.length < 3 && retryIn === 0) return false;
+    const cost = costs.length ? median(costs) : 0;
+    const gpuBound = timerless || (costs.length >= 3 && cost > DOWN_MS);
+    lastCost = cost;
+    resetWindow();
+
+    if (beforeTrial && meanGap >= beforeTrial * 0.92) {
+      // A 30 Hz power cap or a busy CPU can give the same late frames at both resolutions.
+      // Return the lost detail and leave the next few scrolls alone.
+      steps--;
+      beforeTrial = 0;
+      retryIn = SCROLL_RETRY_MS;
+      return true;
+    }
+    beforeTrial = 0;
+    if (!frequentlyLate || !gpuBound || retryIn > 0 || scrollScale(steps + 1) >= scrollScale() - 0.001) return false;
+    beforeTrial = meanGap;
+    steps++;
+    settling = 120; // allocating the new buffer can cost a few frames
+    return true;
+  }
+
+  return {
+    pauseForRefit() {
+      if (!refitting) resetWindow();
+      refitting = true;
+    },
+    fit(W: number, H: number, dpr: number) {
+      base.fit(W, H, dpr);
+      // The caller is applying this size now. Frames from the old buffer and its
+      // outstanding GPU query cannot measure the step under trial.
+      refitting = false;
+      base.bufferChanged();
+      resetWindow();
+      if (moving || steps > 0) settling = 120;
+      return scrollScale();
+    },
+    scrollFrame,
+    interrupt,
+    due(gap: number, pending = false) {
+      if (refitting) return false;
+      if (moving || steps > 0) {
+        if (!moving || retryIn > 0 || timerless || !late || elapsed < nextSample || pending) return false;
+        nextSample = elapsed + SCROLL_SAMPLE_MS;
+      } else if (!base.due(gap) || pending) return false;
+      sampledEpoch = epoch;
+      return true;
+    },
+    measured(gpuMs: number) {
+      if (refitting || sampledEpoch !== epoch) return false;
+      if (!moving && steps === 0) return base.measured(gpuMs);
+      if (gpuMs < 0 || (gpuMs < 0.05 && ++invalidCosts >= 4)) timerless = true;
+      if (gpuMs >= 0.05 && gpuMs < SCROLL_INTERRUPTION_MS) costs.push(gpuMs);
+      return false;
+    },
+    get scale() { return scrollScale(); },
+    get paper() { return base.paper; },
+    get cost() { return moving ? lastCost : base.cost; },
   };
 }

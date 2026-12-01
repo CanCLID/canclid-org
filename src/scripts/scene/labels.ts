@@ -300,6 +300,11 @@ export function createLabelSystem({
       l.h = l.el.offsetHeight || 22;
     }
   }
+  let labelSizesDirty = true;
+  function invalidateLabelSizes() {
+    labelSizesDirty = true;
+  }
+  document.fonts?.addEventListener('loadingdone', invalidateLabelSizes);
 
   function rectsOverlap(a, b) {
     return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
@@ -371,8 +376,12 @@ export function createLabelSystem({
     const zoomed = wide < 0.52;
     if (zoomed !== lastZoomed) {
       labelBox.classList.toggle('near', zoomed);
-      measureLabels();
+      invalidateLabelSizes();
       lastZoomed = zoomed;
+    }
+    if (labelSizesDirty) {
+      measureLabels();
+      labelSizesDirty = false;
     }
     const blocked = getActiveTextRects();
     const topEdge = header ? Math.max(TOP_MARGIN, blocked[0].y1) : TOP_MARGIN; // the header's rect is the first of them
@@ -523,9 +532,10 @@ export function createLabelSystem({
 
 
   function setLabelViewport(nextW, nextH) {
+    // Plate styles depend on width and zoom. Sliding browser bars only change their projection.
+    if (W !== nextW) invalidateLabelSizes();
     W = nextW;
     H = nextH;
-    measureLabels();
   }
 
   function syncBoatHitbox(positions, hungtausyunPositions, ferryPosition = null) {
@@ -563,8 +573,6 @@ export function createLabelSystem({
       }
     }
   }
-
-  document.fonts?.ready?.then(measureLabels);
 
   return {
     setLabelViewport,

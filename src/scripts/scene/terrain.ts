@@ -6,6 +6,34 @@ import { DATA } from '../../data/river';
 import { INK, GROUND, clamp, smooth, lerp, curveOf } from './constants';
 import { buildSea } from './sea';
 
+// Both terrain queries have finite reach. File each sample in its own cell and its eight
+// neighbours once, so a vertex can find every candidate with one cell lookup. Each caller
+// still applies its original circular or square distance test.
+function indexNearbySamples<T extends { x: number; z: number }>(samples: T[], reach: number) {
+  // A power-of-two width keeps the coordinate-to-cell division exact at cell borders.
+  const cellWidth = 2 ** Math.ceil(Math.log2(reach));
+  const columns = new Map<number, Map<number, T[]>>();
+  for (const sample of samples) {
+    const cx = Math.floor(sample.x / cellWidth);
+    const cz = Math.floor(sample.z / cellWidth);
+    for (let x = cx - 1; x <= cx + 1; x++) {
+      let column = columns.get(x);
+      if (!column) {
+        column = new Map();
+        columns.set(x, column);
+      }
+      for (let z = cz - 1; z <= cz + 1; z++) {
+        const cell = column.get(z);
+        if (cell) cell.push(sample);
+        else column.set(z, [sample]);
+      }
+    }
+  }
+  const empty: T[] = [];
+  return (x: number, z: number) =>
+    columns.get(Math.floor(x / cellWidth))?.get(Math.floor(z / cellWidth)) ?? empty;
+}
+
 export async function buildTerrain({ scene, TEX, fat, breathe }) {
   const S = DATA.scenery;
   const B = DATA.bounds;
@@ -18,34 +46,36 @@ export async function buildTerrain({ scene, TEX, fat, breathe }) {
   // ---- 2. ULTRA-FINE COMPOUND 3D GONGBI MOUNTAINS ("主峰＋輔峰坡石" + Valley River-Clearance + Explicit 3D Wolf-Hair Ink Crease Lines!)
 
   // Pre-sample all river channels so 3D mountain skirts automatically carve open river valleys (never burying any branch or city!)
-  const riverGuardXZ = (() => {
-    const arr = [];
-    const addPoly = (pts, samples) => {
+  const nearbyRiverGuards = (() => {
+    const samples = [];
+    // The valley profile was sampled at Float32 precision. Keep that rounding before indexing.
+    const add = (x, z) => samples.push({ x: Math.fround(x), z: Math.fround(z) });
+    const addPoly = (pts, segments) => {
       if (pts.length < 2) return;
-      const sp = curveOf(pts).getSpacedPoints(samples);
-      for (const p of sp) arr.push(p.x, p.z);
+      const sp = curveOf(pts).getSpacedPoints(segments);
+      for (const p of sp) add(p.x, p.z);
     };
     addPoly(DATA.stem, 240);
     for (const b of DATA.branches) {
       const len = curveOf(b.pts).getLength();
       addPoly(b.pts, Math.max(b.tier === 1 ? 64 : 36, Math.round(len * 72)));
     }
-    for (const c of DATA.cities) arr.push(c.x, c.z);
+    for (const c of DATA.cities) add(c.x, c.z);
     for (const s of S.labels) {
-      arr.push(s.x, s.z);
+      add(s.x, s.z);
       for (let a = 0; a < 8; a++) {
         const ang = (a * Math.PI) / 4;
-        arr.push(s.x + Math.cos(ang) * 0.042, s.z + Math.sin(ang) * 0.042);
+        add(s.x + Math.cos(ang) * 0.042, s.z + Math.sin(ang) * 0.042);
       }
     }
-    return new Float32Array(arr);
+    return indexNearbySamples(samples, 0.015 + 0.032); // valleyCarve reaches full height here
   })();
 
   function valleyCarve(wx, wz) {
     let minD2 = 1.0;
-    for (let k = 0; k < riverGuardXZ.length; k += 2) {
-      const dx = wx - riverGuardXZ[k];
-      const dz = wz - riverGuardXZ[k + 1];
+    for (const sample of nearbyRiverGuards(wx, wz)) {
+      const dx = wx - sample.x;
+      const dz = wz - sample.z;
       const d2 = dx * dx + dz * dz;
       if (d2 < minD2) minD2 = d2;
     }
@@ -97,20 +127,27 @@ export async function buildTerrain({ scene, TEX, fat, breathe }) {
 
     const U_SEGS = 68;
     const S_SEGS = 28;
-    const allPos = [];
-    const allParams = [];
-    const allIndices = [];
+    const ridgeVerts = (U_SEGS + 1) * (S_SEGS + 1);
+    const ridgeIdx = U_SEGS * S_SEGS * 6;
+    const allPos = new Float32Array(expandedRidges.length * ridgeVerts * 3);
+    const allParams = new Float32Array(expandedRidges.length * ridgeVerts * 4);
+    let posOffset = 0;
+    let paramOffset = 0;
+    // Lift the Five Ridges trace just above the highest vertex in its square footprint.
+    // Accumulate in double precision while each vertex is available, before storage on the GPU.
+    const boundaryReach = 0.055;
+    const boundary = DATA.nglingBoundary?.length > 2
+      ? curveOf(DATA.nglingBoundary).getSpacedPoints(220).map(p => ({ x: p.x, z: p.z, height: 0.008 }))
+      : [];
+    const nearbyBoundary = indexNearbySamples(boundary, boundaryReach);
     const creaseLinePts = [];
     const creaseLineCols = [];
     const inkCol = new THREE.Color(INK);
     const slateCol = new THREE.Color(0x283c4c);
     const paperCol = new THREE.Color(GROUND);
     const tmpCol = new THREE.Color();
-    let vOffset = 0;
 
-    // Shaping the ridges is most of what building the scene costs (0.8 s of 1.3 s on a desktop, 3.3 s with
-    // the processor slowed fourfold: measured 2026-11-30), so the page gets its turn among them, whenever
-    // 20 ms or more have gone by since its last (`breathe`, scene.ts).
+    // Yield between ridges while building them so input can be processed on slower devices.
     let lastTurn = performance.now();
     for (const rSpec of expandedRidges) {
       if (performance.now() - lastTurn > 20) {
@@ -168,8 +205,18 @@ export async function buildTerrain({ scene, TEX, fat, breathe }) {
           const wz = p.z + nz * (s * halfW + sway * (1 - absS));
           const wy = crestH * terracedSlope * flute * valleyCarve(wx, wz);
 
-          allPos.push(wx, wy, wz);
-          allParams.push(u, s, rSpec.ink, env * undul);
+          for (const sample of nearbyBoundary(wx, wz)) {
+            if (wy > sample.height && Math.abs(wx - sample.x) <= boundaryReach && Math.abs(wz - sample.z) <= boundaryReach) {
+              sample.height = wy;
+            }
+          }
+          allPos[posOffset++] = wx;
+          allPos[posOffset++] = wy;
+          allPos[posOffset++] = wz;
+          allParams[paramOffset++] = u;
+          allParams[paramOffset++] = s;
+          allParams[paramOffset++] = rSpec.ink;
+          allParams[paramOffset++] = env * undul;
           rowPts.push([wx, wy, wz]);
         }
         gridXYZ.push(rowPts);
@@ -213,34 +260,38 @@ export async function buildTerrain({ scene, TEX, fat, breathe }) {
           }
         }
       }
+    }
 
-      const row = S_SEGS + 1;
+    // One mesh for each main ridge with its companion crags, so an offscreen range is culled.
+    // Their topology is identical: the shared index needs only a main ridge and its two crags.
+    const indices = new Uint16Array(ridgeIdx * 3);
+    const row = S_SEGS + 1;
+    let indexOffset = 0;
+    for (let grid = 0; grid < 3; grid++) {
       for (let i = 0; i < U_SEGS; i++) {
         for (let j = 0; j < S_SEGS; j++) {
-          const a = vOffset + i * row + j;
+          const a = grid * ridgeVerts + i * row + j;
           const b = a + 1;
           const c = a + row;
           const d = c + 1;
-          allIndices.push(a, b, c, b, d, c);
+          indices[indexOffset++] = a;
+          indices[indexOffset++] = b;
+          indices[indexOffset++] = c;
+          indices[indexOffset++] = b;
+          indices[indexOffset++] = d;
+          indices[indexOffset++] = c;
         }
       }
-      vOffset += (U_SEGS + 1) * (S_SEGS + 1);
     }
 
-    // One mesh for each main ridge with its companion crags, so that a range out of view is not drawn.
-    // Together the ridges are half a million triangles, two thirds of the whole scene, and a chapter
-    // looks at less than half of them. Every ridge is the same grid, so the meshes share one index and
-    // differ only in how far into it they draw.
-    const ridgeVerts = (U_SEGS + 1) * (S_SEGS + 1);
-    const ridgeIdx = U_SEGS * S_SEGS * 6;
-    const ridgeIndex = new THREE.Uint16BufferAttribute(allIndices.slice(0, ridgeIdx * 3), 1); // main + two crags
+    const ridgeIndex = new THREE.BufferAttribute(indices, 1);
     const ridgeGeos = [];
     for (let r = 0; r < expandedRidges.length; ) {
       let n = 1;
       while (r + n < expandedRidges.length && expandedRidges[r + n].isSub) n++;
       const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(allPos.slice(r * ridgeVerts * 3, (r + n) * ridgeVerts * 3), 3));
-      geo.setAttribute('aParam', new THREE.Float32BufferAttribute(allParams.slice(r * ridgeVerts * 4, (r + n) * ridgeVerts * 4), 4));
+      geo.setAttribute('position', new THREE.BufferAttribute(allPos.subarray(r * ridgeVerts * 3, (r + n) * ridgeVerts * 3), 3));
+      geo.setAttribute('aParam', new THREE.BufferAttribute(allParams.subarray(r * ridgeVerts * 4, (r + n) * ridgeVerts * 4), 4));
       geo.setIndex(ridgeIndex);
       geo.setDrawRange(0, n * ridgeIdx);
       geo.computeVertexNormals();
@@ -385,23 +436,8 @@ export async function buildTerrain({ scene, TEX, fat, breathe }) {
     scene.add(new THREE.LineSegments(creaseGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false })));
 
     // Add 3D Song-Ming Cartographic Five-Ridges Watershed Boundary Trace ("五嶺南北分界虛線：越城嶺—都龐嶺—萌渚嶺—騎田嶺—梅關古道—大庾嶺")
-    if (DATA.nglingBoundary && DATA.nglingBoundary.length > 2) {
-      const bCurve = curveOf(DATA.nglingBoundary);
-      const bSamples = bCurve.getSpacedPoints(220);
-      const nVerts = allPos.length / 3;
-      const liftAt = (bx, bz) => {
-        let maxY = 0.008;
-        for (let v = 0; v < nVerts; v++) {
-          const dx = allPos[v * 3] - bx;
-          if (dx > 0.055 || dx < -0.055) continue;
-          const dz = allPos[v * 3 + 2] - bz;
-          if (dz > 0.055 || dz < -0.055) continue;
-          const y = allPos[v * 3 + 1];
-          if (y > maxY) maxY = y;
-        }
-        return maxY + 0.010;
-      };
-      const lifted = bSamples.map((p) => [p.x, liftAt(p.x, p.z), p.z]);
+    if (boundary.length) {
+      const lifted = boundary.map(p => [p.x, p.height + 0.010, p.z]);
       // Smooth the lifted height profile and taper both eastern & western tips into Syun paper
       const dashPts = [];
       const dashCols = [];
