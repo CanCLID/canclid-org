@@ -6,6 +6,7 @@ export const preservedContent = {
         text: "當今天下嘅英雄，就係使君你，同我喇。",
     },
     exceptions: [
+        { selector: ".hd .brand .bn", reason: "The header preserves the Cantonese organization name in both editions." },
         { selector: ".seal", reason: "The four Cantonese seals are decorative artwork." },
         { selector: ".zg-quote", reason: "The recording's original Cantonese quotation is followed by an English gloss." },
         { selector: ".jt-stage, .jt-cand, [data-typing-glyphs]", reason: "The IME demonstrates Cantonese input and candidates; controls are translated." },

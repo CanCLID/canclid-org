@@ -541,14 +541,43 @@
     "url": "https://catalogue.bnf.fr/ark:/12148/cb40708526p",
     "locator": "BnF title and publication fields; map surveyed 1900, revised 1935, issued 1936–1939",
     "original": "Carte du territoire de Kouang-Tchéou-Wan",
-    "alternatives": [],
+    "alternatives": [
+      "Tsamkong (The China Mail, 19 December 1949, p.1; original newspaper scan visually checked)",
+      "Chankiang (Shabad, China's Changing Map, 1956, p.168; original scan identifies this as the Mandarin form)"
+    ],
     "referent": "法屬廣州灣租借地嘅歷史名；包括今湛江核心地區，唔等同現今湛江市全境",
     "confidence": "medium",
     "rule": "用戶明示例：湛江沿用 Kouang-Tchéou-Wan；保留法語拼法、連字號及重音。",
-    "notes": "已讀 BnF 館藏目錄，核實歷史地圖題名，未目視地圖原件。此拼法係原地圖題名中嘅疆域名；應明示歷史指涉而唔將今日行政範圍混同。",
+    "notes": "已讀 BnF 館藏目錄，核實歷史地圖題名，未目視該幅地圖原件；另已目視 Bonningue 1931 年原刊題名頁及第 2 頁，支持 Kouang-Tchéou-Wan 係廣州灣疆域名，唔係「湛江」二字嘅音譯。補查已目視《The China Mail》1949-12-19 第 1 版題目及內文，確證當時使用 Tsamkong；已目視 Shabad 1956 年原刊第 168 頁及出版頁，並列 Tsamkong 同官話寫法 Chankiang。因此，若要直接對應現名「湛江」，應考慮 Tsamkong；現有 en 暫保留用戶先前指定嘅法文名，唔表示法文係唯一歷史寫法。1949 年原報只確證至遲當年已有使用，唔係晚清證據，亦唔代表最早紀錄。更早線索：Lopes 論文 PDF 第 13 頁註 43（https://orca.cardiff.ac.uk/id/eprint/162571/1/HL_CWH.pdf#page=13）轉引 1946-11-22 Max Berman 報告題名含 Kwangchowan (Tsamkong)，檔號 TNA WO 252/850；姚昱《南國學術》2024 年第 4 期文章 PDF 第 4 頁註 a（https://ias.um.edu.mo/wp-content/South%20China%20Quarterly/PDF/2024%E5%B9%B4%E7%AC%AC4%E6%9C%9F/%E5%A7%9A%E6%98%B1.pdf#page=4）轉引《The Shanghai Evening Post and Mercury》1947-05-26 報道題名使用 Chankiang。呢兩項只核到學術轉引，未見 1946 原檔或 1947 原報，唔升格為已核原件。1931 年疆域、1949 年城鎮同現代湛江市行政範圍須分開；Shabad 對 Fort-Bayard／西營及全市層級嘅簡化敘述，只用作拼寫對照，唔用作精確行政沿革證明。",
     "searches": [
       "Kouang-Tchéou-Wan BnF carte territoire 1935",
-      "catalogue BnF cb40708526p"
+      "catalogue BnF cb40708526p",
+      "Bonningue La France à Kouang-Tchéou-Wan 1931 original title and p.2",
+      "Tsamkong 1946 1947 1948 1949; Chankiang 1947; Tsam Kong; Tchamkong",
+      "Internet Archive NPCM19491219, The China Mail p.1 original scan",
+      "Internet Archive dli.pahar.3055, Shabad 1956 p.168 original scan",
+      "Max Berman 22 November 1946 WO 252/850, cited in Lopes footnote 43",
+      "Plan to Make Chankiang Port Explained, 26 May 1947, cited in Yao Yu 2024"
+    ],
+    "additionalSources": [
+      {
+        "title": "Bonningue, La France à Kouang-Tchéou-Wan (1931)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/La_France_%C3%A0_Kouang-Tch%C3%A9ou-Wan.pdf#page=7",
+        "locator": "PDF p.7 title page; printed p.2 / PDF p.18 describes the territory; both original scans visually checked",
+        "original": "La France à Kouang-Tchéou-Wan"
+      },
+      {
+        "title": "The China Mail, 19 December 1949, p.1",
+        "url": "https://archive.org/download/NPCM19491219/NPCM19491219.pdf#page=1",
+        "locator": "Printed p.1 / PDF p.1, lower middle columns; date, headline and article visually checked in the original newspaper scan",
+        "original": "Junk arrives from Tsamkong with 161 passengers"
+      },
+      {
+        "title": "Theodore Shabad, China's Changing Map: A Political and Economic Geography of the Chinese People's Republic (Methuen, 1956)",
+        "url": "https://archive.org/download/dli.pahar.3055/1956%20China%27s%20Changing%20Map%20By%20Shabad%20S.pdf#page=178",
+        "locator": "Printed p.168 / PDF p.178, second paragraph; title and 1956 imprint also visually checked at PDF pp.1–2",
+        "original": "Tsamkong, also spelled Chankiang according to the Mandarin"
+      }
     ]
   },
   {

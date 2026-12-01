@@ -12,7 +12,7 @@ export const en = {
     skip: "Skip to main content",
     home: "home",
     chapterNav: "Chapters",
-    overview: "Overview",
+    overview: "Start",
     externalNav: "External links",
     projects: "Projects",
     switchLanguage: "Read this page in Cantonese",
