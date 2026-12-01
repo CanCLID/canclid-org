@@ -8,14 +8,22 @@ import { buildSingsiTroupe } from './singsi';
 import { buildDungboAcademy } from './dungbo';
 import { buildCangaaci } from './cangaaci';
 
-export function buildAllLandmarks(ctx: any) {
+// One region at a time, and the page gets its turn between two of them (`breathe`, scene.ts): together they
+// are most of what building the scene costs.
+export async function buildAllLandmarks(ctx: any, breathe: () => Promise<void>) {
   buildGwongsaiLandmarks(ctx);
+  await breathe();
   buildJyutsaiSaigongLandmarks(ctx);
+  await breathe();
   buildNglingJyutbakLandmarks(ctx);
+  await breathe();
   buildGwongzauSeijapLandmarks(ctx);
+  await breathe();
   buildDungboAcademy(ctx);
   buildCangaaci(ctx);
+  await breathe();
   const { starFerry } = buildEstuaryLandmarks(ctx);
+  await breathe();
   const { updateSingsi } = buildSingsiTroupe(ctx);
   return { starFerry, updateSingsi };
 }

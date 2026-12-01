@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RED, INK, GROUND, INDIGO, TIMBER, JADE_TILE, clamp, smooth, lerp, seeded } from '../constants';
 
-// 五嶺北界・粵北北江・順德水鄉地標：大庾嶺梅關古道、韶關南華寺靈照塔、佛山順德清暉園
+// 五嶺北界・粵北北江・順德水鄉地標：大庾嶺梅關古道、韶關南華寺靈照塔、順德清暉園
 export function buildNglingJyutbakLandmarks(ctx) {
   const {
     scene,

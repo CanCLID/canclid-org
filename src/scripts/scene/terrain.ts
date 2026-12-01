@@ -6,7 +6,7 @@ import { DATA } from '../../data/river';
 import { INK, GROUND, clamp, smooth, lerp, curveOf } from './constants';
 import { buildSea } from './sea';
 
-export function buildTerrain({ scene, TEX, fat }) {
+export async function buildTerrain({ scene, TEX, fat, breathe }) {
   const S = DATA.scenery;
   const B = DATA.bounds;
   const spanX = B.x1 - B.x0;
@@ -108,7 +108,15 @@ export function buildTerrain({ scene, TEX, fat }) {
     const tmpCol = new THREE.Color();
     let vOffset = 0;
 
-    expandedRidges.forEach((rSpec) => {
+    // Shaping the ridges is most of what building the scene costs (0.8 s of 1.3 s on a desktop, 3.3 s with
+    // the processor slowed fourfold: measured 2026-11-30), so the page gets its turn among them, whenever
+    // 20 ms or more have gone by since its last (`breathe`, scene.ts).
+    let lastTurn = performance.now();
+    for (const rSpec of expandedRidges) {
+      if (performance.now() - lastTurn > 20) {
+        await breathe();
+        lastTurn = performance.now();
+      }
       const rIdx = rSpec.seed;
       const spine = curveOf(rSpec.pts);
       const spPts = spine.getSpacedPoints(U_SEGS);
@@ -217,7 +225,7 @@ export function buildTerrain({ scene, TEX, fat }) {
         }
       }
       vOffset += (U_SEGS + 1) * (S_SEGS + 1);
-    });
+    }
 
     // One mesh for each main ridge with its companion crags, so that a range out of view is not drawn.
     // Together the ridges are half a million triangles, two thirds of the whole scene, and a chapter

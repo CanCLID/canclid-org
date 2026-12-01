@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RED, INK, GROUND, INDIGO, TIMBER, JADE_TILE, clamp, smooth, lerp, seeded } from '../constants';
 
-// 桂南・桂東粵語走廊地標：梧州鶴崗山龍母聖像、南寧青秀山龍象塔、容縣經略台真武閣、崇左寧明左江花山岩畫、北海英國領事館舊址、賀州昭平黃姚古戲台
+// 桂南・桂東粵語走廊地標：梧州鶴崗山龍母聖像、南寧青秀山龍象塔、容縣經略台真武閣、崇左寧明左江花山岩畫、英國駐北海領事館舊址、賀州昭平黃姚古戲台
 export function buildGwongsaiLandmarks(ctx) {
   const {
     scene,
@@ -995,7 +995,7 @@ export function buildGwongsaiLandmarks(ctx) {
     standTown(g, S.faasaan, -0.14);
   }
 
-  // ---- VIGNETTE 5: 北海近代外國領事機構「北海英國領事館舊址」（1885 年殖民地券廊式建築：深灰麻石勒腳高台與六級麻石台階 ＋ 左側六開間雙層真三維穿孔半圓券廊、正門雙聯中縫寬柱、弧形券線拱心石與孔雀綠琉璃寶瓶欄杆 ＋ 右側白色批盪實牆配上下四扇紅褐百葉木窗 ＋ 前庭黑石金字陳列館碑與修剪綠籬 ＋ 齒飾挑簷線腳與凹凸垛口女兒牆）
+  // ---- VIGNETTE 5: 北海近代外國領事機構「英國駐北海領事館舊址」（1885 年殖民地券廊式建築：深灰麻石勒腳高台與六級麻石台階 ＋ 左側六開間雙層真三維穿孔半圓券廊、正門雙聯中縫寬柱、弧形券線拱心石與孔雀綠琉璃寶瓶欄杆 ＋ 右側白色批盪實牆配上下四扇紅褐百葉木窗 ＋ 前庭黑石金字陳列館碑與修剪綠籬 ＋ 齒飾挑簷線腳與凹凸垛口女兒牆）
   if (S.bakhoiConsulate) {
     const g = new THREE.Group();
     const matStuccoWhite = new THREE.MeshToonMaterial({ map: TEX.plasterTex, color: 0xf4f3ee, ...toonOpts });

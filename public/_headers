@@ -1,0 +1,13 @@
+# Response headers for the static files (Cloudflare Workers static assets read this file; it is not served itself).
+
+# llms.txt and llms-full.txt are for programs that ask for them by name. Kept out of search results, where they
+# would only stand beside the page they summarise; a program that fetches them is not hindered by this.
+/llms.txt
+  X-Robots-Tag: noindex
+/llms-full.txt
+  X-Robots-Tag: noindex
+
+# Astro puts a hash of the contents in the name of everything under /_astro/, so a file there never changes:
+# a visitor's browser may keep it for good and not ask again.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

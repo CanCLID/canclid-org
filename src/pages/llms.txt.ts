@@ -12,7 +12,7 @@ import {
 const CAT_EN: Record<(typeof categories)[number], string> = {
   粵拼: 'Jyutping Romanization',
   輸入法: 'Cantonese Input Methods (IME)',
-  'NLP 工具': 'Cantonese NLP & Text Corpora',
+  'AI 工具': 'Cantonese NLP & Text Corpora',
   語音數據集: 'Cantonese Speech Corpora',
 };
 
@@ -24,7 +24,12 @@ export const GET: APIRoute = () => {
         .map((p) => {
           const lic = p.licence ? ` [${p.licence}]` : '';
           const cmd = p.commands?.length ? ` — Install: \`${p.commands.join('` / `')}\`` : '';
-          return `- [${p.name}](${p.url}): ${p.desc}（${p.word}）${lic}${cmd}`;
+          // a work listed in several places (projects.ts, `links`): every place, as on the panel
+          const more = p.links?.length ? ` — ${p.links.map((l) => `[${l.label}](${l.url})`).join(' / ')}` : '';
+          // the row's label, then what the thing is: 「標準：粵拼參考網站」. The label used to follow in brackets, which
+          // read well while every label was two characters and badly once one was 「粵文分類篩選器」 after a
+          // description that ends in a bracket of its own.
+          return `- [${p.name}](${p.url}): ${p.word}：${p.desc}${lic}${cmd}${more}`;
         })
         .join('\n');
       return `## ${cat} (${CAT_EN[cat]})\n\n${items}`;
@@ -33,7 +38,7 @@ export const GET: APIRoute = () => {
 
   const body = `# ${ORG_NAME_ZH} (${ORG_SHORT} · ${ORG_NAME_EN})
 
-> 現代粵語技術標準基礎設施建設團隊。粵拼、輸入法、NLP 工具、語音數據集——成個粵語區都用得嘅技術基建，全部開源。
+> 現代粵語技術標準基礎設施建設團隊。粵拼詞庫字表、輸入法、AI 語料、語音數據集——覆蓋全粵語區嘅技術基建，全部開源。
 > Open-source infrastructure workgroup building modern computational linguistics standards, Jyutping romanization tools, input method engines, NLP classifiers/corpora, and speech datasets for Cantonese (yue / yue-Hant).
 
 - Website: ${SITE_URL}/

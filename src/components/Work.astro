@@ -1,28 +1,56 @@
 ---
 // One project row: horizontal Cantonese word + Jyutping, name, description, CLI commands, arrow out.
+// A work that is listed in more than one place (`links` in projects.ts: a browser extension in two stores) is
+// still ONE row, with its word and its description once, but where the other rows have the work's name it has
+// one title link for each place (`.wlk`), and the text of each is the place: 「Chrome 版」, 「Firefox 版」. Each
+// is set as a name is, underlined, with its own red arrow at the end of the line. The work's own name is not
+// written in that row; it is in the accessible name of each link. A link cannot hold links, so the row is a
+// plain block (`.wk-m`); every other row is one link from edge to edge.
+// What was tried before, and what the user said: a row for each store with a hairline between ("變成咗兩個
+// section"); one plain name with two small links under the description; the name twice as two title links
+// with the place beside it in small grey type ("兩個鏈接嘅文字一樣").
+// `single` gives the ordinary row with the primary link alone (the index at the end of the scroll, where a
+// line more would cost the one screen it has to fit).
 import Jyutping from './Jyutping.astro';
 import Icon from './Icon.astro';
 import type { Project } from '../data/projects';
-const { project } = Astro.props as { project: Project };
-const isAsciiName = /^[\x00-\x7F]+$/.test(project.name);
-const mixedMatch = !isAsciiName
-  ? /^([A-Za-z0-9 ._-]+?)\s+([^\x00-\x7F].*)$/.exec(project.name)
-  : null;
+const { project, single = false } = Astro.props as { project: Project; single?: boolean };
+const links = !single && project.links && project.links.length > 0 ? project.links : null;
+const Row = links ? 'div' : 'a';
+const rowAttrs = links ? {} : { href: project.url, target: '_blank', rel: 'noopener' };
+// The titles of the row: the name of the work, or the places it is listed in, each a link.
+const titles: { text: string; url?: string }[] = links
+  ? links.map((l) => ({ text: l.label, url: l.url }))
+  : [{ text: project.name }];
+// A title in two scripts (Common Voice 粵語數據集, Chrome 版) is two parts, each of which breaks as a whole.
+const parts = (text: string) => {
+  if (/^[\x00-\x7F]+$/.test(text)) return { ascii: true, mixed: null };
+  return { ascii: false, mixed: /^([A-Za-z0-9 ._-]+?)\s+([^\x00-\x7F].*)$/.exec(text) };
+};
 ---
 <li>
-  <a class="wk" href={project.url} target="_blank" rel="noopener">
+  <Row class:list={['wk', links && 'wk-m']} {...rowAttrs}>
     <span class="ww">
       <span class="wj" lang="yue-Latn" aria-hidden="true"><Jyutping text={project.word} /></span>
       {project.word}
     </span>
     <span class="wb">
-      {isAsciiName ? (
-        <span class="wn" lang="en">{project.name}</span>
-      ) : mixedMatch ? (
-        <span class="wn"><span class="wp" lang="en">{mixedMatch[1]}</span> <span class="wp">{mixedMatch[2]}</span></span>
-      ) : (
-        <span class="wn"><span class="wp">{project.name}</span></span>
-      )}
+      {titles.map((t) => {
+        const { ascii, mixed } = parts(t.text);
+        const title = ascii ? (
+          <span class="wn" lang="en">{t.text}</span>
+        ) : mixed ? (
+          <span class="wn"><span class="wp" lang="en">{mixed[1]}</span> <span class="wp">{mixed[2]}</span></span>
+        ) : (
+          <span class="wn"><span class="wp">{t.text}</span></span>
+        );
+        return t.url ? (
+          <a class="wlk" href={t.url} target="_blank" rel="noopener" aria-label={`${project.name}（${t.text}）`}>
+            {title}
+            <span class="wa"><Icon name="out" /></span>
+          </a>
+        ) : title;
+      })}
       <span class="wd">{project.desc}</span>
       {project.commands && (
         <span class="code" lang="en">
@@ -30,6 +58,6 @@ const mixedMatch = !isAsciiName
         </span>
       )}
     </span>
-    <span class="wa"><Icon name="out" /></span>
-  </a>
+    {!links && <span class="wa"><Icon name="out" /></span>}
+  </Row>
 </li>

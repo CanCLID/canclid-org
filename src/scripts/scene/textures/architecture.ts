@@ -705,7 +705,7 @@ export function buildArchitectureTextures(rnd: () => number) {
     return t;
   })();
 
-  // 15. 256x256 Hand-Painted Emerald Garden Pond & Floating Lotus-Leaf Texture for 佛山順德清暉園!
+  // 15. 256x256 Hand-Painted Emerald Garden Pond & Floating Lotus-Leaf Texture for 順德清暉園!
   const lotusPondTex = (() => {
     const c = document.createElement('canvas');
     c.width = c.height = 256;

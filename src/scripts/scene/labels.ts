@@ -60,6 +60,7 @@ export function createLabelSystem({
       p,
       priority: c.m ? 1 : c.r === 1 ? 2 : c.r === 2 ? 3.5 : 4.5,
       kind: c.r === 1 ? 'city1' : c.r === 2 ? 'city2' : 'city3',
+      member: !!c.m, // a city with a member in it: the red marks
       w: 0,
       h: 0,
       op: 0,
@@ -84,6 +85,8 @@ export function createLabelSystem({
   const hungtausyunHitProxies = [];
   let hungtausyunSightLabel = null;
   let activeHungtausyunIdx = 0;
+  let ferryHitProxy = null;
+  let ferrySightLabel = null;
 
   // at: where the name is to stand when this one is pointed at, for a kind of thing that grows in many
   // places (a water pine, a banyan). Without it the name stays at the sight's own spot.
@@ -138,6 +141,12 @@ export function createLabelSystem({
         proxy.userData.hungtausyunIdx = ji;
         hungtausyunHitProxies.push(proxy);
       }
+    } else if (r.id === 'tinsing') {
+      // 天星小輪 is long and narrow and keeps one heading (scene/vessels.ts): a box of its own shape, laid along its run
+      ferrySightLabel = entry;
+      ferryHitProxy = addSightHitBox(r.n, r.x, r.z, 0.072 * FS, 0.03 * FS, 0.066 * FS);
+      ferryHitProxy.rotation.y = Math.atan2(-S.ferryRun[1], S.ferryRun[0]);
+      ferryHitProxy.updateMatrixWorld(true);
     } else if (
       r.id === 'cingfai' ||
       r.id === 'lungmou' ||
@@ -158,7 +167,7 @@ export function createLabelSystem({
       addSightHitBox(r.n, r.x, r.z, 0.17 * FS, 0.24 * FS, hHit); // the whole academy, gate to rear hall (landmarks/dungbo.ts)
     } else if (r.id === 'boctower' || r.id === 'tower') {
       // A tower is slim. With the default box (0.145 across, and as tall as the tower) 廣州塔 answered for
-      // everything behind it: in the first view of 「NLP 工具」 (肇慶, 佛山 and 廣州 close to), pointing anywhere at 陳家祠 named the tower.
+      // everything behind it: in the first view of 「AI 工具」 (肇慶, 佛山 and 廣州 close to), pointing anywhere at 陳家祠 named the tower.
       addSightHitBox(r.n, r.x, r.z, 0.068 * FS, 0.068 * FS, hHit);
     } else if (r.id === 'kapok') {
       groves(S.kapok, 0.095);
@@ -317,6 +326,7 @@ export function createLabelSystem({
   }
 
   const TOP_MARGIN = 88; // no name higher than this: the header and the air under it
+  const EDGE = 12; // px: no name nearer the side of the window than this
   const PEAK_KINDS = new Set(['ngling', 'peak1', 'peak2']);
   const PEAK_DROP = 30; // px: how far the name of a range may be let down, to stay under the margin or clear of its neighbour
   let lastZoomed = null;
@@ -342,7 +352,7 @@ export function createLabelSystem({
     for (const l of lit ? lit.order : labels) {
       if (!l.el) continue;
       tmp.copy(l.p).project(camera);
-      const sx = (tmp.x * 0.5 + 0.5) * W;
+      let sx = (tmp.x * 0.5 + 0.5) * W;
       let sy = (-tmp.y * 0.5 + 0.5) * H - 9;
       const w = l.w || 74;
       const h = l.h || 26;
@@ -358,6 +368,18 @@ export function createLabelSystem({
       }
       sy += drop;
       const box = { x0: sx - w / 2 - padX, y0: sy - h - padY, x1: sx + w / 2 + padX, y1: sy + padY };
+      // The name of a member's city (a red mark) stands over the mark. Where that would put the plate across
+      // the side of the window, it is moved in until it is just clear, by half its width at most, so that it
+      // still stands over the mark, instead of being left out: on a phone the overview shows 香港 a plate's
+      // half-width from the right edge, and the map named 珠海 there and not 香港 (the user: it should show).
+      if (l.member && sx > EDGE && sx < W - EDGE) {
+        const slide = box.x1 > W - EDGE ? W - EDGE - 1 - box.x1 : box.x0 < EDGE ? EDGE + 1 - box.x0 : 0;
+        if (slide && Math.abs(slide) <= w / 2) {
+          sx += slide;
+          box.x0 += slide;
+          box.x1 += slide;
+        }
+      }
 
       let targetOp = 0;
       const isSight = l.kind === 'sight';
@@ -370,7 +392,7 @@ export function createLabelSystem({
         }
         l.el.classList.toggle('on-hover', isHoveredSight);
       } else {
-        const inside = inFrustumZ && box.x0 > 12 && box.x1 < W - 12 && box.y0 > TOP_MARGIN && box.y1 < H - 16;
+        const inside = inFrustumZ && box.x0 > EDGE && box.x1 < W - EDGE && box.y0 > TOP_MARGIN && box.y1 < H - 16;
         if (inside) {
           const d = l.p.distanceTo(look);
           const reach = Math.max(1.65, camSpan * (isHorizonView ? 1.05 : 0.88));
@@ -431,7 +453,16 @@ export function createLabelSystem({
     measureLabels();
   }
 
-  function syncBoatHitbox(positions, hungtausyunPositions) {
+  function syncBoatHitbox(positions, hungtausyunPositions, ferryPosition = null) {
+    if (ferryPosition && ferryHitProxy) {
+      ferryHitProxy.position.x = ferryPosition[0];
+      ferryHitProxy.position.z = ferryPosition[1];
+      ferryHitProxy.updateMatrixWorld(true);
+      if (ferrySightLabel) {
+        ferrySightLabel.p.x = ferryPosition[0];
+        ferrySightLabel.p.z = ferryPosition[1];
+      }
+    }
     for (let i = 0; i < boatHitProxies.length && i < positions.length; i++) {
       const [bx, bz] = positions[i];
       boatHitProxies[i].position.x = bx;

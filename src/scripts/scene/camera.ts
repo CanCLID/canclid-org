@@ -6,11 +6,21 @@ import * as THREE from 'three';
 import { DATA, W as toWorld } from '../../data/river';
 import { TELE_FOV, v3, clamp, smooth, lerp } from './constants';
 
+// A phone, upright. The header is a strip of paper across the top of the screen and a chapter's panel a sheet
+// across its foot (global.css, the block for narrow windows), so the map is what shows between the two, and
+// a chapter's view is centred there, not on the screen: PHONE_HEAD is the header's height in px (--hd-h) and
+// PHONE_PEEK the sheet's while it is shut (--peek), which is how it stands unless the reader opens it. Change
+// them with the stylesheet. The view was set at 28% of the height whatever stood over it, which on an iPhone
+// SE put the look point 47px under a header 140px tall, the sights at the top of the view behind the marks.
+const PHONE_MAX_W = 820;
+const PHONE_HEAD = 78;
+const PHONE_PEEK = 124;
+
 export const lensMulOf = (fovDeg: number) =>
   Math.tan((15 * Math.PI) / 180) / Math.tan(((fovDeg * 0.5) * Math.PI) / 180);
 
 export function createScrollCamera(camera: THREE.PerspectiveCamera) {
-  const KEY = DATA.keys.map((k) => ({
+  const keyOf = (k: (typeof DATA.keys)[number]) => ({
     p: k.p,
     look: v3(k.look, k.lookY ?? 0),
     rawOff: new THREE.Vector3(k.off[0], k.off[1], k.off[2]),
@@ -25,7 +35,13 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
           focusWeight: k.orbit.focusWeight ?? 0.86,
         }
       : null,
-  }));
+  });
+  // Two sets of keys: the ones written for a wide window, and the same with what a key says of a phone laid
+  // over it (`m` in data/river.ts). aim() takes the set that suits the window; the keys stand at the same
+  // points of the scroll in both.
+  const KEY_WIDE = DATA.keys.map(keyOf);
+  const KEY_PHONE = DATA.keys.map((k) => keyOf({ ...k, ...k.m }));
+  let KEY = KEY_WIDE;
 
   const goalLook = new THREE.Vector3();
   const goalPos = new THREE.Vector3();
@@ -50,6 +66,7 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
   const wideOf = (p: number) => Math.max(openWideOf(p), endWideOf(p));
 
   function aim(p: number) {
+    KEY = camera.aspect < 0.9 && (W || window.innerWidth) <= PHONE_MAX_W ? KEY_PHONE : KEY_WIDE;
     let i = 0;
     while (i < KEY.length - 2 && p > KEY[i + 1].p) i++;
     const a = KEY[i];
@@ -182,7 +199,11 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
       oy = Math.round(H * 0.026);
     } else {
       ox = 0;
-      oy = Math.round(H * (0.22 - 0.44 * smooth(wide)));
+      // where the look point stands, from the top: in a chapter the middle of the open strip, in the
+      // overview (the hero's headline above it, or the whole map at the end) well down the screen
+      const chapterMid = W <= PHONE_MAX_W ? (PHONE_HEAD + H - PHONE_PEEK) / 2 : H * 0.28;
+      const mid = lerp(chapterMid, H * 0.72, smooth(wide));
+      oy = Math.round(H / 2 - mid);
     }
     const fovChanged = Math.abs(camera.fov - curFov) > 1e-4;
     if (fovChanged) {

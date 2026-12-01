@@ -384,6 +384,7 @@ export function createVesselSystem(ctx, { starFerry }) {
   const TURN = 0.09; // of a leg, each side of the end of the lane: the sea junk takes about 9 s to come about
   const fadeTo = (mesh, v) => (mesh.userData.setFade ? mesh.userData.setFade(v) : (mesh.visible = v > 0.5)); // no setFade under ?nowash
 
+  const ferryPosition = [S.ferry[0], S.ferry[1]];
   function updateVessels(time, near, still, syncBoatHitbox) {
     let jIdx = 0;
     for (const jk of riverJunks) {
@@ -447,13 +448,18 @@ export function createVesselSystem(ctx, { starFerry }) {
         }
       }
     }
-    if (syncBoatHitbox) {
-      syncBoatHitbox(boatPositions, hungtausyunPositions);
-    }
     if (starFerry) {
-      const shuttle = Math.sin(time * 0.42) * 0.04;
-      starFerry.position.set(S.ferry[0] + shuttle, 0.001, S.ferry[1] + shuttle * 0.35);
-      starFerry.rotation.y = Math.cos(time * 0.42) >= 0 ? 0.32 : Math.PI + 0.32;
+      // 天星小輪 is double-ended: it goes over and comes back without ever turning round, so it keeps one
+      // heading, the line of its run, and only slides along it (slowest at the two piers). It used to be
+      // spun half a turn between one frame and the next each time it set off again.
+      const run = Math.sin(time * 0.34);
+      ferryPosition[0] = S.ferry[0] + S.ferryRun[0] * run;
+      ferryPosition[1] = S.ferry[1] + S.ferryRun[1] * run;
+      starFerry.position.set(ferryPosition[0], 0.001, ferryPosition[1]);
+      starFerry.rotation.y = Math.atan2(-S.ferryRun[1], S.ferryRun[0]);
+    }
+    if (syncBoatHitbox) {
+      syncBoatHitbox(boatPositions, hungtausyunPositions, starFerry ? ferryPosition : null); // the names follow what sails
     }
   }
 

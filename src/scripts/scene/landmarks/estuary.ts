@@ -1,6 +1,7 @@
 // @ts-nocheck
 import * as THREE from 'three';
 import { RED, INK, GROUND, INDIGO, TIMBER, JADE_TILE, clamp, smooth, lerp, seeded } from '../constants';
+import { buildStarFerry } from './tinsing';
 
 // 珠江口伶仃洋與港澳深地標：澳門大三巴牌坊、港珠澳大橋、深圳南頭古城門、香港嗇色園黃大仙祠與天星小輪
 export function buildEstuaryLandmarks(ctx) {
@@ -1150,22 +1151,8 @@ export function buildEstuaryLandmarks(ctx) {
       standTown(bocWrap, S.boctower, -0.42, false);
     }
 
-    // Upgraded Double-Deck Green-and-Ivory Hong Kong Star Ferry ("雙層綠白船身天星小輪")
-    const hullSh = new THREE.Shape();
-    hullSh.moveTo(-0.048, 0);
-    hullSh.quadraticCurveTo(0, 0.017, 0.048, 0);
-    hullSh.quadraticCurveTo(0, -0.017, -0.048, 0);
-    const hullGeo = new THREE.ExtrudeGeometry(hullSh, { depth: 0.011, bevelEnabled: false, curveSegments: 12 });
-    hullGeo.rotateX(-Math.PI / 2);
-    const lowerDeck = gungbatPart(new THREE.BoxGeometry(0.056, 0.011, 0.022), matJadeRoof);
-    lowerDeck.position.y = 0.016;
-    const upperDeck = gungbatPart(new THREE.BoxGeometry(0.048, 0.010, 0.019), matPlaster);
-    upperDeck.position.y = 0.0265;
-    const canopyRoof = gungbatPart(new THREE.BoxGeometry(0.052, 0.003, 0.021), matJadeRoof);
-    canopyRoof.position.y = 0.033;
-    const funnel = gungbatPart(new THREE.CylinderGeometry(0.0032, 0.0036, 0.014, 8), matJadeRoof, 26);
-    funnel.position.y = 0.040;
-    starFerry.add(gungbatPart(hullGeo, matJadeRoof), lowerDeck, upperDeck, canopyRoof, funnel);
+    // 天星小輪: the model is landmarks/tinsing.ts; scene/vessels.ts sails it across the harbour.
+    starFerry.add(buildStarFerry(ctx));
     starFerry.scale.setScalar(FS);
     lingnaamWash(starFerry, { pool: false, mist: false, foot: false });
     scene.add(starFerry);

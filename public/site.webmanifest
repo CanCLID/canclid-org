@@ -1,7 +1,7 @@
 {
   "name": "粵語計算語言學基礎建設組 · CanCLID",
   "short_name": "CanCLID",
-  "description": "現代粵語技術標準基礎設施建設團隊：粵拼、輸入法、NLP 工具、語音數據集，全部開源。",
+  "description": "現代粵語技術標準基礎設施建設團隊：粵拼詞庫字表、輸入法、AI 語料、語音數據集，全部開源。",
   "lang": "yue-Hant",
   "start_url": "/",
   "display": "standalone",
@@ -12,6 +12,18 @@
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

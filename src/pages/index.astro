@@ -6,7 +6,13 @@ import Jyutping from "../components/Jyutping.astro";
 import Work from "../components/Work.astro";
 import FlatMap from "../components/FlatMap.astro";
 import JyutpingTypingDemo from "../components/JyutpingTypingDemo.astro";
-import { byName, panelWorks, github, huggingface } from "../data/projects";
+import {
+    byName,
+    panelWorks,
+    github,
+    huggingface,
+    type Category,
+} from "../data/projects";
 import { CITY, RIVER, PEAKS, CULTURE, CHAPTERS } from "../data/river";
 import {
     SITE_URL,
@@ -22,34 +28,60 @@ import {
 } from "../data/seo";
 
 // Four chapters along the West River & Lingnan ink-wash scroll; order matches CHAPTERS in src/data/river.ts.
-const chapters = [
+// `sayLink` (optional) is an inline citation link rendered at the end of the `say` line: the AI 工具
+// chapter cites Google's 2024 announcement of Cantonese in Google Translate.
+// `cat` is the chapter's key, its category in projects.ts: everything that belongs to one chapter alone (the
+// typing demo, the Google Translate picture, the recording) is tested against it, never against `zh`, which
+// is the heading on the page and may be reworded. The picture was tested against the heading once and went
+// missing the day 「NLP 工具」 became 「AI 工具」.
+type Chapter = {
+    cat: Category;
+    zh: string;
+    seal: string;
+    reach: string;
+    say: string;
+    sayLink?: { text: string; url: string };
+    sayTail?: string;
+    works: string[];
+};
+const chapters: Chapter[] = [
     {
         zh: "粵拼",
         seal: "正音",
-        reach: "崇左花山岩畫 · 南寧龍象塔 · 北海英國領事館 · 湛江法國公使署 · 儋州東坡書院",
-        say: "由左江花山岩畫、邕江龍象塔南下北部灣欽廉同北海英國領事館，再連起茂名湛江同隔海對望嘅海南儋州東坡書院——漢字入，標準粵拼出，將成片粵語區嘅音韻清清楚楚標出嚟。",
+        reach: "崇左花山岩畫・南寧龍象塔・英國駐北海領事館・湛江法國公使署・儋州東坡書院",
+        say: "粵語拼音係技術建設嘅基礎。我哋團隊維護粵拼標準參考網站，並提供漢字粵拼轉換工具同學習工具。",
         works: panelWorks["粵拼"],
+        cat: "粵拼",
     },
     {
         zh: "輸入法",
         seal: "落字",
-        reach: "容縣真武閣 · 梧州龍母聖像 · 賀州黃姚古戲台 · 德慶悅城龍母廟 · 肇慶披雲樓",
-        say: "由勾漏容縣經略台真武閣、桂平潯江順流去到三江總匯嘅梧州，再沿西江東下封開、羅定、德慶悅城水口同雲浮肇慶。想打地道粵語字，由上游詞庫到各平台輸入法下載，呢度都有。",
+        reach: "容縣真武閣・梧州龍母聖像・賀州黃姚古戲台・德慶悅城龍母廟・肇慶披雲樓",
+        say: "粵拼輸入法係書寫粵文第一途徑，我哋係 rime-cantonese 嘅創始同維護團隊。rime-cantonese 係最廣泛使用嘅粵拼輸入法碼表，係搜狗粵拼、Gboard 粵拼、Linux 系統內置粵拼鍵盤背後嘅輸入法碼表。我哋團隊亦推動咗蘋果公司喺 macOS 同 iOS 系統內置鍵盤中加入粵拼。",
         works: panelWorks["輸入法"],
+        cat: "輸入法",
     },
     {
-        zh: "NLP 工具",
+        zh: "AI 工具",
         seal: "辨文",
-        reach: "五嶺梅關古道 · 韶關南華寺 · 清遠北江 · 佛山順德清暉園",
-        say: "五嶺梅關分隔嶺北同嶺南，正如自然語言處理要先辨清語種界線；順北江落到佛山同順德清暉園，篩純粵文語料、推進地道粵語翻譯。",
-        works: panelWorks["NLP 工具"],
+        reach: "梅關古道・韶關南華寺・順德清暉園",
+        say: "我哋團隊係粵文篩選分類器 canto-filter 嘅創始同維護人。canto-filter 幫 Google 翻譯揾到足量嘅預訓練語料，谷歌翻譯因而",
+        sayLink: {
+            text: "喺 2024 年開始支援粵語",
+            url: "https://blog.google/products-and-platforms/products/translate/google-translate-new-languages-2024/",
+        },
+        sayTail:
+            "，同時「自動偵查語言」功能背後亦用 canto-filter 來區分粵文中文。我哋團隊就係 Google 翻譯支援粵語嘅幕後推手。",
+        works: panelWorks["AI 工具"],
+        cat: "AI 工具",
     },
     {
         zh: "語音數據集",
         seal: "留聲",
-        reach: "廣州陳家祠 · 廣東諮議局 · 廣州塔 · 開平瑞石樓 · 港澳中銀大廈",
+        reach: "陳氏書院・廣東諮議局・廣州塔・開平瑞石樓・港澳中銀大廈",
         say: "紅木棉樹下、珠江兩岸、四邑僑鄉以至港澳海濱，張悦楷八十年代電台講古：188.25 個鐘，2,903,094 個字，人手轉寫同校對，以 CC0 開源放出，配合對話語料同語音識別評測。",
         works: panelWorks["語音數據集"],
+        cat: "語音數據集",
     },
 ];
 
@@ -73,10 +105,11 @@ const googleFontHref =
         <meta name="theme-color" content="#F5F5F5" />
 
         <link rel="canonical" href={`${SITE_URL}/`} />
-        <link rel="alternate" hreflang="yue-Hant" href={`${SITE_URL}/`} />
-        <link rel="alternate" hreflang="zh-Hant" href={`${SITE_URL}/`} />
-        <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+        {/* No hreflang: it is for telling one language's version of a page from another's, and this page has one.
+            Google also reads only two-letter (ISO 639-1) language codes there, so `yue-Hant` was not a value it
+            knew. The page's language is the `lang` of <html>. */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <link
             rel="help"
@@ -96,10 +129,9 @@ const googleFontHref =
         <meta property="og:url" content={`${SITE_URL}/`} />
         <meta
             property="og:site_name"
-            content={`${ORG_NAME_ZH} · ${ORG_SHORT}`}
+            content={`${ORG_NAME_ZH}・${ORG_SHORT}`}
         />
         <meta property="og:locale" content="zh_HK" />
-        <meta property="og:locale:alternate" content="yue_HK" />
         <meta property="og:title" content={PAGE_TITLE} />
         <meta property="og:description" content={PAGE_DESC} />
         <meta property="og:image" content={`${SITE_URL}/og.png`} />
@@ -107,7 +139,7 @@ const googleFontHref =
         <meta property="og:image:height" content="630" />
         <meta
             property="og:image:alt"
-            content={`${ORG_NAME_ZH}（${ORG_SHORT}）— 西江與嶺南水墨長卷：粵拼、輸入法、NLP 工具、語音數據集`}
+            content={`${ORG_NAME_ZH}（${ORG_SHORT}）— 西江與嶺南水墨長卷：粵拼詞庫字表、輸入法、AI 語料、語音數據集`}
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@Can_CLID" />
@@ -290,12 +322,12 @@ const googleFontHref =
                             <span lang="en">{ORG_SHORT}</span>
                         </p>
                         <p class="lede">
-                            粵拼、輸入法、NLP
-                            工具、語音數據集。成個粵語區都用得嘅技術基建，我哋開源做好，你攞去用。
+                            我哋致力於粵語現代化所需嘅基礎設施建設，包括粵拼字庫詞庫、電子辭典、輸入法、NLP
+                            工具、AI 語料庫、粵文同粵語語音數據集等等。
                         </p>
-                        <p class="hint">
-                            向下滾，順流而下
-                            <Icon name="down" />
+                        <p class="hint" aria-label="向下滾動">
+                            <!-- 文字版（2026-11-30 改用純箭頭動畫提示，原文保留方便還原）：向下滾，順流而下 -->
+                            <Icon name="down" size={26} />
                         </p>
                     </div>
 
@@ -304,7 +336,7 @@ const googleFontHref =
                         const headingId = `ch${i}-h`;
                         return (
                             <article
-                                class={`panel side-${side}${ch.zh === "輸入法" ? " ch-ime" : ""}`}
+                                class={`panel side-${side}${ch.cat === "輸入法" ? " ch-ime" : ""}`}
                                 id={`ch${i}`}
                                 tabindex="-1"
                                 aria-labelledby={headingId}
@@ -327,11 +359,46 @@ const googleFontHref =
                                             </h2>
                                             <p class="reach">{ch.reach}</p>
                                         </div>
+                                        <!-- A phone only (global.css, the block for narrow windows): the panel is a
+                                             sheet that shows its title and two lines until this is pressed. -->
+                                        <button
+                                            class="sheet-tog"
+                                            type="button"
+                                            aria-expanded="false"
+                                        >
+                                            <span class="st-open">展開</span>
+                                            <span class="st-shut">收埋</span>
+                                            <svg
+                                                class="ic"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 24 24"
+                                                width="16"
+                                                height="16"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.6"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="M6 14.5 12 8.5l6 6"></path>
+                                            </svg>
+                                        </button>
                                     </div>
 
-                                    <p class="ps">{ch.say}</p>
+                                    <p class="ps">
+                                        {ch.say}
+                                        {ch.sayLink && (
+                                            <a
+                                                href={ch.sayLink.url}
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                {ch.sayLink.text}
+                                            </a>
+                                        )}
+                                        {ch.sayTail}
+                                    </p>
 
-                                    {ch.zh === "NLP 工具" && (
+                                    {ch.cat === "AI 工具" && (
                                         <figure class="gt">
                                             <picture>
                                                 <source
@@ -350,10 +417,13 @@ const googleFontHref =
                                         </figure>
                                     )}
 
-                                    {ch.zh === "語音數據集" && (
+                                    {ch.cat === "語音數據集" && (
                                         <div class="zg-sample">
                                             <p class="zg-quote" id="zg-quote">
-                                                <span>當今天下嘅英雄，</span><span>就係使君你，同我喇。</span>
+                                                <span>當今天下嘅英雄，</span>
+                                                <span>
+                                                    就係使君你，同我喇。
+                                                </span>
                                             </p>
                                             <p
                                                 class="zg-jp"
@@ -435,7 +505,7 @@ const googleFontHref =
                                     )}
                                 </div>
 
-                                {ch.zh === "輸入法" && (
+                                {ch.cat === "輸入法" && (
                                     <div class="ime-aside">
                                         <JyutpingTypingDemo />
                                     </div>
@@ -446,8 +516,7 @@ const googleFontHref =
 
                     <div class="play">
                         <p class="play-keys">
-                            W A S D 平移 · Q E 旋轉 · 滾輪放大縮細 · Esc
-                            返回長卷
+                            W A S D 平移・Q E 旋轉・滾輪放大縮細・Esc 返回長卷
                         </p>
                         <button class="play-btn" type="button">
                             <span class="play-go">我想玩呢幅地圖！</span>
@@ -476,19 +545,32 @@ const googleFontHref =
                         </h2>
                         <ol class="idx" role="list">
                             {chapters.map((ch, i) => (
-                                <li class="stop" data-stop={i} style={`--i:${i}`}>
+                                <li
+                                    class="stop"
+                                    data-stop={i}
+                                    style={`--i:${i}`}
+                                >
                                     <span class="seal" aria-hidden="true">
                                         {ch.seal}
                                     </span>
-                                    <h3>
+                                    {/* the name is set upright, a Latin part without the space after it: the label says it as it is written */}
+                                    <h3 aria-label={ch.zh}>
                                         <span class="st-n">
-                                            {ch.zh.split(/([A-Za-z]+)\s*/).filter(Boolean).map((part) =>
-                                                /^[A-Za-z]+$/.test(part) ? (
-                                                    <span class="st-en" lang="en">{part}</span>
-                                                ) : (
-                                                    part
-                                                ),
-                                            )}
+                                            {ch.zh
+                                                .split(/([A-Za-z]+)\s*/)
+                                                .filter(Boolean)
+                                                .map((part) =>
+                                                    /^[A-Za-z]+$/.test(part) ? (
+                                                        <span
+                                                            class="st-en"
+                                                            lang="en"
+                                                        >
+                                                            {part}
+                                                        </span>
+                                                    ) : (
+                                                        part
+                                                    ),
+                                                )}
                                         </span>
                                         <span
                                             class="st-j"
@@ -500,7 +582,7 @@ const googleFontHref =
                                     </h3>
                                     <ul class="wl" role="list">
                                         {ch.works.map((n) => (
-                                            <Work project={byName(n)} />
+                                            <Work project={byName(n)} single />
                                         ))}
                                     </ul>
                                 </li>
@@ -543,6 +625,12 @@ const googleFontHref =
                         <Jyutping text="聯絡我哋" />
                     </span>
                 </h2>
+
+                <a class="bigmail" lang="en" href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                </a>
+
+                <p class="was">我哋團隊分佈喺世界各地</p>
                 <ul class="mem" role="list" aria-label="成員所在城市">
                     {MEMBER_CITIES.map((c) => (
                         <li>
@@ -553,13 +641,7 @@ const googleFontHref =
                         </li>
                     ))}
                 </ul>
-                <p class="was">
-                    合作過：Google 翻譯粵語、Common Voice 粵語。
-                    <span class="tbc">待確認：我哋喺入面做咗乜</span>
-                </p>
-                <a class="bigmail" lang="en" href={`mailto:${CONTACT_EMAIL}`}>
-                    {CONTACT_EMAIL}
-                </a>
+
                 <div class="cl">
                     {CONTACT_LINKS.map(([t, u]) => (
                         <a lang="en" href={u} target="_blank" rel="noopener">

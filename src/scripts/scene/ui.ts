@@ -19,6 +19,32 @@ export function createScrollNavigation(els: ScrollNavElements) {
   const { stage, spacer, hero, allSection, allLink, playBox, panels, marks, progressFill, still } = els;
   const CH = DATA.chapters;
   let progress = 0;
+  // On a phone a panel is a sheet across the foot of the screen (global.css, the block for narrow windows).
+  // It shows its title and two lines of its text, so that the map keeps most of the screen; pressing it (or
+  // its 「展開」) opens it over the map with everything in it, and it shuts again at 「收埋」, when its chapter
+  // is left, or when the page is scrolled on: whoever scrolls the page wants the map back.
+  const phone = window.matchMedia('(max-width: 820px)');
+  const SHUT_AFTER_PX = 70;
+  let openAt = 0;
+  function setSheet(panel: HTMLElement, open: boolean) {
+    if (panel.classList.contains('open') === open) return;
+    panel.classList.toggle('open', open);
+    panel.querySelector('.sheet-tog')?.setAttribute('aria-expanded', String(open));
+    if (open) openAt = window.scrollY;
+    else panel.scrollTop = 0;
+  }
+  for (const panel of panels) {
+    panel.querySelector('.sheet-tog')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSheet(panel, !panel.classList.contains('open'));
+    });
+    // shut, the whole sheet is the button: anywhere on it opens it
+    panel.addEventListener('click', (e) => {
+      if (!phone.matches || !isPinnedMode() || panel.classList.contains('open')) return;
+      if ((e.target as Element).closest('a, button, input, audio')) return;
+      setSheet(panel, true);
+    });
+  }
 
   // ---- The index at the end of the scroll (卷尾項目索引) ----
   // Where it fits one screen (class `idx-pin`) it stands still beside the whole map while the page scrolls
@@ -96,7 +122,8 @@ export function createScrollNavigation(els: ScrollNavElements) {
       hero.classList.remove('off');
       hero.inert = false;
       for (const p of panels) {
-        p.classList.remove('on', 'pos-top-left', 'pos-top-right');
+        p.classList.remove('on', 'pos-top-left', 'pos-top-right', 'rows-c');
+        setSheet(p, false);
         p.inert = false;
       }
       if (allSection) {
@@ -152,11 +179,15 @@ export function createScrollNavigation(els: ScrollNavElements) {
       } else if (i === 3) {
         panel.classList.add('pos-top-right');
       }
+      // rows-c: the works are set one to a line like a table of contents (`.rows-c` in global.css). The three
+      // docked panels always, and the first one too where the window is a phone's.
+      panel.classList.toggle('rows-c', i > 0 || phone.matches);
       // rest: inside a chapter, a stretch where the camera travels from one view to the next and the panel
       // steps aside (CHAPTERS in data/river.ts). The chapter is still the current one in the header.
       const shown = inRange && !(c.rest && progress >= c.rest[0] && progress < c.rest[1]);
       panel.classList.toggle('on', shown);
       panel.inert = !shown;
+      if (!shown || !phone.matches || Math.abs(window.scrollY - openAt) > SHUT_AFTER_PX) setSheet(panel, false);
     });
 
     marks.forEach((m) => {

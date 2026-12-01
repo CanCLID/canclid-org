@@ -8,11 +8,11 @@ export const ORG_NAME_EN = 'Cantonese Computational Linguistics Infrastructure D
 export const ORG_SHORT = 'CanCLID';
 export const CONTACT_EMAIL = 'support@jyutping.org';
 
-export const PAGE_TITLE = `${ORG_NAME_ZH} ${ORG_SHORT} — 粵拼、輸入法、NLP 工具、語音數據集`;
+export const PAGE_TITLE = `${ORG_NAME_ZH} ${ORG_SHORT} — 粵拼詞庫字表、輸入法、AI 語料、語音數據集`;
 export const PAGE_DESC =
-  '粵語計算語言學基礎建設組（CanCLID, Cantonese Computational Linguistics Infrastructure Development Workgroup）：現代粵語技術標準與開源基礎設施建設團隊，涵蓋粵拼自動標註（ToJyutping）、Rime 粵語輸入法、粵文語料篩選與錯別字修正、張悦楷講古等開源語音數據集。';
+  '粵語計算語言學基礎建設組（CanCLID, Cantonese Computational Linguistics Infrastructure Development Workgroup）：現代粵語技術標準與開源基礎設施建設團隊，涵蓋粵拼自動標註（ToJyutping）、Rime 粵語輸入法、粵文語料篩選、張悦楷講古等開源語音數據集。';
 
-export const MEMBER_CITIES = ['廣州', '香港', '南寧', '三藩市', '柏林'] as const;
+export const MEMBER_CITIES = ['廣州', '香港', '南寧', '三藩市', '德累斯頓'] as const;
 
 export const CONTACT_LINKS: readonly [string, string][] = [
   ['GitHub', github],
@@ -22,15 +22,27 @@ export const CONTACT_LINKS: readonly [string, string][] = [
   ['X @Can_CLID', 'https://twitter.com/Can_CLID'],
 ];
 
-const DATASET_NAMES = new Set([
-  'lingnaam-cantonese-cot-qa',
-  'gzdd',
-  'zoengjyutgaai',
-  'Common Voice 粵語數據集',
-  'sentences',
-]);
+// What kind of thing a project is, for the structured data. It is read off the project's address, not its
+// name: the names were a list here once, 張悦楷's dataset was renamed in projects.ts, fell off the list and was
+// described to search engines as source code.
+const isDataset = (p: Project) =>
+  /huggingface\.co\/datasets\/|commonvoice\.mozilla\.org|\/zoengjyutgaai/.test(p.url);
+const isSite = (p: Project) =>
+  /^https:\/\/(jyutping\.org|jyutping\.net|translate\.google\.com|huggingface\.co\/spaces\/)/.test(p.url);
 
-const WEB_APP_NAMES = new Set(['jyutping.org', 'jyutping.net', 'Google 翻譯', 'srt-eval']);
+// Google's Dataset markup wants a summary of 50 to 5000 characters, and the one line a panel row has for a
+// project is shorter. These say only what the page and llms-full.txt already say; when the chapter's own
+// text changes (the hours, the characters), change them here too.
+const DATASET_SUMMARIES: [RegExp, string][] = [
+  [
+    /\/zoengjyutgaai/,
+    '張悦楷八十年代電台講古嘅粵語語音數據集：188.25 個鐘錄音、2,903,094 個字，人手轉寫同校對，以 CC0 開源放出，用於粵語語音合成。',
+  ],
+  [
+    /commonvoice\.mozilla\.org/,
+    'Mozilla Common Voice 嘅粵語（yue）部分：眾包錄製嘅開源粵語語音數據集，以 CC0-1.0 放出，用於粵語語音識別。',
+  ],
+];
 
 const SPDX_LICENSE_URLS: Record<string, string> = {
   'BSD-2-Clause': 'https://spdx.org/licenses/BSD-2-Clause.html',
@@ -50,73 +62,60 @@ const VERIFIED_LANGS: Record<string, string | string[]> = {
   'rime-react': ['TypeScript', 'React'],
 };
 
+// One project as an item of the list. Three rules, each from Google's own documents (read 2026-11-30):
+//  - No SoftwareApplication, WebApplication or MobileApplication. Google reads those for its "software app"
+//    result, which requires a price and a rating or review; we have no ratings and will not make any up, so
+//    every such item is reported as invalid. A site is a WebSite; a package or an extension is its source code.
+//  - No `alternateName` from `word`. That is the label of the project's row (標準, 工具, 語音合成), not another
+//    name of the thing, and structured data must say what the page says.
+//  - Where a project is listed in several places (`links`: two browser stores, PyPI and npm), those pages are
+//    its `sameAs`.
 function mapProjectSchema(p: Project, idx: number) {
   const orgRef = { '@id': `${SITE_URL}/#organization` };
   const licenseUrl = p.licence ? SPDX_LICENSE_URLS[p.licence] ?? p.licence : undefined;
-
-  if (DATASET_NAMES.has(p.name)) {
-    const isMozilla = p.url.includes('commonvoice.mozilla.org');
-    return {
-      '@type': 'ListItem',
-      position: idx + 1,
-      item: {
-        '@type': 'Dataset',
-        '@id': `${SITE_URL}/#project-${encodeURIComponent(p.name)}`,
-        name: p.name,
-        alternateName: p.word,
-        description: p.desc,
-        url: p.url,
-        inLanguage: 'yue',
-        isAccessibleForFree: true,
-        creator: isMozilla ? { '@type': 'Organization', name: 'Mozilla Common Voice' } : orgRef,
-        ...(isMozilla ? { contributor: orgRef } : {}),
-        ...(licenseUrl ? { license: licenseUrl } : {}),
-      },
-    };
-  }
-
-  if (WEB_APP_NAMES.has(p.name)) {
-    const isGoogleTranslate = p.url.includes('translate.google.com');
-    return {
-      '@type': 'ListItem',
-      position: idx + 1,
-      item: {
-        '@type': 'WebApplication',
-        '@id': `${SITE_URL}/#project-${encodeURIComponent(p.name)}`,
-        name: p.name,
-        alternateName: p.word,
-        description: p.desc,
-        url: p.url,
-        applicationCategory: isGoogleTranslate ? 'ReferenceApplication' : 'DeveloperApplication',
-        operatingSystem: 'Any',
-        inLanguage: 'yue-Hant',
-        isAccessibleForFree: true,
-        ...(isGoogleTranslate
-          ? { provider: { '@type': 'Organization', name: 'Google' }, contributor: orgRef }
-          : { author: orgRef }),
-        ...(licenseUrl ? { license: licenseUrl } : {}),
-      },
-    };
-  }
-
-  const progLang = VERIFIED_LANGS[p.name];
-  return {
+  const item = (type: string, more: Record<string, unknown>) => ({
     '@type': 'ListItem',
     position: idx + 1,
     item: {
-      '@type': 'SoftwareSourceCode',
+      '@type': type,
       '@id': `${SITE_URL}/#project-${encodeURIComponent(p.name)}`,
       name: p.name,
-      alternateName: p.word,
       description: p.desc,
       url: p.url,
-      ...(p.url.startsWith('https://github.com/') ? { codeRepository: p.url } : {}),
-      ...(progLang ? { programmingLanguage: progLang } : {}),
+      ...(p.links?.length ? { sameAs: p.links.map((l) => l.url).filter((u) => u !== p.url) } : {}),
+      ...more,
       isAccessibleForFree: true,
-      author: orgRef,
       ...(licenseUrl ? { license: licenseUrl } : {}),
     },
-  };
+  });
+
+  if (isDataset(p)) {
+    const isMozilla = p.url.includes('commonvoice.mozilla.org');
+    const summary = DATASET_SUMMARIES.find(([at]) => at.test(p.url))?.[1];
+    return item('Dataset', {
+      ...(summary ? { description: summary } : {}),
+      inLanguage: 'yue',
+      creator: isMozilla ? { '@type': 'Organization', name: 'Mozilla Common Voice' } : orgRef,
+      ...(isMozilla ? { contributor: orgRef } : {}),
+    });
+  }
+
+  if (isSite(p)) {
+    const isGoogleTranslate = p.url.includes('translate.google.com');
+    return item('WebSite', {
+      inLanguage: 'yue-Hant',
+      ...(isGoogleTranslate
+        ? { publisher: { '@type': 'Organization', name: 'Google' }, contributor: orgRef }
+        : { publisher: orgRef }),
+    });
+  }
+
+  const progLang = VERIFIED_LANGS[p.name];
+  return item('SoftwareSourceCode', {
+    ...(p.url.startsWith('https://github.com/') ? { codeRepository: p.url } : {}),
+    ...(progLang ? { programmingLanguage: progLang } : {}),
+    author: orgRef,
+  });
 }
 
 export function buildStructuredData() {
@@ -129,11 +128,12 @@ export function buildStructuredData() {
         name: ORG_NAME_ZH,
         alternateName: [ORG_SHORT, ORG_NAME_EN],
         url: `${SITE_URL}/`,
+        // Google asks for a logo of 112px at least; the mark as a PNG (scripts/make-icons.mjs draws it from favicon.svg)
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/favicon.svg`,
-          width: 100,
-          height: 100,
+          url: `${SITE_URL}/icon-512.png`,
+          width: 512,
+          height: 512,
         },
         image: `${SITE_URL}/og.png`,
         description: PAGE_DESC,

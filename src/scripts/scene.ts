@@ -28,6 +28,11 @@ import { createLabelSystem } from './scene/labels';
 import { createScrollCamera } from './scene/camera';
 import { createFreeCamera } from './scene/play';
 
+// Marks on the browser's own timeline where one stage of the start-up ends (DevTools: Performance, Timings; or
+// performance.getEntriesByType('mark')): what to read when the page is slow to start.
+const reached = (name: string) => performance.mark(`scene:${name}`);
+reached('script');
+
 const S = DATA.scenery;
 const stage = document.querySelector<HTMLElement>('.stage')!;
 const spacer = document.querySelector<HTMLElement>('.scroll-spacer');
@@ -70,6 +75,7 @@ try {
   renderer = null;
 }
 
+reached('renderer');
 if (!renderer) {
   document.documentElement.classList.add('nogl');
   nav.turnPages();
@@ -94,8 +100,23 @@ if (!renderer) {
     for (const sec of sections) obs.observe(sec);
   }
 } else {
-  const gl = renderer;
-  document.documentElement.classList.add('gl-on');
+  void startScene(renderer);
+}
+
+// Building the scene is over a second of work on a desktop and four or five on a phone (measured 2026-11-30:
+// one task of 1.2 s, 4.7 s with the processor slowed fourfold). Done in one piece, as it was, it held the page
+// for all that time: nothing a visitor pressed was answered until the last sight stood. It is built in
+// stages now, and between two stages the page gets its turn (breathe()), so that a tap, a scroll or a paint
+// waits for one stage at most. Nothing is drawn until the whole of it is built: the canvas is not shown
+// (`gl-on`) before the first frame is due, or the page would show an empty canvas, which is black.
+// (A function declaration, not a constant: startScene() is called from the branch above, before a constant
+// written down here would exist.)
+function breathe(): Promise<void> {
+  const yieldNow = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler?.yield;
+  return yieldNow ? yieldNow.call((globalThis as { scheduler?: unknown }).scheduler) : new Promise((done) => setTimeout(done, 0));
+}
+
+async function startScene(gl: THREE.WebGLRenderer) {
   gl.setClearColor(GROUND, 1);
   gl.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -109,7 +130,10 @@ if (!renderer) {
   sun.position.set(-2.4, 3.8, 2.2);
   scene.add(sun);
 
-  const TEX = buildGungbatTextures();
+  await breathe(); // the page first: reading the script and making the renderer has been a stage of its own
+  const TEX = await buildGungbatTextures(breathe);
+  reached('textures');
+  await breathe();
   const { lingnaamWash, resizeWash, renderWithWash, paperPass } = createLingnaamWashSystem({ TEX, fat });
   // Picks the drawing-buffer resolution from a pixel budget and what a frame is measured to cost
   // (scene/quality.ts). ?hold pins it where it starts, so headless screenshots (software rendering, a few
@@ -132,12 +156,15 @@ if (!renderer) {
   }
   let fpsSum = 0;
   let fpsN = 0;
-  const { seaMat, riverUniformTime, treeAnchors, cloudMeshes } = buildTerrain({
+  const { seaMat, riverUniformTime, treeAnchors, cloudMeshes } = await buildTerrain({
     scene,
     TEX,
     fat,
+    breathe,
   });
 
+  reached('terrain');
+  await breathe();
   const { ctx, populateMountainTrees, populateFloraGroves, finalizeAtmosphere } = createGungbatKit({
     scene,
     TEX,
@@ -147,8 +174,13 @@ if (!renderer) {
   });
 
   populateMountainTrees(treeAnchors);
-  const { starFerry, updateSingsi } = buildAllLandmarks(ctx);
+  reached('mountain-trees');
+  await breathe();
+  const { starFerry, updateSingsi } = await buildAllLandmarks(ctx, breathe);
+  reached('landmarks');
   populateFloraGroves();
+  reached('groves');
+  await breathe();
 
   const { kapokFallScale, updateFallingKapok, updateCookingSmoke, birdFlocks } =
     finalizeAtmosphere();
@@ -439,9 +471,12 @@ if (!renderer) {
     size();
     if (!rafId && onScreen && !document.hidden) scheduleFrame(true);
   });
+  reached('built');
+  await breathe();
   size();
   const initP = nav.readScroll();
   scrollCam.aim(initP);
   scrollCam.snap();
+  document.documentElement.classList.add('gl-on'); // the canvas, now that there is a frame to put on it
   scheduleFrame(true);
 }

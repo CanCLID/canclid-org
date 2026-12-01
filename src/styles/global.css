@@ -703,6 +703,7 @@ b {
   margin: 24px 0 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   font-size: 15px;
   letter-spacing: 0.14em;
@@ -710,6 +711,21 @@ b {
 }
 .hint .ic {
   color: var(--red);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hint-float 2s ease-in-out infinite;
+  }
+}
+/* 浮動向下箭頭：輕緩地下沉＋變淡，暗示順流而下（無文字）；reduced-motion 時靜止 */
+@keyframes hint-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 0.45;
+  }
 }
 
 /* ---- Alternating Left / Right Borderless Chapter Colophons ---- */
@@ -795,9 +811,6 @@ b {
   .js:not(.nogl) .panel.pos-top-left.on {
     transform: none;
   }
-  .js:not(.nogl) .panel.pos-top-left .ph {
-    font-size: clamp(28px, 2.5vw, 38px);
-  }
   .js:not(.nogl) .panel.pos-top-left .ps {
     margin-top: 8px;
     font-size: clamp(14.5px, 1.08vw, 16.5px);
@@ -841,91 +854,126 @@ b {
   .js:not(.nogl) .panel.pos-top-right.on {
     transform: none;
   }
-  .js:not(.nogl) .panel.pos-top-right .ph {
-    font-size: clamp(28px, 2.5vw, 38px);
-  }
   .js:not(.nogl) .panel.pos-top-right .ps {
     margin-top: 8px;
     font-size: clamp(14.5px, 1.08vw, 16.5px);
     line-height: 1.68;
   }
-  /* The works on a compact panel (輸入法, NLP 工具, 語音數據集 on a desktop): one work to a row, set like a
-     line of a table of contents. On the left the word for it with its Jyutping, which is the title; on the
-     right the name of the thing, which is the link, underlined and with the red arrow out; a dotted leader
-     between the two. They were two lines of plain text one over the other, two works abreast, and the user
-     could not tell the title from the link.
-     Where the title and the name do not fit on one line (a four-character word, a long name, a narrow
-     window) the link goes to a line of its own under the title, the leader running the whole way to it: the
-     row wraps as a whole and a name is never broken inside a word (.wp in Work.astro). */
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wl {
-    margin-top: 10px;
-    padding: 4px 0;
-    border-top: 1px solid var(--ln);
-    border-bottom: 1px solid var(--ln);
-  }
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wk {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    column-gap: 7px;
-    row-gap: 1px;
-    padding: 5px 0;
-    border-top: 0;
-  }
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .ww {
-    flex: none;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    font-size: 16.5px;
-  }
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wj {
-    font-size: 12px;
-  }
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wb {
-    flex: 1 1 auto;
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
-    min-width: 0;
-    padding-right: 25px; /* room for the arrow (18px) and a gap: the arrow takes none of its own (below) */
-  }
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wb::before {
-    content: '';
-    flex: 1;
-    min-width: 10px;
-    border-bottom: 1px dotted var(--mu);
-    opacity: 0.55;
-    translate: 0 -0.28em;
-  }
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wn {
-    flex: 0 1 auto;
-    min-width: 0;
-    font-size: 15px;
-    line-height: 1.3;
-    text-align: right;
-  }
-  /* The arrow takes no room in the row and is drawn back over the end of .wb: with a width of its own it
-     was the one thing left over when a line was full, and went to the next line alone. */
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wa {
-    flex: none;
-    display: flex;
-    justify-content: flex-end; /* in a box of no width, this lets the icon run out to the left, whatever its size */
-    inline-size: 0;
-    margin-left: -7px;
-    align-self: center;
-    font-size: 13px;
-  }
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .wd,
-  .js:not(.nogl) .panel:is(.pos-top-left, .pos-top-right) .code {
-    display: none;
-  }
+}
+
+/* The works on a compact panel (`.rows-c`, set in scene/ui.ts: 輸入法, AI 工具 and 語音數據集 on a desktop, and
+   all four panels on a phone, where a row has the width of the screen and no more): one work to a row, set
+   like a line of a table of contents. On the left the word for it with its Jyutping, which is the title; on the
+   right the name of the thing, which is the link, underlined and with the red arrow out; a dotted leader
+   between the two. They were two lines of plain text one over the other, two works abreast, and the user
+   could not tell the title from the link.
+   Where the title and the name do not fit on one line (a four-character word, a long name, a narrow
+   window) the link goes to a line of its own under the title, the leader running the whole way to it: the
+   row wraps as a whole and a name is never broken inside a word (.wp in Work.astro). */
+.js:not(.nogl) .panel.rows-c .wl {
+  margin-top: 10px;
+  padding: 4px 0;
+  border-top: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+}
+.js:not(.nogl) .panel.rows-c .wk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 7px;
+  row-gap: 1px;
+  padding: 5px 0;
+  border-top: 0;
+}
+.js:not(.nogl) .panel.rows-c .ww {
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 16.5px;
+}
+.js:not(.nogl) .panel.rows-c .wj {
+  /* as wide as it is, on one line (the phone's rows that are not compact set these otherwise) */
+  inline-size: auto;
+  min-inline-size: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.js:not(.nogl) .panel.rows-c .wb {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  padding-right: 25px; /* room for the arrow (18px) and a gap: the arrow takes none of its own (below) */
+}
+.js:not(.nogl) .panel.rows-c .wb::before {
+  content: '';
+  flex: 1;
+  min-width: 10px;
+  border-bottom: 1px dotted var(--mu);
+  opacity: 0.55;
+  translate: 0 -0.28em;
+}
+.js:not(.nogl) .panel.rows-c .wn {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: right;
+}
+/* The arrow takes no room in the row and is drawn back over the end of .wb: with a width of its own it
+   was the one thing left over when a line was full, and went to the next line alone. */
+.js:not(.nogl) .panel.rows-c .wa {
+  flex: none;
+  display: flex;
+  justify-content: flex-end; /* in a box of no width, this lets the icon run out to the left, whatever its size */
+  inline-size: 0;
+  margin-left: -7px;
+  align-self: center;
+  font-size: 13px;
+}
+.js:not(.nogl) .panel.rows-c .wd,
+.js:not(.nogl) .panel.rows-c .code {
+  display: none;
+}
+/* A work with several title links (.wk-m): each is a line of its own, set as the other rows are, with its
+   own leader, its text and its arrow. */
+.js:not(.nogl) .panel.rows-c .wk-m .wb {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding-right: 0;
+}
+.js:not(.nogl) .panel.rows-c .wk-m .wb::before {
+  content: none;
+}
+.js:not(.nogl) .panel.rows-c .wlk {
+  gap: 7px;
+  padding: 0;
+}
+.js:not(.nogl) .panel.rows-c .wlk::before {
+  content: '';
+  flex: 1;
+  min-width: 10px;
+  border-bottom: 1px dotted var(--mu);
+  opacity: 0.55;
+  translate: 0 -0.28em;
+}
+.js:not(.nogl) .panel.rows-c .wlk .wa {
+  inline-size: auto; /* in the line, after the place: the row keeps no room at its end for it */
+  margin-left: -4px;
+  padding-left: 0;
 }
 
 .ph-row {
   display: flex;
   align-items: flex-start;
   gap: 14px;
+}
+/* 「展開／收埋」 at the end of a panel's title row: a phone's sheet only (the block for narrow windows). */
+.sheet-tog {
+  display: none;
 }
 /* Traditional Cinnabar Seal Stamp ("壓角／引首朱印") */
 .seal {
@@ -951,14 +999,15 @@ b {
   letter-spacing: 0.06em;
   text-wrap: balance;
 }
+/* Scaled in em against the chapter title (.ph) so the Jyutping grows with the title at any width. */
 .pj {
-  font-size: 15px;
+  font-size: 0.42em;
   letter-spacing: 0.06em;
   color: var(--mu);
 }
 .reach {
   margin: 4px 0 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   letter-spacing: 0.08em;
   color: var(--green);
   text-shadow: var(--halo);
@@ -970,6 +1019,19 @@ b {
   letter-spacing: 0.05em;
   text-wrap: pretty;
   text-shadow: var(--halo);
+}
+/* Inline citation link at the end of a chapter's say line (the AI 工具 chapter cites Google's 2024
+   Cantonese announcement): underlined like a work row's name, red under the pointer. */
+.ps a {
+  text-decoration: underline;
+  text-decoration-color: var(--mu);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+.ps a:hover {
+  color: var(--red);
+  text-decoration-color: var(--red);
 }
 
 /* ---- Project List & Live Tools (Hairlines Only, Zero Boxes) ---- */
@@ -1026,8 +1088,8 @@ b {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
-.panel .wk:hover .wn,
-.panel .wk:hover .wn .wp {
+.panel a.wk:hover .wn,
+.panel a.wk:hover .wn .wp {
   text-decoration-color: var(--red);
 }
 .wd {
@@ -1059,16 +1121,45 @@ b {
   translate: 0 0;
   transition: translate 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.wk:hover .wn {
+a.wk:hover .wn,
+.wlk:hover .wn {
   color: var(--red);
 }
-.wk:hover .ic {
+a.wk:hover .ic,
+.wlk:hover .ic {
   @media (prefers-reduced-motion: no-preference) {
     translate: 3px -3px;
   }
 }
+/* A work listed in more than one place (inject-jyutping, in the stores of two browsers) is one row, not a row
+   for each store: the word and the description once, and where the other rows have the name of the work, one
+   title link for each place (.wlk in Work.astro), one over the other, the text of each the place itself
+   (「Chrome 版」, 「Firefox 版」). A title link is set as a name is in every other row, underlined on a panel and
+   red under the pointer, with its own red arrow at the end of the line, where the arrows of the other rows
+   stand. */
+.wk-m .wb {
+  grid-column: 2 / -1; /* the arrows are at the ends of the title lines: the text takes their column as well */
+}
+.wlk {
+  display: flex;
+  align-items: baseline;
+  padding: 2px 0;
+  text-decoration: none;
+}
+.wlk .wn {
+  min-width: 0;
+}
+.wlk .wa {
+  align-self: center;
+  margin-left: auto;
+  padding-left: 10px;
+}
+.panel .wlk:hover .wn,
+.panel .wlk:hover .wn .wp {
+  text-decoration-color: var(--red);
+}
 
-/* The picture on the 「NLP 工具」 panel: a screenshot of Google Translate turning English into Cantonese, with
+/* The picture on the 「AI 工具」 panel: a screenshot of Google Translate turning English into Cantonese, with
    Jyutping under the result. It is somebody else's interface, with its own white ground: the white has been
    taken out of the file itself (public/img, an alpha channel), so that it lies on the paper and on the mist
    like print and no white box stands on the page. `mix-blend-mode: multiply` was tried first and does not do
@@ -2090,36 +2181,72 @@ b {
 
 /* ---- Mobile Responsive ---- */
 @media (max-width: 820px) {
-  .bn {
-    font-size: 15px;
-    letter-spacing: 0.06em;
+  /* The header on a phone is two short rows, --hd-h in all: the name with the three links, then the chapter
+     marks. It was three rows and 140px, a fifth of an iPhone SE's screen (375x667, the size the user asked
+     to test at), because the English name wrapped and pushed the links to a row of their own; the English
+     name is left out here (it is in the footer). Its ground is paper as far as the foot of the marks and
+     runs out in a few pixels under them: with the desktop's mist, which thins from half way down, the
+     marks were set on whatever part of the map stood behind them, and on the sections after the map (the
+     index, contact) the headings scrolled through them. The map is framed under it, not behind it
+     (PHONE_HEAD in scene/camera.ts is this height: change the two together).
+     「項目」 is not among the links here (the user: on a narrow screen it need not show); the index it
+     jumps to is where the scroll ends anyway. */
+  :root {
+    --hd-h: 78px;
+    --peek: 124px; /* a chapter's sheet while it is shut: PHONE_PEEK in scene/camera.ts */
   }
-  .be {
-    font-size: 9.5px;
-    white-space: normal;
+  .ext-nav a[href='#all'] {
+    display: none;
   }
   .hd {
-    height: auto;
-    min-height: 58px;
-    padding: 8px var(--pad);
+    height: var(--hd-h);
+    min-height: 0;
+    padding: 6px var(--pad) 0;
     flex-wrap: wrap;
-    gap: 6px 12px;
+    align-content: flex-start;
+    gap: 0 10px;
+  }
+  .hd::before {
+    inset: 0 0 -12px;
+    background: linear-gradient(180deg, var(--g) 0, var(--g) calc(100% - 12px), rgba(245, 245, 245, 0) 100%);
+    filter: none;
+  }
+  .brand {
+    gap: 8px;
+    min-block-size: 36px;
+  }
+  .brand .logo {
+    width: 28px;
+    height: 28px;
+  }
+  .bn {
+    font-size: 15.5px;
+    letter-spacing: 0.08em;
+  }
+  .be {
+    display: none;
+  }
+  .ext-nav {
+    gap: 8px;
   }
   .river-marks {
     order: 3;
     width: 100%;
     justify-content: space-between;
+    padding-bottom: 4px;
   }
   .mark {
-    padding: 4px 2px;
+    min-block-size: 32px;
+    padding: 0 2px;
     font-size: 13px;
     letter-spacing: 0.04em;
   }
-  .ext-nav {
-    font-size: 15px;
+  .prog-bar {
+    left: 2px;
+    right: 2px;
   }
   .js:not(.nogl) .hero {
-    top: 128px;
+    top: calc(var(--hd-h) + 18px);
     left: 0;
     right: 0;
     width: auto;
@@ -2142,8 +2269,19 @@ b {
     --fade-l: 22px;
     --fade-t: 32px;
   }
+  /* 「現代粵語技術標準」 is one line on a phone (the user's word): eight characters as wide as the column, which
+     here is the screen less its two margins. With the spacing between them that is 8.32em, so the size is the
+     column over 8.4; the cap is for a window wider than a phone's. It was two lines of four at 11.2vw, a
+     size at which eight were 14px too wide for an iPhone SE: one line is 2px smaller and gives a line back
+     to the map. The break in the markup is for the desktop's narrow column; laid out as a row, the two
+     halves stand side by side with nothing between them (a break merely hidden leaves a space there). */
   .t2 {
-    font-size: 11.2vw;
+    display: flex;
+    font-size: min(calc((100vw - 2 * var(--pad)) / 8.4), 52px);
+    white-space: nowrap;
+  }
+  .t2 br {
+    display: none;
   }
   .lede {
     display: none;
@@ -2155,6 +2293,12 @@ b {
   .hint {
     margin-top: 16px;
   }
+  /* A chapter's panel on a phone is a sheet across the foot of the screen. Shut, which is how it comes up, it
+     is --peek high whatever the chapter: the title and two lines of the text, so that the map keeps most of
+     the screen (on an iPhone SE 465px of 667). It was half the screen, with more in it than it could show,
+     and the user feared for the map ("冇屏幕空間睇個地圖"). Pressing it, or 「展開」, opens it over the map with
+     everything in it, as high as two thirds of the screen, scrolling inside itself where the chapter is
+     longer still; scene/ui.ts shuts it again. It must not be fully opaque (see CLAUDE.md). */
   .js:not(.nogl) .panel,
   .js:not(.nogl) .panel.side-left,
   .js:not(.nogl) .panel.side-right {
@@ -2163,23 +2307,124 @@ b {
     top: auto;
     bottom: 0;
     width: auto;
-    max-height: 50svh;
-    overflow: auto;
-    padding: 16px var(--pad) 20px;
+    max-height: var(--peek);
+    overflow: hidden;
+    padding: 11px var(--pad) 0;
     background: rgba(245, 245, 245, 0.97);
     border-top: 1px solid var(--ln);
+    cursor: pointer;
     transform: translateY(18px);
+    transition:
+      opacity 0.4s ease-out,
+      transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+      max-height 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity 0.15s ease-out;
+    }
   }
   .js:not(.nogl) .panel.on {
     transform: none;
   }
+  .js:not(.nogl) .panel.open {
+    max-height: 68svh;
+    overflow: auto;
+    overscroll-behavior: contain; /* reading to the end of the sheet does not start the page scrolling under it */
+    cursor: auto;
+  }
+  .js:not(.nogl) .panel:not(.open) :is(.reach, .gt, .zg-sample, .wl, .ime-aside) {
+    display: none;
+  }
+  .js:not(.nogl) .panel:not(.open) .ps {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .js:not(.nogl) .panel:not(.open) .ps a {
+    pointer-events: none; /* the press opens the sheet; the link is followed from the open one */
+  }
+  /* Open, a chapter may still be longer than the sheet, which then scrolls. Its last lines run out into the
+     paper at the foot, so that what is cut there reads as more to come and not as an edge. The fade keeps
+     to the foot of what shows (sticky) and, once the sheet is scrolled to its end, stands in the room under
+     the last line, over nothing. */
+  .js:not(.nogl) .panel.open::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: 30px;
+    margin: 0 calc(-1 * var(--pad));
+    background: linear-gradient(to top, var(--g) 12%, rgba(245, 245, 245, 0) 100%);
+    pointer-events: none;
+  }
+  .js:not(.nogl) .sheet-tog {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    min-block-size: 40px;
+    margin: -5px -6px 0 0;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    color: var(--mu);
+    cursor: pointer;
+  }
+  .sheet-tog .ic {
+    color: var(--red);
+    transition: rotate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .panel.open .sheet-tog .ic {
+    rotate: 180deg;
+  }
+  .st-shut,
+  .panel.open .st-open {
+    display: none;
+  }
+  .panel.open .st-shut {
+    display: inline;
+  }
+  /* The sheet is smaller type than the page's, and the title stands over its Jyutping, not beside it, so
+     that the title row is as high for 「語音數據集」 as for 「粵拼」. */
+  .ph-row {
+    gap: 10px;
+  }
+  .ph-row > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .seal {
+    margin-top: 3px;
+    padding: 4px 3px;
+    font-size: 11.5px;
+  }
   .ph {
-    font-size: 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 26px;
+    line-height: 1.1;
+  }
+  .pj {
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+  .reach {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
   }
   .ps {
-    margin-top: 8px;
-    font-size: 16px;
-    line-height: 1.75;
+    margin-top: 7px;
+    font-size: 15px;
+    line-height: 1.68;
+    letter-spacing: 0.03em;
   }
   .panel .wd,
   .panel .code {
@@ -2188,12 +2433,29 @@ b {
   .wl {
     margin-top: 12px;
   }
-  .wk {
-    grid-template-columns: 5.6em minmax(0, 1fr) auto;
+  /* A row that is not a compact one (the index at the end of the scroll; the panels where there is no WebGL).
+     The column of the word is as wide as the word, and no narrower than a word of two to four characters
+     needs with its Jyutping: it was 5.6em whatever stood in it, and 「輸入法下載主頁」 ran on over the name
+     beside it. The Jyutping takes the width of its word and breaks to a second line under a long one
+     (a width of nothing with a least width of the whole keeps it out of the column's measure). */
+  .wk,
+  .js:not(.nogl) .all .wk {
+    grid-template-columns: minmax(6.2em, auto) minmax(0, 1fr) auto;
     padding: 9px 0;
   }
   .ww {
     font-size: 19px;
+  }
+  .wj {
+    inline-size: 0;
+    min-inline-size: 100%;
+    font-size: 11.5px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  /* The title links inside a row (.wk-m) are what a thumb has to hit here: taller lines. */
+  .wlk {
+    padding: 6px 0;
   }
   .js:not(.nogl) .play {
     display: none;
@@ -2222,5 +2484,42 @@ b {
   .js:not(.nogl) .panel::before,
   .js:not(.nogl) .all::before {
     display: none;
+  }
+}
+/* The narrowest phones (320px, the first iPhone SE): the name and the three links still share a row. */
+@media (max-width: 350px) {
+  :root {
+    --pad: 14px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand .logo {
+    width: 24px;
+    height: 24px;
+  }
+  .bn {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  .ext-nav {
+    gap: 4px;
+  }
+  .mark {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  /* The names on the map a size smaller, the members' cities' included (their plates are set at the
+     desktop's 18.5px on every phone): on a screen this narrow the plates of 廣州 and 香港 stand 35px apart
+     and are 32px high, and with the room a plate keeps round it they ran into each other by 2px, so the
+     map named only one of the two. */
+  .lb .ln {
+    font-size: 13.5px;
+  }
+  .lb.mem-city {
+    padding: 3px 9px 3px 8px;
+  }
+  .lb.mem-city .ln {
+    font-size: 16px;
   }
 }
