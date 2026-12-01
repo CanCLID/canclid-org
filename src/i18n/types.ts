@@ -1,0 +1,47 @@
+import type { Category } from "../data/projects";
+
+export interface ChapterMessages {
+    cat: Category;
+    zh: string;
+    seal: string;
+    reach: string;
+    say: string;
+    sayLink?: { text: string; url: string };
+    sayTail?: string;
+}
+
+export interface PageMessages {
+    skip: string;
+    home: string;
+    chapterNav: string;
+    overview: string;
+    externalNav: string;
+    projects: string;
+    mapDescription: string;
+    headlineLabel: string;
+    headlineIntro: string;
+    headlineFirst: string;
+    headlineSecond: string;
+    headlineEnd: string;
+    lede: string;
+    scroll: string;
+    expand: string;
+    collapse: string;
+    translateAlt: string;
+    audioPlay: string;
+    audioPause: string;
+    audioProgress: string;
+    playKeys: string;
+    playGo: string;
+    playBack: string;
+    allHeading: string;
+    moreStart: string;
+    moreJoin: string;
+    moreEnd: string;
+    contact: string;
+    worldwide: string;
+    memberCities: string;
+    typing: { heading: string; play: string; pause: string; replay: string; steps: [string, string, string] };
+    flatMapLabel: string;
+    chapters: ChapterMessages[];
+}
