@@ -8,7 +8,7 @@
 
 ## 本地開發
 
-使用支援本項目 Astro 版本嘅 Node.js；開發環境使用 Node.js 26。依賴版本由 `package-lock.json` 鎖定。
+Node.js 26.13.1 由 `.node-version` 固定，npm 11.20.0 由 `package.json` 嘅 `packageManager` 固定，本地同 Cloudflare 使用相同版本。依賴版本由 `package-lock.json` 鎖定。
 
 ```bash
 npm ci
@@ -16,6 +16,24 @@ npm run dev      # http://localhost:4321
 npm run build    # 必填驗證、類型檢查、輸出 dist/
 npm run preview  # 預覽建置結果
 ```
+
+## 自動部署
+
+Cloudflare Workers Builds 接駁 `CanCLID/canclid-org` 嘅 `main` 分支。每次 push `main` 都會喺倉庫根目錄安裝鎖定依賴，執行 `npm run build && npm run check:seo`；成功先執行 `npm run deploy`，將 `dist/` 發佈到 `canclid` Worker。檢查失敗就唔部署，正式網站保留上一個成功版本。其他分支唔自動部署。
+
+`npm run deploy` 使用項目本地固定嘅 Wrangler 4.169.1，同 `wrangler.jsonc` 嘅 Worker 名稱及資產目錄。Cloudflare 嘅 Git 接駁、production branch、build／deploy command 同憑證喺 Worker 嘅 **Settings → Build** 管理；呢啲遠端設定唔係由 `wrangler.jsonc` 建立。Push 後要睇 Builds 記錄，確認新 commit 成功部署，再核對正式網站；唔可以將 push 成功當成網站已更新。
+
+自動建置使用已提交嘅字體子集同分享圖；需要更新時，按下面「字體同分享圖」流程喺本地生成，一併 commit。CI 唔需要商業字體來源檔或者本機瀏覽器。
+
+要先喺本地檢查部署封裝而唔上傳：
+
+```bash
+npm run build
+npm run check:seo
+npm run deploy -- --dry-run
+```
+
+Cloudflare 支援以 [版本檔同 packageManager 固定建置工具](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)，Wrangler 按[官方建議安裝喺項目內](https://developers.cloudflare.com/workers/wrangler/install-and-update/)。
 
 ## 改文字同譯名
 
@@ -31,7 +49,7 @@ npm run preview  # 預覽建置結果
 
 改研究紀錄後，執行 `npm run names:sync`，同步生成譯名表、`src/data/english-names.ts` 同 `river.ts` 嘅 `en` 欄位。`npm run check:names` 只檢查，唔寫檔，會擋住來源同生成結果唔一致嘅更改。
 
-用有原始來源支持嘅傳統西文寫法，唔用現代普通話拼音替代。幾個歷史寫法都有根據時，優先用粵音為本嗰個；舊縣名同今日城市唔一定同一個治所，必須核對位置。非拼音嘅官方英文名可以沿用。經研究仍搵唔到傳統譯名先用 `to-jyutping` 生成後備：去聲調數字、連寫、首字母大寫；表內要清楚標成生成後備，唔可以寫成歷史實證。把握唔高嘅項目連同研究表隨 PR 交畀維護者事後審閱。
+用有原始來源支持嘅傳統西文寫法，唔用現代普通話拼音替代。幾個歷史寫法都有根據時，優先用粵音為本嗰個；舊縣名同今日城市唔一定同一個治所，必須核對位置。非拼音嘅官方英文名可以沿用。經研究仍搵唔到傳統譯名先用 `to-jyutping` 生成後備：去聲調數字、連寫、首字母大寫；表內要清楚標成生成後備，唔可以寫成歷史實證。把握唔高嘅項目連同研究表一併提交，交畀維護者事後審閱。
 
 ## 字體同分享圖
 
@@ -104,4 +122,4 @@ Benchmark 要單獨跑，先關閉其他截圖／互動測試瀏覽器，避免�
 
 ### Workers Assets 路由同回應標頭
 
-Python 靜態伺服器供一致嘅視覺／性能比較；Cloudflare 嘅路由同 `_headers` 要另外用 Wrangler 本機預覽檢查。建置完成後執行 `wrangler dev --local --ip 127.0.0.1 --port 8787`，再檢查 `/en`、`/en/`、`/llms.txt`、`/llms-full.txt` 同一個實際 `/_astro/` 資產嘅回應及標頭。例如 `curl -I http://127.0.0.1:8787/en` 可檢查轉址。Astro 重建會換走 `dist/`；如果已開住嘅 Wrangler watcher 隨後回應 404，先重新啟動 Wrangler 再驗證。呢一步係本機平台行為驗證，正式部署後仍要核對線上結果。
+Python 靜態伺服器供一致嘅視覺／性能比較；Cloudflare 嘅路由同 `_headers` 要另外用 Wrangler 本機預覽檢查。建置完成後執行 `npx wrangler dev --local --ip 127.0.0.1 --port 8787`，使用已安裝嘅項目版本，再檢查 `/en`、`/en/`、`/llms.txt`、`/llms-full.txt` 同一個實際 `/_astro/` 資產嘅回應及標頭。例如 `curl -I http://127.0.0.1:8787/en` 可檢查轉址。Astro 重建會換走 `dist/`；如果已開住嘅 Wrangler watcher 隨後回應 404，先重新啟動 Wrangler 再驗證。呢一步係本機平台行為驗證，正式部署後仍要核對線上結果。
