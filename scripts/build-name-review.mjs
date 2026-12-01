@@ -12,7 +12,7 @@ const groups = {
   peaks: '山嶺',
   culture: '景物及文化名稱',
 };
-const kinds = { historical: '歷史來源', official: '現代官方／通用', jyutping: '粵拼生成後備' };
+const kinds = { historical: '歷史來源', official: '現代官方／通用', jyutping: '粵拼生成後備', editorial: '維護者指定寫法' };
 const confidenceLabels = { high: '高', medium: '中', low: '低' };
 const readJSON = async path => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const canonical = (await Promise.all(Object.keys(groups).map(async category =>
@@ -49,7 +49,7 @@ const records = canonical.map(({ category, research }) => {
 });
 for (const name of byName.keys()) assert.ok(names.has(name), `Annotation has no research record: ${name}`);
 const counts = Object.fromEntries(Object.keys(kinds).map(kind => [kind, records.filter(row => row.research.sourceType === kind).length]));
-assert.deepEqual(counts, { historical: 102, official: 20, jyutping: 25 }, 'Classification changed: review the stated coverage deliberately');
+assert.deepEqual(counts, { historical: 102, official: 20, jyutping: 24, editorial: 1 }, 'Classification changed: review the stated coverage deliberately');
 const digest = createHash('sha256').update(JSON.stringify(records)).digest('hex');
 
 function normalizeText(value) {
@@ -119,8 +119,8 @@ const rows = records.map(({ category, research: r, annotation: a }, index) => `<
   <td class="review-cell"><p class="stale-review" role="status" hidden></p><label for="decision-${index}">${escape(r.n)}：審閱結果</label><select id="decision-${index}" class="decision" disabled>${options([['未審', '未審'], ['保留', '保留'], ['改名', '改名'], ['待補證', '待補證']], '未審')}</select><label for="note-${index}">修改意見／擬用寫法</label><textarea id="note-${index}" class="note" rows="3" disabled></textarea></td>
 </tr>`).join('\n');
 
-const intro = `全部 ${records.length} 項：歷史來源 ${counts.historical} 項、現代官方／通用名稱 ${counts.official} 項、粵拼生成後備 ${counts.jyutping} 項。`;
-const caveat = '「歷史來源」沿用現有研究分類，唔等於每項都已目視原刊，亦唔等於全部係粵音。年份係本次找到嘅見證／版本，唔係最早出現年份；1958 年後嘅見證另作註明。證據層級、地點承接及未核實候選逐項列出。現代名稱同生成後備唔當成歷史譯名。';
+const intro = `全部 ${records.length} 項：歷史來源 ${counts.historical} 項、現代官方／通用名稱 ${counts.official} 項、粵拼生成後備 ${counts.jyutping} 項、維護者指定寫法 ${counts.editorial} 項。`;
+const caveat = '「歷史來源」沿用現有研究分類，唔等於每項都已目視原刊，亦唔等於全部係粵音。年份係本次找到嘅見證／版本，唔係最早出現年份；1958 年後嘅見證另作註明。證據層級、地點承接及未核實候選逐項列出。現代名稱同生成後備唔當成歷史譯名。「維護者指定寫法」係維護者審閱後採用嘅選擇，唔代表已有歷史見證，亦唔係自動生成嘅粵拼。';
 const nanningNote = '南寧已補入 1900 年原刊 Nanning、1904 年郵政索引 Nanning-fu，同較後見證。早於《漢語拼音方案》只證明舊時已有呢個拼寫，唔證明佢係粵音譯名。';
 const html = `<!doctype html>
 <html lang="yue-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>英文譯名審閱表 · CanCLID</title>
@@ -129,7 +129,7 @@ const html = `<!doctype html>
 </style></head><body><main>
 <header><h1>英文譯名審閱表</h1><p class="countline">${intro}</p><p>${caveat}</p><p>${nanningNote}</p><p class="muted">此表係網站用名嘅研究快照；保留每項原樣寫法同全部已記錄異寫。「把握」沿用原研究判斷，唔係新增嘅原刊核證評分。<a href="english-names.md">完整證據表（Markdown）</a> · <a href="english-name-review.md">此審閱表（Markdown）</a></p></header>
 <section class="tools js-only" aria-label="篩選同匯出"><div class="filters">
-<div class="filter"><label for="kind">來源類型</label><select id="kind">${options([['historical', `歷史來源（${counts.historical}）`], ['all', `全部（${records.length}）`], ['official', `現代官方／通用（${counts.official}）`], ['jyutping', `粵拼生成後備（${counts.jyutping}）`]], 'historical')}</select></div>
+<div class="filter"><label for="kind">來源類型</label><select id="kind">${options([['historical', `歷史來源（${counts.historical}）`], ['all', `全部（${records.length}）`], ['official', `現代官方／通用（${counts.official}）`], ['jyutping', `粵拼生成後備（${counts.jyutping}）`], ['editorial', `維護者指定寫法（${counts.editorial}）`]], 'historical')}</select></div>
 <div class="filter"><label for="category">類別</label><select id="category">${options([['all', '全部類別'], ...Object.entries(groups)], 'all')}</select></div>
 <div class="filter"><label for="confidence">原研究把握</label><select id="confidence">${options([['all', '全部把握程度'], ...Object.entries(confidenceLabels)], 'all')}</select></div>
 <div class="filter search"><label for="search">搜尋中文、英文或已記錄異寫</label><input id="search" type="search" placeholder="例如：南寧、Nanning-fu、Canton" autocomplete="off"></div>
@@ -252,4 +252,4 @@ for (const [path, content] of [['docs/english-name-review.html', html], ['docs/e
   if (process.argv.includes('--check')) assert.equal(await readFile(new URL(path, root), 'utf8'), content, `${path} is stale; run node scripts/build-name-review.mjs`);
   else await writeFile(new URL(path, root), content);
 }
-console.log(`Name review verified: ${records.length} records (${JSON.stringify(counts)}); 96 filter combinations, all names and alternatives searchable. ${fileURLToPath(new URL('docs/english-name-review.html', root))}`);
+console.log(`Name review verified: ${records.length} records (${JSON.stringify(counts)}); ${(Object.keys(kinds).length + 1) * (Object.keys(groups).length + 1) * (Object.keys(confidenceLabels).length + 1)} filter combinations, all names and alternatives searchable. ${fileURLToPath(new URL('docs/english-name-review.html', root))}`);

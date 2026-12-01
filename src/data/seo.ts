@@ -89,15 +89,15 @@ const DATASET_SUMMARIES: [RegExp, Record<Locale, string>][] = [
   [
     /\/zoengjyutgaai/,
     {
-      yue: '張悦楷八十年代電台講古嘅粵語語音數據集：188.25 個鐘錄音、2,903,094 個字，人手轉寫同校對，以 CC0 開源放出，用於粵語語音合成。',
-      en: 'A Cantonese speech dataset of radio storytelling from the 1980s: 188.25 hours of recordings and 2,903,094 characters, manually transcribed and proofread, released under CC0 for Cantonese speech synthesis.',
+      yue: 'CanCLID 團隊開發嘅張悦楷講古語音數據集，係當前最大、最優質、使用最廣泛嘅粵語語音數據集，以 CC0 開源放出，用於粵語語音合成。',
+      en: 'The Zoeng Jyut Gaai storytelling speech dataset, developed by CanCLID: currently the largest, highest-quality and most widely used Cantonese speech dataset, released under CC0 for Cantonese speech synthesis.',
     },
   ],
   [
     /commonvoice\.mozilla\.org/,
     {
-      yue: 'Mozilla Common Voice 嘅粵語（yue）部分：眾包錄製嘅開源粵語語音數據集，以 CC0-1.0 放出，用於粵語語音識別。',
-      en: 'The Cantonese (yue) part of Mozilla Common Voice: a crowdsourced, open-source Cantonese speech dataset, released under CC0-1.0 for Cantonese speech recognition.',
+      yue: 'Common Voice 語音數據集嘅粵語（yue）分區，由 CanCLID 團隊發起同開發，以 CC0-1.0 開源放出，用於粵語語音識別。Common Voice 係當今語音 AI 技術嘅基準數據集。',
+      en: 'The Cantonese (yue) component of the Common Voice speech dataset, initiated and developed by CanCLID, released under CC0-1.0 for Cantonese speech recognition. Common Voice is a benchmark dataset for today’s speech AI.',
     },
   ],
 ];

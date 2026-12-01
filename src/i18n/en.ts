@@ -84,7 +84,7 @@ export const en = {
             nav: "Speech",
             seal: preservedContent.seals[3],
             reach: reach(n("陳氏書院"), n("廣東諮議局"), n("廣州塔"), at("開平", "瑞石樓"), `Bank of China buildings in ${n("香港")} and ${n("澳門")}`),
-            say: `Beneath kapok trees, along the ${n("珠江")}, through the emigrant hometowns of the ${n("四邑")} and the waterfronts of ${n("香港")} and ${n("澳門")}: Zoeng Jyut Gaai’s radio storytelling from the 1980s. We share 188.25 hours and 2,903,094 characters, manually transcribed and proofread, under CC0, alongside conversation corpora and speech recognition benchmarks.`,
+            say: "We are the founding and development team behind the Cantonese component of the Common Voice speech dataset. Common Voice is a benchmark dataset for today’s speech AI, underpinning technologies such as Cantonese subtitles on YouTube and Cantonese voice conversations in ChatGPT and Gemini. We also developed the Zoeng Jyut Gaai speech dataset, currently the largest, highest-quality and most widely used Cantonese speech dataset.",
             cat: "語音數據集",
         },
     ],

@@ -450,19 +450,20 @@
   },
   {
     "n": "茂名",
-    "en": "Mauming",
-    "sourceType": "jyutping",
-    "sourceTitle": "王雄飛（茂名市市長）：從「南方油城」到「濱海綠城」；to-jyutping generated fallback",
+    "en": "Moming",
+    "sourceType": "editorial",
+    "sourceTitle": "用戶審核後指定 Moming；沿革背景：王雄飛（茂名市市長）：從「南方油城」到「濱海綠城」",
     "url": "https://www.citieschina.org.cn/show/id/a1705893800565.html",
-    "locator": "構築「兩軸—兩個圈層」城市新格局 first paragraph; generation checked 2026-11-30",
-    "original": "getJyutpingText(\"茂名\") = mau6 ming4 → Mauming",
+    "locator": "所鏈接文章「構築『兩軸—兩個圈層』城市新格局」首段只支持建市沿革；Moming 來自本對話用戶嘅明示選名，唔係該文引文",
+    "original": "Moming（用戶指定顯示名，唔係歷史文獻引文）",
     "alternatives": [
-      "Mowming 茂名（高州） (1940 telegraph directory p.38; historical county seat, different location)"
+      "Mowming 茂名（高州） (1940 telegraph directory p.38; historical county seat, different location)",
+      "Mauming（原先程式生成後備：mau6 ming4 去聲調並連寫；2026-11-30 已核輸出；唔係歷史原證）"
     ],
     "referent": "1959 年建立嘅茂名石油工業城市；地圖 110.92°E 21.66°N，唔係舊茂名縣治高州",
     "confidence": "medium",
-    "rule": "預設 2、5：現代新城市同舊縣治指涉唔同；未有可安全沿用嘅舊城名，用當前名稱程式生成粵拼。",
-    "notes": "已讀市長署名文嘅官方協會轉載，載 1959 年建市。已目視 1940 名簿 p.38 及 1945 地圖索引 p.16：Mowming 明指高州，故唔移植到現今茂名點位。Mauming 係生成後備，唔聲稱古拼法；此指涉判斷列為優先審閱。",
+    "rule": "用戶審核譯名表後明示將茂名改為 Moming；列作 editorial 選名，唔當成歷史原證、官方名稱或程式生成粵拼。",
+    "notes": "已讀市長署名文嘅官方協會轉載，載 1959 年建市。已目視 1940 名簿 p.38 及 1945 地圖索引 p.16：Mowming 明指舊茂名縣城高州，唔足以證明現代茂名市點位。既有研究未核得 Moming 呢個字形嘅歷史原證；用戶指定係顯示名決定，唔係來源核證。原先 Mauming 係 to-jyutping 生成後備，保留為研究履歷，唔改寫原有輸出。現代茂名與舊縣治高州嘅指涉區別仍須保留，唔因選名獲批准而提高歷史證據把握。",
     "searches": [
       "Mowming Maoming Kochow historical postal",
       "1940 telegraph directory 茂名 高州 p.38 scan",
@@ -535,20 +536,20 @@
   },
   {
     "n": "湛江",
-    "en": "Kouang-Tchéou-Wan",
+    "en": "Tsamkong",
     "sourceType": "historical",
-    "sourceTitle": "Service géographique de l’Indochine, Carte du territoire de Kouang-Tchéou-Wan (Hanoi, 1936–1939), BnF catalogue",
-    "url": "https://catalogue.bnf.fr/ark:/12148/cb40708526p",
-    "locator": "BnF title and publication fields; map surveyed 1900, revised 1935, issued 1936–1939",
-    "original": "Carte du territoire de Kouang-Tchéou-Wan",
+    "sourceTitle": "The China Mail, 19 December 1949, p.1",
+    "url": "https://archive.org/download/NPCM19491219/NPCM19491219.pdf#page=1",
+    "locator": "Printed p.1 / PDF p.1, lower middle columns; date, headline and article visually checked in the original newspaper scan",
+    "original": "Junk arrives from Tsamkong with 161 passengers",
     "alternatives": [
-      "Tsamkong (The China Mail, 19 December 1949, p.1; original newspaper scan visually checked)",
+      "Kouang-Tchéou-Wan（原先按用戶指定採用；1931 原刊及 1936–1939 地圖目錄所見廣州灣疆域名，唔係湛江二字嘅音譯）",
       "Chankiang (Shabad, China's Changing Map, 1956, p.168; original scan identifies this as the Mandarin form)"
     ],
-    "referent": "法屬廣州灣租借地嘅歷史名；包括今湛江核心地區，唔等同現今湛江市全境",
+    "referent": "1949 年報道及 1956 年地理書所用嘅湛江港市名；用作今湛江城市點標籤。歷史城鎮、舊廣州灣租借地同現代湛江市行政範圍仍須分開。",
     "confidence": "medium",
-    "rule": "用戶明示例：湛江沿用 Kouang-Tchéou-Wan；保留法語拼法、連字號及重音。",
-    "notes": "已讀 BnF 館藏目錄，核實歷史地圖題名，未目視該幅地圖原件；另已目視 Bonningue 1931 年原刊題名頁及第 2 頁，支持 Kouang-Tchéou-Wan 係廣州灣疆域名，唔係「湛江」二字嘅音譯。補查已目視《The China Mail》1949-12-19 第 1 版題目及內文，確證當時使用 Tsamkong；已目視 Shabad 1956 年原刊第 168 頁及出版頁，並列 Tsamkong 同官話寫法 Chankiang。因此，若要直接對應現名「湛江」，應考慮 Tsamkong；現有 en 暫保留用戶先前指定嘅法文名，唔表示法文係唯一歷史寫法。1949 年原報只確證至遲當年已有使用，唔係晚清證據，亦唔代表最早紀錄。更早線索：Lopes 論文 PDF 第 13 頁註 43（https://orca.cardiff.ac.uk/id/eprint/162571/1/HL_CWH.pdf#page=13）轉引 1946-11-22 Max Berman 報告題名含 Kwangchowan (Tsamkong)，檔號 TNA WO 252/850；姚昱《南國學術》2024 年第 4 期文章 PDF 第 4 頁註 a（https://ias.um.edu.mo/wp-content/South%20China%20Quarterly/PDF/2024%E5%B9%B4%E7%AC%AC4%E6%9C%9F/%E5%A7%9A%E6%98%B1.pdf#page=4）轉引《The Shanghai Evening Post and Mercury》1947-05-26 報道題名使用 Chankiang。呢兩項只核到學術轉引，未見 1946 原檔或 1947 原報，唔升格為已核原件。1931 年疆域、1949 年城鎮同現代湛江市行政範圍須分開；Shabad 對 Fort-Bayard／西營及全市層級嘅簡化敘述，只用作拼寫對照，唔用作精確行政沿革證明。",
+    "rule": "用戶審核補充原證後明示改用 Tsamkong，取代先前指定嘅 Kouang-Tchéou-Wan；採已有 1949 年原報及 1956 年原刊支持、直接對應湛江名稱嘅寫法。",
+    "notes": "已目視《The China Mail》1949-12-19 第 1 版題目及內文，確證當時使用 Tsamkong；已目視 Shabad 1956 年原刊第 168 頁及出版頁，並列 Tsamkong 同官話寫法 Chankiang。用戶最新選名決定採 Tsamkong；呢項決定同原刊核證分別記錄。1949 年原報只確證至遲當年已有使用，唔係晚清證據，亦唔代表最早紀錄。舊名研究仍保留：已讀 BnF 館藏目錄，核實 1936–1939 年歷史地圖題名，未目視該幅地圖原件；另已目視 Bonningue 1931 年原刊題名頁及第 2 頁，支持 Kouang-Tchéou-Wan 係廣州灣疆域名，唔係「湛江」二字嘅音譯。更早線索：Lopes 論文 PDF 第 13 頁註 43（https://orca.cardiff.ac.uk/id/eprint/162571/1/HL_CWH.pdf#page=13）轉引 1946-11-22 Max Berman 報告題名含 Kwangchowan (Tsamkong)，檔號 TNA WO 252/850；姚昱《南國學術》2024 年第 4 期文章 PDF 第 4 頁註 a（https://ias.um.edu.mo/wp-content/South%20China%20Quarterly/PDF/2024%E5%B9%B4%E7%AC%AC4%E6%9C%9F/%E5%A7%9A%E6%98%B1.pdf#page=4）轉引《The Shanghai Evening Post and Mercury》1947-05-26 報道題名使用 Chankiang。呢兩項只核到學術轉引，未見 1946 原檔或 1947 原報，唔升格為已核原件。1931 年疆域、1949 年城鎮同現代湛江市行政範圍須分開；Shabad 對 Fort-Bayard／西營及全市層級嘅簡化敘述，只用作拼寫對照，唔用作精確行政沿革證明；整體指涉把握保留 medium。",
     "searches": [
       "Kouang-Tchéou-Wan BnF carte territoire 1935",
       "catalogue BnF cb40708526p",
@@ -567,10 +568,10 @@
         "original": "La France à Kouang-Tchéou-Wan"
       },
       {
-        "title": "The China Mail, 19 December 1949, p.1",
-        "url": "https://archive.org/download/NPCM19491219/NPCM19491219.pdf#page=1",
-        "locator": "Printed p.1 / PDF p.1, lower middle columns; date, headline and article visually checked in the original newspaper scan",
-        "original": "Junk arrives from Tsamkong with 161 passengers"
+        "title": "Service géographique de l’Indochine, Carte du territoire de Kouang-Tchéou-Wan (Hanoi, 1936–1939), BnF catalogue",
+        "url": "https://catalogue.bnf.fr/ark:/12148/cb40708526p",
+        "locator": "BnF title and publication fields; map surveyed 1900, revised 1935, issued 1936–1939; catalogue checked, original map not visually checked",
+        "original": "Carte du territoire de Kouang-Tchéou-Wan"
       },
       {
         "title": "Theodore Shabad, China's Changing Map: A Political and Economic Geography of the Chinese People's Republic (Methuen, 1956)",

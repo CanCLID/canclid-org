@@ -88,11 +88,11 @@ export const CITY = [
   { n: '陽江', en: "Yeungkong", lon: 111.98, lat: 21.86, member: false, rank: 1 },
   { n: '信宜', en: "Sunyi", lon: 110.95, lat: 22.35, member: false, rank: 2 },
   { n: '高州', en: "Kochow", lon: 110.85, lat: 21.92, member: false, rank: 2 },
-  { n: '茂名', en: "Mauming", lon: 110.92, lat: 21.66, member: false, rank: 1 },
+  { n: '茂名', en: "Moming", lon: 110.92, lat: 21.66, member: false, rank: 1 },
   { n: '化州', en: "Fachow", lon: 110.64, lat: 21.66, member: false, rank: 3 },
   { n: '吳川', en: "Ngchun", lon: 110.78, lat: 21.43, member: false, rank: 3 },
   { n: '廉江', en: "Limkong", lon: 110.28, lat: 21.65, member: false, rank: 3 },
-  { n: '湛江', en: "Kouang-Tchéou-Wan", lon: 110.35, lat: 21.28, member: true, rank: 1 },
+  { n: '湛江', en: "Tsamkong", lon: 110.35, lat: 21.28, member: true, rank: 1 },
 
   // ---- 海南島與北部灣西岸歷史粵僑港埠（海南儋州、越南海防） ----
   { n: '儋州', en: "Tamchow", lon: 109.48, lat: 19.76, member: false, rank: 1 },

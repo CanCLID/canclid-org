@@ -15,6 +15,8 @@ import {
 } from '../data/seo';
 import { getLocaleConfig } from '../i18n/locales';
 import { englishName } from '../data/english-names';
+import { en } from '../i18n/en';
+import { yue } from '../i18n/yue';
 
 export const GET: APIRoute = () => {
   const catalog = categories
@@ -73,7 +75,9 @@ CanCLID (${ORG_NAME_EN}) builds and maintains open-source computational linguist
 1. **粵拼 (Jyutping Romanization)**: Official Jyutping reference site (\`jyutping.org\`, MIT), browser extension adding Jyutping annotations on web pages (\`inject-jyutping\`, BSD-2-Clause), and automatic Cantonese character-to-Jyutping conversion (\`ToJyutping\` for Python and JavaScript/npm).
 2. **輸入法 (Input Method Editors)**: Upstream Rime Cantonese dictionary & schema (\`rime-cantonese\`, CC-BY-4.0) and cross-platform Cantonese Jyutping IME downloads (\`jyutping.net\`, BSD-2-Clause).
 3. **AI 工具 (Natural Language Processing & Machine Translation)**: Cantonese text corpus filter (\`粵文分類篩選器\` / \`canto-filter\`, MIT) distinguishing \`cantonese\`, \`mandarin\`, \`mixed\`, and \`neutral\` text, alongside Cantonese machine translation support (\`Google 翻譯\`).
-4. **語音數據集 (Speech Corpora)**: Zoeng Jyut Gaai (張悦楷) 1980s Cantonese radio storytelling speech corpus (\`zoengjyutgaai\`: 188.25 hours, 2,903,094 characters, manually transcribed and proofread, released under CC0) and the Mozilla Common Voice Cantonese crowdsourced speech dataset (\`Common Voice 粵語數據集\`, CC0-1.0).
+4. **語音數據集 (Speech Datasets)**: ${en.chapters.find(chapter => chapter.cat === '語音數據集')!.say}
+
+${yue.chapters.find(chapter => chapter.cat === '語音數據集')!.say}
 
 These are the ${shown.length} projects the site presents. Every other repository and dataset is on the GitHub and Hugging Face organization pages listed under Official Channels.
 
