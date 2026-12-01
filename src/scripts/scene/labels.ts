@@ -45,6 +45,7 @@ export function createLabelSystem({
   };
   const labels = [];
   const hasHanNames = Boolean(labelBox.querySelector('.lh'));
+  const overviewLeader = labelBox.querySelector('[data-overview-leader="百色"]');
   for (const c of DATA.cities) {
     const p = v3([c.x, c.z], 0.004);
     const rIn = (c.r === 1 ? 0.0110 : c.r === 2 ? 0.0080 : 0.0056) * fat;
@@ -317,7 +318,7 @@ export function createLabelSystem({
     }
     if (hero && !hero.classList.contains('off')) {
       const r = hero.getBoundingClientRect();
-      out.push({ x0: r.left - pad, y0: r.top - pad, x1: r.right + pad, y1: r.bottom + pad });
+      out.push({ x0: r.left - pad, y0: r.top - pad, x1: r.right + pad, y1: r.bottom + pad, overview: true });
     }
     if (allSection && allSection.classList.contains('on')) {
       const r = allSection.getBoundingClientRect();
@@ -327,6 +328,7 @@ export function createLabelSystem({
           y0: Math.max(0, r.top - 12),
           x1: r.right - 18,
           y1: Math.min(H, r.bottom + 12),
+          overview: true,
         });
       }
     }
@@ -390,6 +392,9 @@ export function createLabelSystem({
       tmp.copy(l.p).project(camera);
       let sx = (tmp.x * 0.5 + 0.5) * W;
       let sy = (-tmp.y * 0.5 + 0.5) * H - 9;
+      const anchorX = sx;
+      const anchorY = sy + 9;
+      let overviewCallout = false;
       const w = l.w || 74;
       const h = l.h || 26;
       // The name of a range stands over its summit. Where that would put the plate in the margin under the
@@ -414,6 +419,22 @@ export function createLabelSystem({
           sx += slide;
           box.x0 += slide;
           box.x1 += slide;
+        }
+      }
+
+      // 百色 stays at its real western position. In a desktop overview only, let its plate clear the
+      // opening copy or closing index instead of disappearing under it. The leader retains its anchor;
+      // off-screen cities, chapter panels and the camera framing keep their existing behaviour.
+      if (l.name === '百色' && !zoomed && W > 820 && W / H >= 0.9 &&
+          tmp.z > -1 && tmp.z < 1 && anchorX > EDGE && anchorX < W - EDGE &&
+          anchorY > topEdge && anchorY < H - 16) {
+        const blocker = blocked.find(r => r.overview && rectsOverlap(box, r));
+        const slide = blocker ? blocker.x1 + 1 - box.x0 : 0;
+        if (slide > 0 && slide <= 200) {
+          sx += slide;
+          box.x0 += slide;
+          box.x1 += slide;
+          overviewCallout = true;
         }
       }
 
@@ -467,6 +488,9 @@ export function createLabelSystem({
       const vis = l.op > 0.04;
       l.el.style.opacity = vis ? l.op.toFixed(3) : '0';
       l.el.style.pointerEvents = l.op > 0.35 ? 'auto' : 'none';
+      if (l.name === '百色' && overviewLeader) {
+        overviewLeader.setAttribute('opacity', overviewCallout && vis ? (l.op * 0.55).toFixed(3) : '0');
+      }
       if (vis) {
         const clampedX = isSight ? clamp(sx, w / 2 + 14, W - w / 2 - 14) : sx;
         let bottomY = isSight ? clamp(sy, 76 + h + 18, H - 14) : sy;
@@ -479,6 +503,15 @@ export function createLabelSystem({
         if (hasHanNames && (l.el === hoveredPlate || isHoveredSight)) {
           const expandedHeight = (l.el.offsetHeight || h) * distScale;
           bottomY = Math.min(H - 14, Math.max(bottomY, topEdge + 1 + expandedHeight));
+        }
+        if (overviewCallout && overviewLeader) {
+          const left = clampedX - w * distScale / 2;
+          // Attach near the fixed bottom edge, even if a resize measured the expanded hover rows.
+          const edgeY = bottomY - 6 * distScale;
+          const end = anchorX < left - 8
+            ? `L${(left - 8).toFixed(1)},${anchorY.toFixed(1)} L${left.toFixed(1)},${edgeY.toFixed(1)}`
+            : `L${Math.max(left, anchorX).toFixed(1)},${bottomY.toFixed(1)}`;
+          overviewLeader.setAttribute('d', `M${anchorX.toFixed(1)},${anchorY.toFixed(1)} ${end}`);
         }
         l.el.style.transform =
           distScale !== 1

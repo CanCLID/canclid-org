@@ -234,6 +234,9 @@ const googleFontHref =
 
                     <!-- Borderless horizontal ink-scroll labels (auto-faded on collision with text) -->
                     <div class="labels" aria-hidden="true">
+                        <svg class="label-leaders" aria-hidden="true">
+                            <path data-overview-leader="百色" opacity="0" />
+                        </svg>
                         {CITY.map((c) => (
                             <span
                                 class={`lb city-r${c.rank} ${c.member ? "mem-city" : ""}`}
