@@ -21,28 +21,33 @@ export function createScrollNavigation(els: ScrollNavElements) {
   let progress = 0;
   // On a phone a panel is a sheet across the foot of the screen (global.css, the block for narrow windows).
   // It shows its title and two lines of its text, so that the map keeps most of the screen; pressing it (or
-  // its 「展開」) opens it over the map with everything in it, and it shuts again at 「收埋」, when its chapter
-  // is left, or when the page is scrolled on: whoever scrolls the page wants the map back.
+  // its 「展開」) opens it over the map with everything in it. All chapters share the reader's choice for
+  // this page visit: scrolling, changing chapters and resizing never forget it; only 「收埋」 closes it.
   const phone = window.matchMedia('(max-width: 820px)');
-  const SHUT_AFTER_PX = 70;
-  let openAt = 0;
+  let sheetsExpanded = false;
   function setSheet(panel: HTMLElement, open: boolean) {
     if (panel.classList.contains('open') === open) return;
     panel.classList.toggle('open', open);
     panel.querySelector('.sheet-tog')?.setAttribute('aria-expanded', String(open));
-    if (open) openAt = window.scrollY;
-    else panel.scrollTop = 0;
+  }
+  function chooseSheetExpansion(open: boolean) {
+    sheetsExpanded = open;
+    for (const panel of panels) {
+      setSheet(panel, open);
+      if (!open) panel.scrollTop = 0;
+    }
   }
   for (const panel of panels) {
     panel.querySelector('.sheet-tog')?.addEventListener('click', (e) => {
+      if (!phone.matches || !isPinnedMode()) return;
       e.stopPropagation();
-      setSheet(panel, !panel.classList.contains('open'));
+      chooseSheetExpansion(!sheetsExpanded);
     });
     // shut, the whole sheet is the button: anywhere on it opens it
     panel.addEventListener('click', (e) => {
       if (!phone.matches || !isPinnedMode() || panel.classList.contains('open')) return;
       if ((e.target as Element).closest('a, button, input, audio')) return;
-      setSheet(panel, true);
+      chooseSheetExpansion(true);
     });
   }
 
@@ -189,7 +194,7 @@ export function createScrollNavigation(els: ScrollNavElements) {
       const shown = inRange && !(c.rest && progress >= c.rest[0] && progress < c.rest[1]);
       panel.classList.toggle('on', shown);
       panel.inert = !shown;
-      if (!shown || !phone.matches || Math.abs(window.scrollY - openAt) > SHUT_AFTER_PX) setSheet(panel, false);
+      setSheet(panel, phone.matches && sheetsExpanded);
     });
 
     marks.forEach((m) => {

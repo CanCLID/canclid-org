@@ -2312,7 +2312,8 @@ a.wk:hover .ic,
      the screen (on an iPhone SE 465px of 667). It was half the screen, with more in it than it could show,
      and the user feared for the map ("冇屏幕空間睇個地圖"). Pressing it, or 「展開」, opens it over the map with
      everything in it, as high as two thirds of the screen, scrolling inside itself where the chapter is
-     longer still; scene/ui.ts shuts it again. It must not be fully opaque (see CLAUDE.md). */
+     longer still. Expansion stays shared across chapters until the reader presses 「收埋」 (scene/ui.ts).
+     It must not be fully opaque (see CLAUDE.md). */
   .js:not(.nogl) .panel,
   .js:not(.nogl) .panel.side-left,
   .js:not(.nogl) .panel.side-right {

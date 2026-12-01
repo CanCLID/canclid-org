@@ -32,21 +32,44 @@ try {
         await checkHan('initial load');
         if (width <= 820) {
           checks.sheets = [];
+          const assertSheetState = async (index, expanded) => {
+            const panel = page.locator('.panel').nth(index);
+            const toggle = panel.locator('.sheet-tog');
+            const state = {
+              open: await panel.evaluate(el => el.classList.contains('open')),
+              ariaExpanded: await toggle.getAttribute('aria-expanded'),
+              text: (await toggle.innerText()).trim(),
+            };
+            const expectedLabel = label === 'en' ? (expanded ? 'Collapse' : 'Expand') : (expanded ? '收埋' : '展開');
+            assert(state.open === expanded && state.ariaExpanded === String(expanded), `${label} chapter ${index + 1}: sheet expansion and ARIA did not match ${expanded}.`);
+            assert(state.text === expectedLabel, `${label} chapter ${index + 1}: expected ${expectedLabel}, got ${state.text}.`);
+            assert(await panel.evaluate(el => el.classList.contains('on') && !el.inert), `${label} chapter ${index + 1}: active sheet is hidden or inert.`);
+            return state;
+          };
           for (const [index, fraction] of [.17, .337, .56, .835].entries()) {
             await jump(page, fraction);
             const panel = page.locator('.panel').nth(index);
             const toggle = panel.locator('.sheet-tog');
-            await toggle.click();
-            assert(await toggle.getAttribute('aria-expanded') === 'true', `${label} chapter ${index + 1}: sheet did not expand.`);
+            if (index === 0) {
+              await assertSheetState(index, false);
+              await toggle.click();
+            }
+            const beforeScroll = await assertSheetState(index, true);
             await page.screenshot({ path: join(out, `${label}-${width}-chapter${index + 1}-open.png`) });
-            const openLabel = await toggle.innerText();
             await page.evaluate(() => scrollBy(0, 80));
             await page.waitForTimeout(300);
-            assert(await toggle.getAttribute('aria-expanded') === 'false', `${label} chapter ${index + 1}: scrolling did not collapse sheet.`);
-            checks.sheets.push({ chapter: index + 1, expanded: true, collapsedByScroll: true, text: openLabel });
-            if (label === 'en') assert(!hasHan(openLabel), 'English sheet control contains untranslated Han text.');
+            const afterScroll = await assertSheetState(index, true);
+            checks.sheets.push({ chapter: index + 1, expanded: true, inheritedFromPreviousChapter: index > 0, persistedAfterPageScroll: true, beforeScroll, afterScroll });
             await checkHan(`chapter ${index + 1} sheet interaction`);
           }
+          await jump(page, .17);
+          await assertSheetState(0, true);
+          await page.locator('.panel').nth(0).locator('.sheet-tog').click();
+          const afterManualCollapse = await assertSheetState(0, false);
+          await jump(page, .337);
+          const nextChapter = await assertSheetState(1, false);
+          checks.sheetManualCollapse = { fromChapter: 1, toChapter: 2, persistedAfterChapterChange: true, afterManualCollapse, nextChapter };
+          await checkHan('manual sheet collapse and next chapter');
           save();
         } else {
           await jump(page, .337);
