@@ -829,6 +829,10 @@ b {
   .js:not(.nogl) .panel.pos-top-left .gt {
     margin-top: 8px;
   }
+  /* Lift the AI card a little clear of 梅關古道, keeping its heading below the header mist. */
+  .js:not(.nogl) .panel.ch-ai.pos-top-left {
+    top: clamp(104px, calc(13.5svh - 16px), 124px);
+  }
   .js:not(.nogl) .panel.ch-ime.pos-top-left {
     top: clamp(94px, 10.4svh, 110px);
     width: min(27.5vw, 456px);

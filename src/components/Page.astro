@@ -309,7 +309,7 @@ const googleFontHref =
                         const headingId = `ch${i}-h`;
                         return (
                             <article
-                                class={`panel side-${side}${ch.cat === "輸入法" ? " ch-ime" : ""}`}
+                                class={`panel side-${side}${ch.cat === "輸入法" ? " ch-ime" : ch.cat === "AI 工具" ? " ch-ai" : ""}`}
                                 id={`ch${i}`}
                                 tabindex="-1"
                                 aria-labelledby={headingId}
