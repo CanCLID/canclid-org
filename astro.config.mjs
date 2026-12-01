@@ -2,6 +2,11 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://canclid.org',
+  i18n: {
+    defaultLocale: 'yue',
+    locales: ['yue', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
   vite: {
     build: {
       chunkSizeWarningLimit: 550,

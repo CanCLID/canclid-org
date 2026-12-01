@@ -12,8 +12,16 @@ const TOUCH = 6e-5; // planes closer than this, in model units, cannot be told a
 const SMALL = 2e-7; // overlaps smaller than this (model units squared) are not worth a line
 
 type Tri = { n: THREE.Vector3; d: number; front: number; corners: THREE.Vector3[]; u: THREE.Vector3; v: THREE.Vector3; bucket: number };
+type FaceMaterial = THREE.Material & {
+  uniforms?: { uColor?: { value: THREE.Color } };
+  color?: THREE.Color;
+};
+type FaceBucket = {
+  material: FaceMaterial;
+  parts: { geo: THREE.BufferGeometry; m: THREE.Matrix4 }[];
+};
 
-const hex = (m) => {
+const hex = (m: FaceMaterial) => {
   const c = m.uniforms?.uColor?.value ?? m.color;
   return c?.isColor ? '#' + c.getHexString() : m.type;
 };
@@ -50,7 +58,7 @@ function overlapArea(p: number[][], t: number[][]) {
 }
 
 // buckets: [{ material, parts: [{ geo, m }] }], the opaque parts of one sight as bakeWash() holds them.
-export function reportSharedFaces(group: THREE.Object3D, buckets) {
+export function reportSharedFaces(group: THREE.Object3D, buckets: FaceBucket[]) {
   const bins = new Map<string, Tri[]>();
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();

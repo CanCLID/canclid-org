@@ -1,0 +1,621 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import Icon from "../components/Icon.astro";
+import Jyutping from "../components/Jyutping.astro";
+import Work from "../components/Work.astro";
+import FlatMap from "../components/FlatMap.astro";
+import JyutpingTypingDemo from "../components/JyutpingTypingDemo.astro";
+import {
+    byName,
+    panelWorks,
+    github,
+    huggingface,
+} from "../data/projects";
+import { CITY, RIVER, PEAKS, CULTURE, CHAPTERS } from "../data/river";
+import {
+    SITE_URL,
+    ORG_NAME_ZH,
+    ORG_NAME_EN,
+    ORG_SHORT,
+    CONTACT_EMAIL,
+    PAGE_TITLE,
+    PAGE_DESC,
+    MEMBER_CITIES,
+    CONTACT_LINKS,
+    buildStructuredData,
+} from "../data/seo";
+
+import { yue } from "../i18n/yue";
+import type { PageMessages } from "../i18n/types";
+
+interface Props { locale?: "yue"; }
+const { locale = "yue" } = Astro.props;
+const t: PageMessages = { yue }[locale];
+const chapters = t.chapters.map((chapter) => ({
+    ...chapter,
+    works: panelWorks[chapter.cat],
+}));
+
+const structuredDataJson = JSON.stringify(buildStructuredData());
+const googleFontHref =
+    "https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400&display=swap";
+---
+
+<!doctype html>
+<html lang="yue-Hant">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{PAGE_TITLE}</title>
+        <meta name="description" content={PAGE_DESC} />
+        <meta
+            name="robots"
+            content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+        <meta name="author" content={`${ORG_NAME_ZH} (${ORG_SHORT})`} />
+        <meta name="theme-color" content="#F5F5F5" />
+
+        <link rel="canonical" href={`${SITE_URL}/`} />
+        {/* No hreflang: it is for telling one language's version of a page from another's, and this page has one.
+            Google also reads only two-letter (ISO 639-1) language codes there, so `yue-Hant` was not a value it
+            knew. The page's language is the `lang` of <html>. */}
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link
+            rel="help"
+            type="text/plain"
+            href="/llms.txt"
+            title="LLM Context Summary"
+        />
+        <link
+            rel="alternate"
+            type="text/plain"
+            href="/llms-full.txt"
+            title="LLM Full Technical Reference"
+        />
+
+        <!-- Open Graph & X / Social Discovery -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta
+            property="og:site_name"
+            content={`${ORG_NAME_ZH}・${ORG_SHORT}`}
+        />
+        <meta property="og:locale" content="zh_HK" />
+        <meta property="og:title" content={PAGE_TITLE} />
+        <meta property="og:description" content={PAGE_DESC} />
+        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content={`${ORG_NAME_ZH}（${ORG_SHORT}）— 西江與嶺南水墨長卷：粵拼詞庫字表、輸入法、AI 語料、語音數據集`}
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@Can_CLID" />
+        <meta name="twitter:title" content={PAGE_TITLE} />
+        <meta name="twitter:description" content={PAGE_DESC} />
+        <meta name="twitter:image" content={`${SITE_URL}/og.png`} />
+        <meta
+            name="twitter:image:alt"
+            content={`${ORG_NAME_ZH}（${ORG_SHORT}）— 現代粵語技術標準基礎設施建設團隊`}
+        />
+
+        <!-- Critical Font Preload & Non-Render-Blocking CJK Fallback -->
+        <link
+            rel="preload"
+            href="/fonts/km-page.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href={googleFontHref}
+            media="print"
+            data-async-css
+        />
+        <noscript>
+            <link rel="stylesheet" href={googleFontHref} />
+        </noscript>
+
+        <script
+            is:inline
+            type="application/ld+json"
+            set:html={structuredDataJson}
+        />
+        <script is:inline>
+            document.documentElement.classList.add("js");
+            for (const link of document.querySelectorAll(
+                "link[data-async-css]",
+            )) {
+                link.addEventListener(
+                    "load",
+                    () => {
+                        link.media = "all";
+                    },
+                    { once: true },
+                );
+            }
+        </script>
+    </head>
+    <body>
+        <a class="skip-link visually-hidden" href="#main-heading">
+            {t.skip}
+        </a>
+
+        <header class="hd">
+            <a class="brand" href="#top" aria-label={`${ORG_NAME_ZH} ${t.home}`}>
+                <Logo size={36} />
+                <span class="brand-txt">
+                    <span class="bn">{ORG_NAME_ZH}</span>
+                    <span class="be" lang="en">
+                        {ORG_NAME_EN}
+                    </span>
+                </span>
+            </a>
+            <nav class="river-marks" aria-label={t.chapterNav}>
+                <a
+                    class="mark on"
+                    href="#top"
+                    data-idx="-1"
+                    aria-current="true"
+                >
+                    {t.overview}
+                </a>
+                {chapters.map((ch, i) => (
+                    <a class="mark" href={`#ch${i}`} data-idx={i}>
+                        {ch.zh}
+                    </a>
+                ))}
+                <span class="prog-bar" aria-hidden="true">
+                    <span class="prog-fill"></span>
+                </span>
+            </nav>
+            <nav class="ext-nav" aria-label={t.externalNav} lang="en">
+                <a href="#all" lang="yue-Hant">
+                    {t.projects}
+                </a>
+                <a
+                    class="ic-link"
+                    href={github}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="GitHub"
+                >
+                    <Icon name="github" size={21} />
+                </a>
+                <a
+                    class="ic-link hf"
+                    href={huggingface}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Hugging Face"
+                >
+                    <Icon name="huggingface" size={22} />
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="stage" id="top" tabindex="-1">
+                <div class="pin">
+                    <canvas class="gl" aria-hidden="true"></canvas>
+                    <div class="flat">
+                        <FlatMap />
+                    </div>
+                    <p class="visually-hidden">
+                        {t.mapDescription}
+                    </p>
+
+                    <!-- Borderless horizontal ink-scroll labels (auto-faded on collision with text) -->
+                    <div class="labels" aria-hidden="true">
+                        {CITY.map((c) => (
+                            <span
+                                class={`lb city-r${c.rank} ${c.member ? "mem-city" : ""}`}
+                                data-c={c.n}
+                            >
+                                <span class="lj" lang="yue-Latn">
+                                    <Jyutping text={c.n} />
+                                </span>
+                                <span class="ln">{c.n}</span>
+                            </span>
+                        ))}
+                        {RIVER.map((r) => (
+                            <span class="lb rv" data-c={r.n}>
+                                <span class="lj" lang="yue-Latn">
+                                    <Jyutping text={r.n} />
+                                </span>
+                                <span class="ln">{r.n}</span>
+                            </span>
+                        ))}
+                        {PEAKS.map((p) => (
+                            <span
+                                class={`lb pk ${p.ngling ? "ngling" : p.major ? "pk-maj" : ""}`}
+                                data-c={p.n}
+                            >
+                                <span class="lj" lang="yue-Latn">
+                                    <Jyutping text={p.n} />
+                                </span>
+                                <span class="ln">{p.n}</span>
+                            </span>
+                        ))}
+                        {CULTURE.map((c) => (
+                            <span class="lb cu" data-c={c.n}>
+                                <span class="lj" lang="yue-Latn">
+                                    <Jyutping text={c.n} />
+                                </span>
+                                <span class="ln">{c.n}</span>
+                            </span>
+                        ))}
+                    </div>
+
+                    <div class="hero">
+                        <h1
+                            class="ttl"
+                            id="main-heading"
+                            tabindex="-1"
+                            aria-label={t.headlineLabel}
+                        >
+                            <span class="t1">{t.headlineIntro}</span>
+                            <span class="t2">
+                                {t.headlineFirst}
+                                <br />
+                                {t.headlineSecond}
+                            </span>
+                            <span class="t3">{t.headlineEnd}</span>
+                        </h1>
+                        <p class="org">
+                            {ORG_NAME_ZH}
+                            <span lang="en">{ORG_SHORT}</span>
+                        </p>
+                        <p class="lede">
+                            {t.lede}
+                        </p>
+                        <p class="hint" aria-label={t.scroll}>
+                            <!-- 文字版（2026-11-30 改用純箭頭動畫提示，原文保留方便還原）：向下滾，順流而下 -->
+                            <Icon name="down" size={26} />
+                        </p>
+                    </div>
+
+                    {chapters.map((ch, i) => {
+                        const side = CHAPTERS[i].side;
+                        const headingId = `ch${i}-h`;
+                        return (
+                            <article
+                                class={`panel side-${side}${ch.cat === "輸入法" ? " ch-ime" : ""}`}
+                                id={`ch${i}`}
+                                tabindex="-1"
+                                aria-labelledby={headingId}
+                            >
+                                <div class="panel-main">
+                                    <div class="ph-row">
+                                        <span class="seal" aria-hidden="true">
+                                            {ch.seal}
+                                        </span>
+                                        <div>
+                                            <h2 class="ph" id={headingId}>
+                                                {ch.zh}
+                                                <span
+                                                    class="pj"
+                                                    lang="yue-Latn"
+                                                    aria-hidden="true"
+                                                >
+                                                    <Jyutping text={ch.zh} />
+                                                </span>
+                                            </h2>
+                                            <p class="reach">{ch.reach}</p>
+                                        </div>
+                                        <!-- A phone only (global.css, the block for narrow windows): the panel is a
+                                             sheet that shows its title and two lines until this is pressed. -->
+                                        <button
+                                            class="sheet-tog"
+                                            type="button"
+                                            aria-expanded="false"
+                                        >
+                                            <span class="st-open">{t.expand}</span>
+                                            <span class="st-shut">{t.collapse}</span>
+                                            <svg
+                                                class="ic"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 24 24"
+                                                width="16"
+                                                height="16"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.6"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="M6 14.5 12 8.5l6 6"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <p class="ps">
+                                        {ch.say}
+                                        {ch.sayLink && (
+                                            <a
+                                                href={ch.sayLink.url}
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                {ch.sayLink.text}
+                                            </a>
+                                        )}
+                                        {ch.sayTail}
+                                    </p>
+
+                                    {ch.cat === "AI 工具" && (
+                                        <figure class="gt">
+                                            <picture>
+                                                <source
+                                                    srcset="/img/google-translate-yue.webp"
+                                                    type="image/webp"
+                                                />
+                                                <img
+                                                    src="/img/google-translate-yue.png"
+                                                    width="960"
+                                                    height="491"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    alt={t.translateAlt}
+                                                />
+                                            </picture>
+                                        </figure>
+                                    )}
+
+                                    {ch.cat === "語音數據集" && (
+                                        <div class="zg-sample">
+                                            <p class="zg-quote" id="zg-quote">
+                                                <span>當今天下嘅英雄，</span>
+                                                <span>
+                                                    就係使君你，同我喇。
+                                                </span>
+                                            </p>
+                                            <p
+                                                class="zg-jp"
+                                                lang="yue-Latn"
+                                                aria-hidden="true"
+                                            >
+                                                <Jyutping text="當今天下嘅英雄，就係使君你，同我喇。" />
+                                            </p>
+                                            <audio
+                                                id="zg-audio"
+                                                class="zg-audio"
+                                                controls
+                                                {...{ loading: "lazy" }}
+                                                preload="none"
+                                                src="/audio/saamgwokjinji-029-201.mp3"
+                                                aria-describedby="zg-quote"
+                                            />
+                                            <div
+                                                class="zg-ui"
+                                                id="zg-ui"
+                                                hidden
+                                            >
+                                                <button
+                                                    type="button"
+                                                    class="zg-btn"
+                                                    id="zg-btn"
+                                                    data-playing="false"
+                                                    aria-label={t.audioPlay}
+                                                    aria-describedby="zg-quote"
+                                                >
+                                                    <svg
+                                                        class="zg-ic zg-ic-play"
+                                                        viewBox="0 0 16 16"
+                                                        width="22"
+                                                        height="22"
+                                                        fill="currentColor"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path d="M3.5 2v12L14 8 3.5 2Z" />
+                                                    </svg>
+                                                    <svg
+                                                        class="zg-ic zg-ic-pause"
+                                                        viewBox="0 0 16 16"
+                                                        width="22"
+                                                        height="22"
+                                                        fill="currentColor"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path d="M3.4 2.4h2.9v11.2H3.4V2.4Zm6.3 0h2.9v11.2H9.7V2.4Z" />
+                                                    </svg>
+                                                </button>
+                                                <input
+                                                    type="range"
+                                                    class="zg-seek"
+                                                    id="zg-seek"
+                                                    min="0"
+                                                    max="7.62"
+                                                    step="0.02"
+                                                    value="0"
+                                                    aria-label={t.audioProgress}
+                                                />
+                                                <span
+                                                    class="zg-time"
+                                                    id="zg-time"
+                                                    lang="en"
+                                                >
+                                                    0:00 / 0:08
+                                                </span>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {ch.works.length > 0 && (
+                                        <ul class="wl" role="list">
+                                            {ch.works.map((n) => (
+                                                <Work project={byName(n)} />
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
+
+                                {ch.cat === "輸入法" && (
+                                    <div class="ime-aside">
+                                        <JyutpingTypingDemo />
+                                    </div>
+                                )}
+                            </article>
+                        );
+                    })}
+
+                    <div class="play">
+                        <p class="play-keys">
+                            {t.playKeys}
+                        </p>
+                        <button class="play-btn" type="button">
+                            <span class="play-go">{t.playGo}</span>
+                            <span class="play-back">{t.playBack}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scroll-spacer" aria-hidden="true"></div>
+
+                <!-- 卷尾項目索引: the works on the four panels, one screen, in the order of the river.
+                     Each chapter keeps the seal of its panel; scrolling on stamps them one by one and
+                     names that stretch on the whole map (scene/ui.ts, scene/labels.ts). -->
+                <section
+                    class="all"
+                    id="all"
+                    tabindex="-1"
+                    aria-labelledby="all-heading"
+                >
+                    <div class="all-in">
+                        <h2 class="sh" id="all-heading">
+                            {t.allHeading}
+                            <span lang="yue-Latn" aria-hidden="true">
+                                <Jyutping text={yue.allHeading} />
+                            </span>
+                        </h2>
+                        <ol class="idx" role="list">
+                            {chapters.map((ch, i) => (
+                                <li
+                                    class="stop"
+                                    data-stop={i}
+                                    style={`--i:${i}`}
+                                >
+                                    <span class="seal" aria-hidden="true">
+                                        {ch.seal}
+                                    </span>
+                                    {/* the name is set upright, a Latin part without the space after it: the label says it as it is written */}
+                                    <h3 aria-label={ch.zh}>
+                                        <span class="st-n">
+                                            {ch.zh
+                                                .split(/([A-Za-z]+)\s*/)
+                                                .filter(Boolean)
+                                                .map((part) =>
+                                                    /^[A-Za-z]+$/.test(part) ? (
+                                                        <span
+                                                            class="st-en"
+                                                            lang="en"
+                                                        >
+                                                            {part}
+                                                        </span>
+                                                    ) : (
+                                                        part
+                                                    ),
+                                                )}
+                                        </span>
+                                        <span
+                                            class="st-j"
+                                            lang="yue-Latn"
+                                            aria-hidden="true"
+                                        >
+                                            <Jyutping text={ch.zh} />
+                                        </span>
+                                    </h3>
+                                    <ul class="wl" role="list">
+                                        {ch.works.map((n) => (
+                                            <Work project={byName(n)} single />
+                                        ))}
+                                    </ul>
+                                </li>
+                            ))}
+                        </ol>
+                        <p class="more">
+                            {t.moreStart}{" "}
+                            <a
+                                lang="en"
+                                href={github}
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                GitHub
+                            </a>{" "}
+                            {t.moreJoin}{" "}
+                            <a
+                                lang="en"
+                                href={huggingface}
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Hugging Face
+                            </a>{" "}
+                            {t.moreEnd}
+                        </p>
+                    </div>
+                </section>
+            </section>
+
+            <section
+                class="contact"
+                id="contact"
+                tabindex="-1"
+                aria-labelledby="contact-heading"
+            >
+                <h2 class="sh" id="contact-heading">
+                    {t.contact}
+                    <span lang="yue-Latn" aria-hidden="true">
+                        <Jyutping text={yue.contact} />
+                    </span>
+                </h2>
+
+                <a class="bigmail" lang="en" href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                </a>
+
+                <p class="was">{t.worldwide}</p>
+                <ul class="mem" role="list" aria-label={t.memberCities}>
+                    {MEMBER_CITIES.map((c) => (
+                        <li>
+                            {c}
+                            <span lang="yue-Latn" aria-hidden="true">
+                                <Jyutping text={c} />
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+
+                <div class="cl">
+                    {CONTACT_LINKS.map(([t, u]) => (
+                        <a lang="en" href={u} target="_blank" rel="noopener">
+                            {t}
+                            <Icon name="out" size={15} />
+                        </a>
+                    ))}
+                </div>
+            </section>
+        </main>
+
+        <footer class="ft">
+            <Logo size={40} />
+            <div>
+                <p>{ORG_NAME_ZH}</p>
+                <p class="en" lang="en">
+                    {ORG_NAME_EN}
+                </p>
+            </div>
+        </footer>
+
+        <script>
+            import "../scripts/scene.ts";
+        </script>
+    </body>
+</html>
