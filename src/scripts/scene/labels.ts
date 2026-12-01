@@ -22,6 +22,7 @@ export function createLabelSystem({
   let W = 0;
   let H = 0;
   const tmp = new THREE.Vector3();
+  const scrollHint = hero?.querySelector('.hint');
 
   // ---- 6. Ground 3-Tier Cantonese City Marks (60 Cities) & Collision-Free Ink Scroll Labels
   // The marks lie on the ground and never change, so the whole map's are two meshes, not two for every
@@ -327,7 +328,17 @@ export function createLabelSystem({
     }
     if (hero && !hero.classList.contains('off')) {
       const r = hero.getBoundingClientRect();
-      out.push({ x0: r.left - pad, y0: r.top - pinTop - pad, x1: r.right + pad, y1: r.bottom - pinTop + pad, overview: true });
+      // On a tall phone the last row holds only the centered arrow. Leave the map names
+      // beside it visible and reserve enough room below it for the arrow's 7px bob.
+      const hint = W <= 820 ? scrollHint?.getBoundingClientRect() : null;
+      const narrowHint = hint && hint.width < r.width / 2;
+      const textBottom = narrowHint ? hint.top : r.bottom + pad;
+      out.push({ x0: r.left - pad, y0: r.top - pinTop - pad, x1: r.right + pad, y1: textBottom - pinTop, overview: true });
+      if (narrowHint) {
+        // The arrowhead sits 5px inside the SVG, even before the plate's own padding.
+        const hintPad = 4;
+        out.push({ x0: hint.left - hintPad, y0: hint.top - pinTop, x1: hint.right + hintPad, y1: hint.bottom - pinTop + hintPad, scrollHint: true });
+      }
     }
     if (indexOn) {
       const r = allSection.getBoundingClientRect();
@@ -481,7 +492,10 @@ export function createLabelSystem({
               // The plate of the range next to it is in the way (都龐嶺 under 越城嶺 where the window is
               // narrower than about 1500): this one is let down until it is just clear, within the same
               // allowance. The ranges after it give way to it in turn.
-              const more = hit.y1 - box.y0 + 1;
+              // A corner can touch the scroll arrow while the same plate overlaps a
+              // neighboring ridge. Use the single allowed move to clear both.
+              const neighbor = hit.scrollHint ? firstOverlap(box, placed) : null;
+              const more = Math.max(hit.y1, neighbor?.y1 ?? hit.y1) - box.y0 + 1;
               if (more > 0 && drop + more <= PEAK_DROP) {
                 drop += more;
                 sy += more;

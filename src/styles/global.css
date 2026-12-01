@@ -2930,6 +2930,22 @@ html[lang='en'] .ft > div {
   }
 }
 
+/* Taller portrait screens have room between the organization name and the northern ridges.
+   A wider map reaches further up the opening frame, so it needs a little more height. */
+@media (max-width: 820px) and (min-height: max(50em, 38em + 50vw)) {
+  html[lang] .lede {
+    display: block;
+    margin-top: 10px;
+    background: var(--g);
+    font-size: 0.96875rem;
+    line-height: 1.55;
+  }
+  .js:not(.nogl) .hero .hint {
+    width: fit-content;
+    margin: 8px auto 0;
+  }
+}
+
 @media (min-width: 821px) and (max-height: 820px) {
   html[lang='en'].js:not(.nogl) .ch-ime .ph {
     font-size: 28px;
