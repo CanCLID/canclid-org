@@ -5,6 +5,7 @@ import Icon from "../components/Icon.astro";
 import Jyutping from "../components/Jyutping.astro";
 import Work from "../components/Work.astro";
 import FlatMap from "../components/FlatMap.astro";
+import SceneLoader from "../components/SceneLoader.astro";
 import JyutpingTypingDemo from "../components/JyutpingTypingDemo.astro";
 import {
     byName,
@@ -153,6 +154,7 @@ const googleFontHref =
         </script>
     </head>
     <body>
+        <SceneLoader locale={locale} messages={t.loading} />
         <a class="skip-link visually-hidden" href="#main-heading">
             {t.skip}
         </a>
@@ -640,7 +642,16 @@ const googleFontHref =
         </footer>
 
         <script>
-            import "../scripts/scene.ts";
+            // Let the small, server-rendered loader paint before fetching and building the scene.
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                if (document.documentElement.classList.contains("nogl")) return;
+                void import("../scripts/scene.ts").catch((error) => {
+                    console.error("The interactive map could not start", error);
+                    document.documentElement.classList.add("nogl");
+                    document.documentElement.classList.remove("gl-on");
+                    window.dispatchEvent(new Event("scene:fallback"));
+                });
+            }));
         </script>
     </body>
 </html>

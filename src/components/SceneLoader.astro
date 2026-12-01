@@ -1,0 +1,160 @@
+---
+import Logo from "./Logo.astro";
+import { STEM, CITY } from "../data/river";
+import type { Locale } from "../i18n/locales";
+import type { PageMessages } from "../i18n/types";
+
+interface Props { locale: Locale; messages: PageMessages["loading"]; }
+const { locale, messages: t } = Astro.props;
+// The same geographic river line as the scene, fitted into a small, north-up strip.
+const west = Math.min(...STEM.map(([lon]) => lon));
+const east = Math.max(...STEM.map(([lon]) => lon));
+const north = Math.max(...STEM.map(([, lat]) => lat));
+const scale = 540 / ((east - west) * 0.9205);
+const point = (lon: number, lat: number) => [30 + (lon - west) * 0.9205 * scale, 42 + (north - lat) * scale];
+const river = STEM.map(([lon, lat], i) => `${i ? "L" : "M"}${point(lon, lat).map(v => v.toFixed(1)).join(",")}`).join(" ");
+const stops = ["南寧", "梧州", "肇慶"].map(name => {
+    const city = CITY.find(city => city.n === name)!;
+    const [x, y] = point(city.lon, city.lat);
+    return { x, y, label: locale === "en" ? city.en : city.n };
+});
+---
+
+<section
+    class="scene-loader"
+    id="scene-loader"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="loading-heading"
+    tabindex="-1"
+    data-label-renderer={t.renderer}
+    data-label-textures={t.textures}
+    data-label-terrain={t.terrain}
+    data-label-landmarks={t.landmarks}
+    data-label-built={t.built}
+    data-label-ready={t.ready}
+    data-label-slow={t.slow}
+    data-label-enter={t.enter}
+>
+    <div class="loading-brand" aria-label="CanCLID"><Logo size={42} /><span>CanCLID</span></div>
+    <div class="loading-scroll">
+        <h2 id="loading-heading">{t.title}</h2>
+        <svg class="loading-river" viewBox="0 0 600 245" aria-hidden="true">
+            <path class="loading-river-bed" d={river} />
+            <path class="loading-river-ink" d={river} pathLength="1" />
+            {stops.map(({ x, y, label }) => (
+                <g>
+                    <circle cx={x} cy={y} r="3" />
+                    <text x={x} y={y - 15} text-anchor="middle">{label}</text>
+                </g>
+            ))}
+        </svg>
+        <p class="loading-status" role="status" aria-live="polite">{t.initial}</p>
+        <button class="loading-continue" type="button">
+            <span>{t.skip}</span>
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M1 8h20M15 2l6 6-6 6" /></svg>
+        </button>
+    </div>
+    <p class="loading-preview-note" hidden>{t.preview}</p>
+</section>
+<nav class="loading-preview-tools" aria-label={t.preview} hidden>
+    <a href="?loading-preview&amp;hold">{t.replay}</a>
+    <a href="?hold">{t.exitPreview}</a>
+</nav>
+
+<!-- Independent of the scene bundle: a failed module request must not trap the reader. -->
+<script is:inline>
+(() => {
+    const root = document.getElementById("scene-loader");
+    const html = document.documentElement;
+    const status = root.querySelector(".loading-status");
+    const button = root.querySelector(".loading-continue");
+    const tools = document.querySelector(".loading-preview-tools");
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+    const preview = local && new URLSearchParams(location.search).has("loading-preview");
+    if (preview) history.scrollRestoration = "manual";
+    let dismissed = false;
+    let timer;
+    const covered = new Map();
+    const restoreFocus = () => {
+        if (root.contains(document.activeElement)) {
+            document.getElementById("main-heading")?.focus({ preventScroll: true });
+        }
+    };
+    function dismiss() {
+        if (dismissed) return;
+        dismissed = true;
+        html.classList.remove("scene-loading");
+        for (const [element, wasInert] of covered) element.inert = wasInert;
+        covered.clear();
+        restoreFocus();
+        root.inert = true;
+        root.classList.add("is-leaving");
+        if (preview) tools.hidden = false;
+        setTimeout(() => { root.hidden = true; }, 420);
+    }
+    function finish() {
+        clearTimeout(timer);
+        root.classList.add("is-ready");
+        status.textContent = root.dataset.labelReady;
+        if (preview && !dismissed) button.querySelector("span").textContent = root.dataset.labelEnter;
+        else dismiss();
+    }
+    function fallback() {
+        clearTimeout(timer);
+        html.classList.add("nogl");
+        html.classList.remove("gl-on");
+        // Also covers a module download failure, before scroll navigation can initialize.
+        for (const panel of document.querySelectorAll(".hero, .panel, #all")) panel.inert = false;
+        dismiss();
+    }
+    function chooseStatic() {
+        fallback();
+        window.dispatchEvent(new Event("scene:static"));
+    }
+    function continueReading() {
+        if (root.classList.contains("is-ready")) dismiss();
+        else chooseStatic();
+    }
+    html.classList.add("scene-loading");
+    root.querySelector(".loading-preview-note").hidden = !preview;
+    button.addEventListener("click", continueReading);
+    root.addEventListener("keydown", event => {
+        if (event.key === "Escape") continueReading();
+        if (event.key === "Tab") { event.preventDefault(); button.focus(); }
+    });
+    window.addEventListener("scene:progress", event => {
+        if (dismissed) return;
+        const label = root.getAttribute(`data-label-${event.detail}`);
+        if (label) status.textContent = label;
+    });
+    window.addEventListener("scene:ready", finish, { once: true });
+    window.addEventListener("scene:fallback", fallback, { once: true });
+    window.addEventListener("scene:offscreen", () => { if (!preview) dismiss(); }, { once: true });
+    document.addEventListener("DOMContentLoaded", () => {
+        if (preview) window.scrollTo(0, 0);
+        // Deep links and scroll restoration should land on their requested content straight away.
+        if (!preview && (location.hash || window.scrollY > 0)) dismiss();
+        if (dismissed) return;
+        for (const child of document.body.children) {
+            if (child === root || child === tools || child.tagName === "SCRIPT") continue;
+            covered.set(child, child.inert);
+            child.inert = true;
+        }
+        if (document.activeElement === document.body) root.focus({ preventScroll: true });
+    }, { once: true });
+    // No artificial minimum duration. A stalled download has a bounded escape as well as the button.
+    // Background tabs suspend animation frames; give them their loading time when they become visible.
+    function armWatchdog() {
+        clearTimeout(timer);
+        if (document.hidden || root.classList.contains("is-ready") || html.classList.contains("nogl")) return;
+        timer = setTimeout(() => {
+            status.textContent = root.dataset.labelSlow;
+            if (!html.classList.contains("gl-on")) chooseStatic();
+            else dismiss();
+        }, 15000);
+    }
+    document.addEventListener("visibilitychange", armWatchdog);
+    armWatchdog();
+})();
+</script>

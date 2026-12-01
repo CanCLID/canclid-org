@@ -150,6 +150,7 @@ async function capture(browser, origin, locale) {
       if (document.documentElement.classList.contains('nogl')) throw new Error('WebGL is unavailable; an OG image must include the rendered scene.');
       return performance.getEntriesByName('scene:built').length > 0
         && document.documentElement.classList.contains('gl-on')
+        && document.querySelector('.scene-loader')?.hidden !== false
         && [...document.querySelectorAll('.lb')].some((label) => label.style.transform && Number(label.style.opacity) > 0);
     }, undefined, { timeout: 180_000 });
     await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(done)))));

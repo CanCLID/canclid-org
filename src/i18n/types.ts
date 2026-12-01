@@ -44,6 +44,22 @@ export interface PageMessages {
     contact: string;
     worldwide: string;
     memberCities: string;
+    loading: {
+        title: string;
+        initial: string;
+        renderer: string;
+        textures: string;
+        terrain: string;
+        landmarks: string;
+        built: string;
+        ready: string;
+        slow: string;
+        skip: string;
+        enter: string;
+        preview: string;
+        replay: string;
+        exitPreview: string;
+    };
     typing: { heading: string; play: string; pause: string; replay: string; steps: [string, string, string] };
     flatMapLabel: string;
     chapters: ChapterMessages[];

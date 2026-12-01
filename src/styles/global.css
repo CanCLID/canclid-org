@@ -35,6 +35,68 @@
     0 0 18px #f5f5f5;
 }
 
+/* A river line while the full scroll is built. Geometry is shared with the map, not a progress meter. */
+.scene-loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  min-height: 100svh;
+  padding: max(28px, env(safe-area-inset-top)) var(--pad) max(28px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--g);
+  transition: opacity 400ms ease-out, visibility 400ms;
+}
+html.js .scene-loader:not([hidden]) {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+html.scene-loading { overflow: hidden; }
+.scene-loader.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.scene-loader:focus { outline: none; }
+.loading-brand { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 20px; }
+.loading-scroll { align-self: center; justify-self: center; width: min(100%, 680px); padding: 40px 0; text-align: center; }
+.loading-scroll h2 { margin: 0; font-size: clamp(40px, 5.3vw, 68px); font-weight: 400; line-height: 1.25; letter-spacing: .12em; }
+.loading-river { display: block; width: 100%; height: auto; overflow: visible; margin: 36px auto 4px; }
+.loading-river path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.loading-river-bed { stroke: var(--blue); opacity: .2; }
+.loading-river-ink { stroke: var(--blue); stroke-dasharray: .22 .78; animation: river-loading 3.8s linear infinite; }
+.loading-river circle { fill: var(--red); }
+.loading-river text { fill: var(--mu); font-family: var(--serif); font-size: 17px; letter-spacing: .06em; }
+.loading-status { min-height: 1.6em; margin: 0; color: var(--mu); font-size: 17px; line-height: 1.6; }
+.loading-continue { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; margin-top: 24px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--ln); background: transparent; color: var(--ink); font: inherit; font-size: 16px; cursor: pointer; }
+.loading-continue svg { stroke: var(--red); stroke-width: 1.2; }
+.loading-continue:hover { color: var(--red); border-bottom-color: var(--red); }
+.loading-continue:focus-visible, .loading-preview-tools a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+.loading-preview-note { margin: 0; color: var(--mu); text-align: center; font-size: 13px; }
+.loading-preview-tools:not([hidden]) { position: fixed; z-index: 101; right: var(--pad); bottom: 18px; display: flex; gap: 20px; padding: 10px 16px; background: var(--g); border: 1px solid var(--ln); font-size: 14px; }
+.scene-loader.is-ready .loading-river-ink { animation: none; stroke-dasharray: none; }
+@keyframes river-loading { to { stroke-dashoffset: -1; } }
+html[lang="en"] .loading-scroll h2 { font-size: clamp(32px, 4.5vw, 58px); letter-spacing: 0; }
+html[lang="en"] .loading-river text { letter-spacing: 0; }
+@media (max-width: 600px) {
+  .loading-brand { font-size: 18px; }
+  .loading-brand svg { width: 34px; height: 34px; }
+  .loading-scroll { padding: 32px 0; }
+  .loading-river { width: calc(100% + 16px); max-width: none; margin: 32px -8px 26px; }
+  .loading-river text { font-size: 23px; }
+  .loading-status { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-loader { transition: none; }
+  .loading-river-ink { animation: none; stroke-dasharray: none; }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .scene-loader { padding-block: 18px; }
+  .loading-brand svg { width: 28px; height: 28px; }
+  .loading-scroll { padding-block: 12px; }
+  .loading-scroll h2, html[lang="en"] .loading-scroll h2 { font-size: 32px; }
+  .loading-river { width: 330px; margin-top: 12px; }
+  .loading-continue { margin-top: 8px; }
+}
+
 html {
   --scrollbar-thumb: var(--ink);
   --scrollbar-track: var(--g);

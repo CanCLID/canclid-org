@@ -30,7 +30,10 @@ import { createFreeCamera } from './scene/play';
 
 // Marks on the browser's own timeline where one stage of the start-up ends (DevTools: Performance, Timings; or
 // performance.getEntriesByType('mark')): what to read when the page is slow to start.
-const reached = (name: string) => performance.mark(`scene:${name}`);
+const reached = (name: string) => {
+  performance.mark(`scene:${name}`);
+  window.dispatchEvent(new CustomEvent('scene:progress', { detail: name }));
+};
 reached('script');
 
 const S = DATA.scenery;
@@ -63,22 +66,38 @@ const nav = createScrollNavigation({
 });
 initVoiceSamplePlayer();
 
+let startupFailed = false;
+let stopSceneFrame: (() => void) | null = null;
+function showSceneFallback(error?: unknown) {
+  if (startupFailed) return;
+  startupFailed = true;
+  stopSceneFrame?.();
+  if (error !== undefined) console.error('The map could not finish loading.', error);
+  document.documentElement.classList.remove('gl-on');
+  document.documentElement.classList.add('nogl');
+  nav.turnPages();
+  window.dispatchEvent(new Event('scene:fallback'));
+}
+window.addEventListener('scene:static', () => showSceneFallback());
+
 let renderer: THREE.WebGLRenderer | null = null;
-try {
-  renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: false,
-    powerPreference: 'high-performance',
-  });
-} catch {
-  renderer = null;
+// The reader may choose the static page while this module is still downloading.
+if (!document.documentElement.classList.contains('nogl')) {
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+    });
+  } catch {
+    renderer = null;
+  }
 }
 
 reached('renderer');
 if (!renderer) {
-  document.documentElement.classList.add('nogl');
-  nav.turnPages();
+  showSceneFallback();
   // Fallback IntersectionObserver scrollspy when CSS `scroll-target-group: auto` is unsupported
   if (!CSS.supports('scroll-target-group: auto') && 'IntersectionObserver' in window) {
     const sections = [stage, ...panels].filter(Boolean) as HTMLElement[];
@@ -100,7 +119,7 @@ if (!renderer) {
     for (const sec of sections) obs.observe(sec);
   }
 } else {
-  void startScene(renderer);
+  void startScene(renderer).catch(showSceneFallback);
 }
 
 // Building the scene is over a second of work on a desktop and four or five on a phone (measured 2026-11-30:
@@ -111,12 +130,15 @@ if (!renderer) {
 // (`gl-on`) before the first frame is due, or the page would show an empty canvas, which is black.
 // (A function declaration, not a constant: startScene() is called from the branch above, before a constant
 // written down here would exist.)
-function breathe(): Promise<void> {
+async function breathe(): Promise<void> {
+  if (startupFailed) throw new DOMException('Map loading cancelled.', 'AbortError');
   const yieldNow = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler?.yield;
-  return yieldNow ? yieldNow.call((globalThis as { scheduler?: unknown }).scheduler) : new Promise((done) => setTimeout(done, 0));
+  await (yieldNow ? yieldNow.call((globalThis as { scheduler?: unknown }).scheduler) : new Promise((done) => setTimeout(done, 0)));
+  if (startupFailed) throw new DOMException('Map loading cancelled.', 'AbortError');
 }
 
 async function startScene(gl: THREE.WebGLRenderer) {
+  if (startupFailed) return;
   gl.setClearColor(GROUND, 1);
   gl.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -271,6 +293,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
   }
   // The whole of it: the drawing buffer as well, which is allocated afresh.
   function size() {
+    if (startupFailed) return;
     const W = pin.clientWidth;
     const H = pin.clientHeight;
     sizedW = W;
@@ -318,6 +341,15 @@ async function startScene(gl: THREE.WebGLRenderer) {
   // Pause the WebGL loop completely when scrolled past `.pin` or when the browser tab is hidden.
   let onScreen = true;
   let rafId = 0;
+  let constructionReady = false;
+  let firstFrameReady = false;
+  let offscreenSignalled = false;
+  const signalOffscreen = () => {
+    if (constructionReady && !firstFrameReady && !offscreenSignalled && !startupFailed) {
+      offscreenSignalled = true;
+      window.dispatchEvent(new Event('scene:offscreen'));
+    }
+  };
 
   // A page opened to be photographed (?hold) stops drawing once it is left alone: no key, pointer, wheel,
   // scroll or resize has come its way for a few seconds (whether it has the keyboard does not matter: a
@@ -359,9 +391,9 @@ async function startScene(gl: THREE.WebGLRenderer) {
   // there took the frame's own script time off every gap, so that time, the camera and the frame-rate
   // readout all ran slow by that share (a quarter at 120 fps), and by all of it with the frame limit off.
   const scheduleFrame = (resume = false) => {
-    if (!rafId && onScreen && !document.hidden) {
+    if (constructionReady && !startupFailed && !rafId && onScreen && !document.hidden) {
       if (resume) last = performance.now();
-      rafId = requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(firstFrameSafely);
     }
   };
 
@@ -371,6 +403,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
       rafId = 0;
     }
   };
+  stopSceneFrame = stopFrame;
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(
@@ -383,6 +416,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
           nav.readScroll();
           if (!play.active) nav.turnPages();
           stopFrame();
+          signalOffscreen();
         }
       },
       { rootMargin: '180px 0px' },
@@ -408,9 +442,24 @@ async function startScene(gl: THREE.WebGLRenderer) {
     { passive: true },
   );
 
+  // The loading screen waits for a drawn frame, not just a constructed scene. If that first draw
+  // fails, reveal the ordinary map and page instead of leaving the visitor behind the loading screen.
+  function firstFrameSafely(now: number) {
+    if (firstFrameReady) {
+      frame(now);
+      return;
+    }
+    try {
+      frame(now);
+    } catch (error) {
+      stopFrame();
+      showSceneFallback(error);
+    }
+  }
+
   function frame(now: number) {
     rafId = 0;
-    if (!onScreen || document.hidden) return;
+    if (startupFailed || !onScreen || document.hidden) return;
     const resting =
       REST_GAP > 0 &&
       (held || !focused) &&
@@ -478,6 +527,10 @@ async function startScene(gl: THREE.WebGLRenderer) {
     }
     labelSys.setStretch(play.active ? -1 : nav.getStretch());
     labelSys.placeLabels(dt, view().getWide(), view().look);
+    if (!firstFrameReady) {
+      firstFrameReady = true;
+      window.dispatchEvent(new Event('scene:ready'));
+    }
     scheduleFrame();
   }
 
@@ -514,6 +567,9 @@ async function startScene(gl: THREE.WebGLRenderer) {
   const initP = nav.readScroll();
   scrollCam.aim(initP);
   scrollCam.snap();
+  if (startupFailed) return;
+  constructionReady = true;
   document.documentElement.classList.add('gl-on'); // the canvas, now that there is a frame to put on it
+  if (!onScreen) signalOffscreen();
   scheduleFrame(true);
 }
