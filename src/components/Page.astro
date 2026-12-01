@@ -14,52 +14,60 @@ import {
 } from "../data/projects";
 import { CITY, RIVER, PEAKS, CULTURE, CHAPTERS } from "../data/river";
 import {
-    SITE_URL,
     ORG_NAME_ZH,
     ORG_NAME_EN,
     ORG_SHORT,
     CONTACT_EMAIL,
-    PAGE_TITLE,
-    PAGE_DESC,
+    getPageMetadata,
     MEMBER_CITIES,
     CONTACT_LINKS,
     buildStructuredData,
 } from "../data/seo";
 
 import { yue } from "../i18n/yue";
+import { en } from "../i18n/en";
+import { getLocaleConfig, localeConfig, locales, type Locale } from "../i18n/locales";
+import { preservedContent } from "../i18n/preserved-content";
+import { englishName } from "../data/english-names";
 import type { PageMessages } from "../i18n/types";
 
-interface Props { locale?: "yue"; }
+interface Props { locale?: Locale; }
 const { locale = "yue" } = Astro.props;
-const t: PageMessages = { yue }[locale];
+const t: PageMessages = { yue, en }[locale];
+const config = getLocaleConfig(locale);
+const otherConfig = getLocaleConfig(locale === "en" ? "yue" : "en");
+const metadata = getPageMetadata(locale);
+const orgName = locale === "en" ? ORG_NAME_EN : ORG_NAME_ZH;
+const brandName = locale === "en" ? ORG_SHORT : ORG_NAME_ZH;
 const chapters = t.chapters.map((chapter) => ({
     ...chapter,
     works: panelWorks[chapter.cat],
 }));
 
-const structuredDataJson = JSON.stringify(buildStructuredData());
+const structuredDataJson = JSON.stringify(buildStructuredData(locale));
 const googleFontHref =
     "https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400&display=swap";
 ---
 
 <!doctype html>
-<html lang="yue-Hant">
+<html lang={config.lang}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESC} />
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
         <meta
             name="robots"
             content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         />
-        <meta name="author" content={`${ORG_NAME_ZH} (${ORG_SHORT})`} />
+        <meta name="author" content={`${orgName} (${ORG_SHORT})`} />
         <meta name="theme-color" content="#F5F5F5" />
 
-        <link rel="canonical" href={`${SITE_URL}/`} />
-        {/* No hreflang: it is for telling one language's version of a page from another's, and this page has one.
-            Google also reads only two-letter (ISO 639-1) language codes there, so `yue-Hant` was not a value it
-            knew. The page's language is the `lang` of <html>. */}
+        <link rel="canonical" href={metadata.canonical} />
+        {locales.map((language) => (
+            <link rel="alternate" hreflang={localeConfig[language].hrefLang} href={localeConfig[language].url} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={localeConfig.en.url} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
@@ -78,29 +86,30 @@ const googleFontHref =
 
         <!-- Open Graph & X / Social Discovery -->
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta property="og:url" content={metadata.canonical} />
         <meta
             property="og:site_name"
-            content={`${ORG_NAME_ZH}・${ORG_SHORT}`}
+            content={`${orgName}・${ORG_SHORT}`}
         />
-        <meta property="og:locale" content="zh_HK" />
-        <meta property="og:title" content={PAGE_TITLE} />
-        <meta property="og:description" content={PAGE_DESC} />
-        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:locale" content={metadata.ogLocale} />
+        <meta property="og:locale:alternate" content={otherConfig.ogLocale} />
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:image" content={metadata.ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta
             property="og:image:alt"
-            content={`${ORG_NAME_ZH}（${ORG_SHORT}）— 西江與嶺南水墨長卷：粵拼詞庫字表、輸入法、AI 語料、語音數據集`}
+            content={metadata.ogImageAlt}
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@Can_CLID" />
-        <meta name="twitter:title" content={PAGE_TITLE} />
-        <meta name="twitter:description" content={PAGE_DESC} />
-        <meta name="twitter:image" content={`${SITE_URL}/og.png`} />
+        <meta name="twitter:title" content={metadata.title} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={metadata.ogImage} />
         <meta
             name="twitter:image:alt"
-            content={`${ORG_NAME_ZH}（${ORG_SHORT}）— 現代粵語技術標準基礎設施建設團隊`}
+            content={metadata.twitterImageAlt}
         />
 
         <!-- Critical Font Preload & Non-Render-Blocking CJK Fallback -->
@@ -149,10 +158,10 @@ const googleFontHref =
         </a>
 
         <header class="hd">
-            <a class="brand" href="#top" aria-label={`${ORG_NAME_ZH} ${t.home}`}>
+            <a class="brand" href="#top" aria-label={`${orgName} ${t.home}`}>
                 <Logo size={36} />
                 <span class="brand-txt">
-                    <span class="bn">{ORG_NAME_ZH}</span>
+                    <span class="bn">{brandName}</span>
                     <span class="be" lang="en">
                         {ORG_NAME_EN}
                     </span>
@@ -169,7 +178,7 @@ const googleFontHref =
                 </a>
                 {chapters.map((ch, i) => (
                     <a class="mark" href={`#ch${i}`} data-idx={i}>
-                        {ch.zh}
+                        {ch.nav}
                     </a>
                 ))}
                 <span class="prog-bar" aria-hidden="true">
@@ -177,8 +186,17 @@ const googleFontHref =
                 </span>
             </nav>
             <nav class="ext-nav" aria-label={t.externalNav} lang="en">
-                <a href="#all" lang="yue-Hant">
+                <a href="#all" lang={config.lang}>
                     {t.projects}
+                </a>
+                <a
+                    class="lang-switch"
+                    href={otherConfig.path}
+                    hreflang={otherConfig.hrefLang}
+                    lang={config.lang}
+                    aria-label={t.switchLanguage}
+                >
+                    <span lang={otherConfig.lang}>{locale === "en" ? "粵" : "EN"}</span>
                 </a>
                 <a
                     class="ic-link"
@@ -206,7 +224,7 @@ const googleFontHref =
                 <div class="pin">
                     <canvas class="gl" aria-hidden="true"></canvas>
                     <div class="flat">
-                        <FlatMap />
+                        <FlatMap locale={locale} />
                     </div>
                     <p class="visually-hidden">
                         {t.mapDescription}
@@ -222,7 +240,7 @@ const googleFontHref =
                                 <span class="lj" lang="yue-Latn">
                                     <Jyutping text={c.n} />
                                 </span>
-                                <span class="ln">{c.n}</span>
+                                <span class="ln">{locale === "en" ? c.en : c.n}</span>
                             </span>
                         ))}
                         {RIVER.map((r) => (
@@ -230,7 +248,7 @@ const googleFontHref =
                                 <span class="lj" lang="yue-Latn">
                                     <Jyutping text={r.n} />
                                 </span>
-                                <span class="ln">{r.n}</span>
+                                <span class="ln">{locale === "en" ? r.en : r.n}</span>
                             </span>
                         ))}
                         {PEAKS.map((p) => (
@@ -241,7 +259,7 @@ const googleFontHref =
                                 <span class="lj" lang="yue-Latn">
                                     <Jyutping text={p.n} />
                                 </span>
-                                <span class="ln">{p.n}</span>
+                                <span class="ln">{locale === "en" ? p.en : p.n}</span>
                             </span>
                         ))}
                         {CULTURE.map((c) => (
@@ -249,7 +267,7 @@ const googleFontHref =
                                 <span class="lj" lang="yue-Latn">
                                     <Jyutping text={c.n} />
                                 </span>
-                                <span class="ln">{c.n}</span>
+                                <span class="ln">{locale === "en" ? c.en : c.n}</span>
                             </span>
                         ))}
                     </div>
@@ -270,7 +288,7 @@ const googleFontHref =
                             <span class="t3">{t.headlineEnd}</span>
                         </h1>
                         <p class="org">
-                            {ORG_NAME_ZH}
+                            {orgName}
                             <span lang="en">{ORG_SHORT}</span>
                         </p>
                         <p class="lede">
@@ -294,7 +312,7 @@ const googleFontHref =
                             >
                                 <div class="panel-main">
                                     <div class="ph-row">
-                                        <span class="seal" aria-hidden="true">
+                                        <span class="seal" aria-hidden="true" lang={locale === "en" ? "yue-Hant" : undefined}>
                                             {ch.seal}
                                         </span>
                                         <div>
@@ -305,7 +323,7 @@ const googleFontHref =
                                                     lang="yue-Latn"
                                                     aria-hidden="true"
                                                 >
-                                                    <Jyutping text={ch.zh} />
+                                                    <Jyutping text={yue.chapters[i].zh} />
                                                 </span>
                                             </h2>
                                             <p class="reach">{ch.reach}</p>
@@ -370,10 +388,10 @@ const googleFontHref =
 
                                     {ch.cat === "語音數據集" && (
                                         <div class="zg-sample">
-                                            <p class="zg-quote" id="zg-quote">
-                                                <span>當今天下嘅英雄，</span>
+                                            <p class="zg-quote" id="zg-quote" lang={locale === "en" ? "yue-Hant" : undefined}>
+                                                <span>{preservedContent.audioQuote.parts[0]}</span>
                                                 <span>
-                                                    就係使君你，同我喇。
+                                                    {preservedContent.audioQuote.parts[1]}
                                                 </span>
                                             </p>
                                             <p
@@ -381,8 +399,9 @@ const googleFontHref =
                                                 lang="yue-Latn"
                                                 aria-hidden="true"
                                             >
-                                                <Jyutping text="當今天下嘅英雄，就係使君你，同我喇。" />
+                                                <Jyutping text={preservedContent.audioQuote.text} />
                                             </p>
+                                            {locale === "en" && <p class="zg-gloss" id="zg-gloss">{t.audioGloss}</p>}
                                             <audio
                                                 id="zg-audio"
                                                 class="zg-audio"
@@ -390,7 +409,7 @@ const googleFontHref =
                                                 {...{ loading: "lazy" }}
                                                 preload="none"
                                                 src="/audio/saamgwokjinji-029-201.mp3"
-                                                aria-describedby="zg-quote"
+                                                aria-describedby={locale === "en" ? "zg-quote zg-gloss" : "zg-quote"}
                                             />
                                             <div
                                                 class="zg-ui"
@@ -402,8 +421,10 @@ const googleFontHref =
                                                     class="zg-btn"
                                                     id="zg-btn"
                                                     data-playing="false"
+                                                    data-label-play={t.audioPlay}
+                                                    data-label-pause={t.audioPause}
                                                     aria-label={t.audioPlay}
-                                                    aria-describedby="zg-quote"
+                                                    aria-describedby={locale === "en" ? "zg-quote zg-gloss" : "zg-quote"}
                                                 >
                                                     <svg
                                                         class="zg-ic zg-ic-play"
@@ -450,7 +471,7 @@ const googleFontHref =
                                     {ch.works.length > 0 && (
                                         <ul class="wl" role="list">
                                             {ch.works.map((n) => (
-                                                <Work project={byName(n)} />
+                                                <Work project={byName(n)} locale={locale} />
                                             ))}
                                         </ul>
                                     )}
@@ -458,7 +479,7 @@ const googleFontHref =
 
                                 {ch.cat === "輸入法" && (
                                     <div class="ime-aside">
-                                        <JyutpingTypingDemo />
+                                        <JyutpingTypingDemo locale={locale} />
                                     </div>
                                 )}
                             </article>
@@ -501,13 +522,13 @@ const googleFontHref =
                                     data-stop={i}
                                     style={`--i:${i}`}
                                 >
-                                    <span class="seal" aria-hidden="true">
+                                    <span class="seal" aria-hidden="true" lang={locale === "en" ? "yue-Hant" : undefined}>
                                         {ch.seal}
                                     </span>
                                     {/* the name is set upright, a Latin part without the space after it: the label says it as it is written */}
                                     <h3 aria-label={ch.zh}>
                                         <span class="st-n">
-                                            {ch.zh
+                                            {locale === "en" ? ch.zh : ch.zh
                                                 .split(/([A-Za-z]+)\s*/)
                                                 .filter(Boolean)
                                                 .map((part) =>
@@ -528,12 +549,12 @@ const googleFontHref =
                                             lang="yue-Latn"
                                             aria-hidden="true"
                                         >
-                                            <Jyutping text={ch.zh} />
+                                            <Jyutping text={yue.chapters[i].zh} />
                                         </span>
                                     </h3>
                                     <ul class="wl" role="list">
                                         {ch.works.map((n) => (
-                                            <Work project={byName(n)} single />
+                                            <Work project={byName(n)} single locale={locale} />
                                         ))}
                                     </ul>
                                 </li>
@@ -557,7 +578,7 @@ const googleFontHref =
                                 rel="noopener"
                             >
                                 Hugging Face
-                            </a>{" "}
+                            </a>{locale === "en" ? "" : " "}
                             {t.moreEnd}
                         </p>
                     </div>
@@ -585,7 +606,7 @@ const googleFontHref =
                 <ul class="mem" role="list" aria-label={t.memberCities}>
                     {MEMBER_CITIES.map((c) => (
                         <li>
-                            {c}
+                            {locale === "en" ? englishName(c) : c}
                             <span lang="yue-Latn" aria-hidden="true">
                                 <Jyutping text={c} />
                             </span>
@@ -607,7 +628,7 @@ const googleFontHref =
         <footer class="ft">
             <Logo size={40} />
             <div>
-                <p>{ORG_NAME_ZH}</p>
+                <p>{brandName}</p>
                 <p class="en" lang="en">
                     {ORG_NAME_EN}
                 </p>

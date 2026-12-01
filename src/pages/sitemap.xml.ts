@@ -1,13 +1,10 @@
 import type { APIRoute } from 'astro';
 import { execSync } from 'node:child_process';
-import { SITE_URL } from '../data/seo';
+import { getLocaleConfig, locales } from '../i18n/locales';
 
-// The sitemap lists what should stand in search results, which is the one page. llms.txt and llms-full.txt
-// were listed too: they are for programs that ask for them by name (the page links them in its head), and as
-// search results they would only stand beside the page they summarise.
-// <lastmod> is the day of the last commit, which is the last time anything on the page can have changed;
-// Google uses it only where it is accurate, so where there is no git history to ask it is left out, not
-// guessed. <priority> and <changefreq> are not written: Google ignores both.
+// Only the two human-readable pages belong in search results. The llms endpoints remain out of the
+// sitemap and retain their noindex response headers. HTML and XML use the same locale/URL mapping.
+// Do not invent lastmod when the build does not have Git history.
 function lastChange(): string | null {
   try {
     const day = execSync('git log -1 --format=%cs', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
@@ -19,11 +16,20 @@ function lastChange(): string | null {
 
 export const GET: APIRoute = () => {
   const day = lastChange();
+  const versions = locales.map(getLocaleConfig);
+  const alternates = [
+    ...versions.map(({ hrefLang, url }) => ({ hrefLang, url })),
+    { hrefLang: 'x-default', url: getLocaleConfig('en').url },
+  ].map(({ hrefLang, url }) =>
+    `    <xhtml:link rel="alternate" hreflang="${hrefLang}" href="${url}" />`,
+  ).join('\n');
+  const entries = versions.map(({ url }) => `  <url>
+    <loc>${url}</loc>${day ? `\n    <lastmod>${day}</lastmod>` : ''}
+${alternates}
+  </url>`).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}/</loc>${day ? `\n    <lastmod>${day}</lastmod>` : ''}
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries}
 </urlset>
 `;
 

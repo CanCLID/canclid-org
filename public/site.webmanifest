@@ -4,6 +4,8 @@
   "description": "現代粵語技術標準基礎設施建設團隊：粵拼詞庫字表、輸入法、AI 語料、語音數據集，全部開源。",
   "lang": "yue-Hant",
   "start_url": "/",
+  "id": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F5F5F5",
   "theme_color": "#F5F5F5",

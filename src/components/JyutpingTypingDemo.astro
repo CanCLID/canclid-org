@@ -2,6 +2,10 @@
 // Lingnan Syun-paper & Cinnabar Red Jyutping IME Typing Demo for Chapter 2 ("輸入法"),
 // mirroring the live keystroke-to-candidate experience from https://jyutping.org/.
 import { DEMO_FRAMES } from '../scripts/scene/jyutping-typing';
+import { yue } from '../i18n/yue';
+import { en } from '../i18n/en';
+const { locale = 'yue' } = Astro.props as { locale?: 'yue' | 'en' };
+const copy = (locale === 'en' ? en : yue).typing;
 
 const initialCandidates = [
   { num: 1, word: '半個鐘就學得識', reading: 'bun3 go3 zung1 zau6 hok6 dak1 sik1' },
@@ -11,7 +15,7 @@ const initialCandidates = [
   { num: 5, word: '甭', reading: 'bung2' },
 ];
 
-const steps = ['粵語拼音', '好易學', '半個鐘就學得識'] as const;
+const steps = copy.steps;
 
 // Collect every distinct character used across all dynamic candidate frames so `npm run font`
 // (`scripts/subset-font.mjs`) automatically subsets them into `/fonts/km-page.woff2`.
@@ -48,16 +52,16 @@ function splitReading(reading: string) {
         <rect x="1" y="1" width="18" height="12" rx="1.2" />
         <path d="M4 4.4h1.6M7.2 4.4h1.6M10.4 4.4H12M13.6 4.4H16M4 7.3h2.2M7.8 7.3h1.6M11 7.3h1.6M14.2 7.3H16M6.2 10.2h7.6" />
       </svg>
-      <span>粵拼打字就咁簡單</span>
+      <span>{copy.heading}</span>
     </span>
     <div class="jt-ctrls">
       <button
         type="button"
         class="jt-ctrl-btn"
         data-typing-toggle
-        data-label-play="繼續示範"
-        data-label-pause="暫停示範"
-        aria-label="繼續示範"
+        data-label-play={copy.play}
+        data-label-pause={copy.pause}
+        aria-label={copy.play}
       >
         <svg data-icon-play viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true">
           <path d="M4.2 2.6v10.8L13.4 8 4.2 2.6Z" />
@@ -70,7 +74,7 @@ function splitReading(reading: string) {
         type="button"
         class="jt-ctrl-btn"
         data-typing-replay
-        aria-label="重播打字示範"
+        aria-label={copy.replay}
       >
         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2.8 8a5.2 5.2 0 1 0 1.4-3.6L2.6 6" />
@@ -80,7 +84,7 @@ function splitReading(reading: string) {
     </div>
   </div>
 
-  <div class="jt-stage">
+  <div class="jt-stage" lang={locale === 'en' ? 'yue-Hant' : undefined}>
     <div class="jt-row" data-typing-row1>
       <span data-typing-line1>粵語拼音好易學</span>
     </div>
@@ -99,7 +103,7 @@ function splitReading(reading: string) {
         <li data-candidate-row class={idx === 0 ? 'jt-cand-item is-top' : 'jt-cand-item'}>
           <span class="jt-cand-left">
             <span class="jt-cand-num" lang="en">{item.num}.</span>
-            <span class="jt-cand-word" data-candidate-word>{item.word}</span>
+            <span class="jt-cand-word" data-candidate-word lang={locale === 'en' ? 'yue-Hant' : undefined}>{item.word}</span>
           </span>
           <span class="jt-cand-reading" data-candidate-reading lang="yue-Latn" aria-hidden="true">
             {splitReading(item.reading).map((s, sIdx) => (
@@ -130,5 +134,5 @@ function splitReading(reading: string) {
     <kbd class="jt-kbd" data-typing-keycap data-commit="false" lang="en">k</kbd>
   </div>
 
-  <span hidden aria-hidden="true">{allDemoGlyphs}</span>
+  <span hidden aria-hidden="true" data-typing-glyphs>{allDemoGlyphs}</span>
 </jyutping-typing-demo>

@@ -257,6 +257,11 @@ export function initVoiceSamplePlayer() {
   const timeEl = document.getElementById('zg-time');
   if (!audio || !ui || !btn || !seek || !timeEl) return;
 
+  const playLabel = btn.dataset.labelPlay;
+  const pauseLabel = btn.dataset.labelPause;
+  // Without localized controls, keep the native audio player usable. Build-time validation requires both.
+  if (!playLabel?.trim() || !pauseLabel?.trim()) return;
+
   // Upgrade from progressive-enhancement `<audio controls loading="lazy">` to hairline UI:
   // remove `loading="lazy"` before hiding native controls so offscreen/hidden <audio> can still load on demand.
   audio.removeAttribute('loading');
@@ -329,7 +334,7 @@ export function initVoiceSamplePlayer() {
 
   const setPlayingState = (playing: boolean) => {
     btn.dataset.playing = playing ? 'true' : 'false';
-    btn.setAttribute('aria-label', playing ? '暫停原聲樣本' : '播放原聲樣本');
+    btn.setAttribute('aria-label', playing ? pauseLabel : playLabel);
     if (playing && !raf) raf = requestAnimationFrame(tick);
     if (!playing && raf) {
       cancelAnimationFrame(raf);

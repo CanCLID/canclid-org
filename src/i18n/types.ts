@@ -3,6 +3,7 @@ import type { Category } from "../data/projects";
 export interface ChapterMessages {
     cat: Category;
     zh: string;
+    nav: string;
     seal: string;
     reach: string;
     say: string;
@@ -13,6 +14,7 @@ export interface ChapterMessages {
 export interface PageMessages {
     skip: string;
     home: string;
+    switchLanguage: string;
     chapterNav: string;
     overview: string;
     externalNav: string;
@@ -31,6 +33,7 @@ export interface PageMessages {
     audioPlay: string;
     audioPause: string;
     audioProgress: string;
+    audioGloss: string;
     playKeys: string;
     playGo: string;
     playBack: string;
