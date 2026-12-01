@@ -310,8 +310,18 @@ b {
   position: sticky;
   top: 0;
   z-index: 1;
+  /* As tall as the window is at this moment (dvh), not as tall as it is at its smallest (svh). On a phone the
+     browser's own bars slide away as the page is scrolled and the window grows by their height; at 100svh the
+     pin stayed the size it had with the bars showing, and a band of bare page was left under the chapter's
+     sheet (the user's screenshot, 2026-12-01). On a desktop the three units are the same length. The scene
+     follows the pin's size, not the window's (scene.ts).
+     The margin takes back what the pin has grown by, so that in the flow of the page it is always 100svh:
+     the page is as long with the bars away as with them showing, and what is being read further down (the
+     index, contact) does not jump by the height of a toolbar when the bars come and go. */
   height: 100vh;
   height: 100svh;
+  height: 100dvh;
+  margin-bottom: calc(100svh - 100dvh);
   overflow: hidden;
   background: var(--g);
 }

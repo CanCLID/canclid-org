@@ -22,7 +22,7 @@ export const en = {
     headlineFirst: "Modern Cantonese",
     headlineSecond: "Technology Standards",
     headlineEnd: "and the infrastructure behind them",
-    lede: "We build infrastructure for modern Cantonese: Jyutping character and word lists, electronic dictionaries, input methods, NLP tools, AI corpora, and written and spoken Cantonese datasets.",
+    lede: "We build infrastructure for modern Cantonese: Jyutping lexicons, online dictionaries, input methods, NLP tools, AI corpora, speech datasets, and so forth.",
     scroll: "Scroll down",
     expand: "Expand",
     collapse: "Collapse",

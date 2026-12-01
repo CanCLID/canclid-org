@@ -255,17 +255,30 @@ async function startScene(gl: THREE.WebGLRenderer) {
   const view = () => (play.active ? play : scrollCam);
 
   let curDpr = 1;
-  function size() {
-    const W = pin.clientWidth;
-    const H = pin.clientHeight;
-    curDpr = governor.fit(W, H, window.devicePixelRatio || 1);
-    gl.setPixelRatio(curDpr);
-    gl.setSize(W, H, false);
-    resizeWash(gl, curDpr);
+  let sizedW = 0; // what the drawing buffer was last sized for
+  let sizedH = 0;
+  let viewW = 0; // what the camera and the names were last fitted to
+  let viewH = 0;
+  // The cheap half of fitting the scene to its box: the camera's shape and where the names go.
+  function fitView(W: number, H: number) {
+    viewW = W;
+    viewH = H;
     kapokFallScale.value = H * 0.5 * curDpr * 0.064 * fat * view().getLensMul();
     scrollCam.setViewport(W, H);
     play.setViewport(W, H);
     labelSys.setLabelViewport(W, H);
+  }
+  // The whole of it: the drawing buffer as well, which is allocated afresh.
+  function size() {
+    const W = pin.clientWidth;
+    const H = pin.clientHeight;
+    sizedW = W;
+    sizedH = H;
+    curDpr = governor.fit(W, H, window.devicePixelRatio || 1);
+    gl.setPixelRatio(curDpr);
+    gl.setSize(W, H, false);
+    resizeWash(gl, curDpr);
+    fitView(W, H);
   }
 
   function updateScenery(dt: number, time: number) {
@@ -471,6 +484,29 @@ async function startScene(gl: THREE.WebGLRenderer) {
     size();
     if (!rafId && onScreen && !document.hidden) scheduleFrame(true);
   });
+  // The pin is 100dvh tall (global.css), and on a phone that changes while the page scrolls, as the
+  // browser's bars slide away or back, with no resize of the window to announce it in every browser. So
+  // the scene follows the pin itself. The camera and the names are refitted at once: the picture is then
+  // drawn in its right proportions into the buffer it has, which the page stretches by a few percent.
+  // The buffer is allocated afresh only when the size has stood still for a moment, not on every step of
+  // the slide.
+  let refitTimer = 0;
+  new ResizeObserver(() => {
+    const W = pin.clientWidth;
+    const H = pin.clientHeight;
+    if (!W || !H) return;
+    if (W !== viewW || H !== viewH) {
+      fitView(W, H);
+      if (!rafId && onScreen && !document.hidden) scheduleFrame(true);
+    }
+    window.clearTimeout(refitTimer);
+    if (W === sizedW && H === sizedH) return;
+    refitTimer = window.setTimeout(() => {
+      if (pin.clientWidth === sizedW && pin.clientHeight === sizedH) return;
+      size();
+      if (!rafId && onScreen && !document.hidden) scheduleFrame(true);
+    }, 120);
+  }).observe(pin);
   reached('built');
   await breathe();
   size();

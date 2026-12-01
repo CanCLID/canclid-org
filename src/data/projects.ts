@@ -127,7 +127,7 @@ export const projects: Project[] = [
   },
   {
     cat: "輸入法",
-    word: "輸入法下載主頁",
+    word: "下載",
     name: "jyutping.net",
     en: {
       displayName: "jyutping.net",
@@ -174,7 +174,7 @@ export const projects: Project[] = [
   // 3. AI 工具
   {
     cat: "AI 工具",
-    word: "粵文分類篩選器",
+    word: "粵文",
     name: "canto-filter",
     en: {
       displayName: "canto-filter",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
   },
   {
     cat: "AI 工具",
-    word: "機械翻譯",
+    word: "翻譯",
     name: "Google 翻譯",
     en: {
       displayName: "Google Translate",
@@ -257,7 +257,7 @@ export const projects: Project[] = [
   {
     cat: "語音數據集",
     word: "語音識別",
-    name: "Common Voice 粵語數據集",
+    name: "Common Voice 粵語",
     en: {
       displayName: "Common Voice Cantonese Dataset",
       word: "Recognition",
@@ -285,7 +285,7 @@ export const panelWorks: Record<Category, string[]> = {
   粵拼: ["jyutping.org", "inject-jyutping", "ToJyutping"],
   輸入法: ["rime-cantonese", "jyutping.net"],
   "AI 工具": ["canto-filter", "Google 翻譯"],
-  語音數據集: ["張悦楷講古語音數據集", "Common Voice 粵語數據集"],
+  語音數據集: ["張悦楷講古語音數據集", "Common Voice 粵語"],
 };
 export const shown: Project[] = categories.flatMap((cat) =>
   panelWorks[cat].map(byName),
