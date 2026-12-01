@@ -2,6 +2,10 @@
 
 Home page of CanCLID (粵語計算語言學基礎建設組, Cantonese Computational Linguistics Infrastructure Development Workgroup), in Cantonese at `/` and English at `/en/`. Both versions share one page component: a pinned three.js scene of the West River (西江) that the scroll drives from 南寧 to the sea, with a panel of projects per chapter, then a one-screen index of the projects on those panels, and contact. The reader chooses the language; never redirect by IP or `Accept-Language`.
 
+## Git workflow
+
+Commit completed changes to `main` and push directly. Do not create pull requests unless the user explicitly requests one. Run the relevant checks before pushing and preserve unrelated working-tree changes.
+
 ## Commands
 
 - `npm run dev` / `npm run build` / `npm run preview`
