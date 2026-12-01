@@ -1,5 +1,16 @@
 [
   {
+    "n": "百色",
+    "summary": "採用原刊直接對應百色嘅 Pak-shik，保留連字符；同條另列 Poseh。",
+    "evidence": "已目視 1917 年 The China Mission Year Book 印刷 p.180，邊題「Poseh or Pak-shik」，正文「Poseh (百色)」並指右江、南寧上游城鎮；章首 p.174 及序言 p.iv 亦已核。",
+    "years": "1917",
+    "cautions": [
+      "原刊冇標明每種拼法嘅方言；選 Pak-shik 為較合粵音係本案判斷",
+      "條目內 1914 係傳教工作開始年，唔係出版年",
+      "所指係城鎮；現代地圖點按 GeoNames 城市駐地坐標取近似值，唔等同現代全市轄境或歷史城界"
+    ]
+  },
+  {
     "n": "崇左",
     "summary": "Sungzo 係按現名生成嘅粵拼後備；未將舊崇善縣名 Tsungshan 搬作崇左名。",
     "evidence": "已核程式輸出；有界檢索只搵到 1966 年 Tsungtso 報章例，未確立 1958 年前同名原證。",

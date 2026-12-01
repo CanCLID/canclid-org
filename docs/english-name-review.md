@@ -1,21 +1,22 @@
 # 英文譯名審閱表
 
-全部 147 項：歷史來源 102 項、現代官方／通用名稱 20 項、粵拼生成後備 24 項、維護者指定寫法 1 項。
+全部 148 項：歷史來源 103 項、現代官方／通用名稱 20 項、粵拼生成後備 24 項、維護者指定寫法 1 項。
 
 「歷史來源」沿用現有研究分類，唔等於每項都已目視原刊，亦唔等於全部係粵音。年份係本次找到嘅見證／版本，唔係最早出現年份；1958 年後嘅見證另作註明。證據層級、地點承接及未核實候選逐項列出。現代名稱同生成後備唔當成歷史譯名。「維護者指定寫法」係維護者審閱後採用嘅選擇，唔代表已有歷史見證，亦唔係自動生成嘅粵拼。
 
 南寧已補入 1900 年原刊 Nanning、1904 年郵政索引 Nanning-fu，同較後見證。早於《漢語拼音方案》只證明舊時已有呢個拼寫，唔證明佢係粵音譯名。
 
-[互動審閱表](english-name-review.html)可篩選類型、類別、把握程度，同搜尋所有已記錄異寫；可逐項填寫審閱結果、意見，再匯出全部 147 項 JSON。若瀏覽器冇開始下載，可展開唯讀 JSON 全選複製。審閱只儲存喺本機瀏覽器，唔會修改網站或研究來源。每項審閱綁定研究及摘要版本；資料變更或舊記錄冇版本指紋時，結果會重設為未審，舊意見及舊結果保留，匯出亦會標明待重新審閱。
+[互動審閱表](english-name-review.html)可篩選類型、類別、把握程度，同搜尋所有已記錄異寫；可逐項填寫審閱結果、意見，再匯出全部 148 項 JSON。若瀏覽器冇開始下載，可展開唯讀 JSON 全選複製。審閱只儲存喺本機瀏覽器，唔會修改網站或研究來源。每項審閱綁定研究及摘要版本；資料變更或舊記錄冇版本指紋時，結果會重設為未審，舊意見及舊結果保留，匯出亦會標明待重新審閱。
 
 下表保留全部已記錄異寫。完整原文、指涉範圍、採用規則及備註見[完整證據表](english-names.md)，原始搜尋記錄見 [name-research](name-research/)；HTML 每行亦保留完整原始 JSON。年份唔係「最早見於」年份；把握沿用原研究判斷。
 
-## 歷史來源（102 項）
+## 歷史來源（103 項）
 
-### 西部城鎮（27 項）
+### 西部城鎮（28 項）
 
 | 中文名 | 採用寫法 | 來源年份 | 證據與審閱重點 | 原始來源 |
 |---|---|---|---|---|
+| 百色 | Pak-shik<br>把握：高<br>其他寫法：Poseh (historical alternative printed alongside Pak-shik in the same entry) | 1917 | 採用原刊直接對應百色嘅 Pak-shik，保留連字符；同條另列 Poseh。<br>已目視 1917 年 The China Mission Year Book 印刷 p.180，邊題「Poseh or Pak-shik」，正文「Poseh (百色)」並指右江、南寧上游城鎮；章首 p.174 及序言 p.iv 亦已核。<br>審閱重點：原刊冇標明每種拼法嘅方言；選 Pak-shik 為較合粵音係本案判斷；條目內 1914 係傳教工作開始年，唔係出版年；所指係城鎮；現代地圖點按 GeoNames 城市駐地坐標取近似值，唔等同現代全市轄境或歷史城界 | [R. A. Jaffray, “Kwangsi”, in E. C. Lobenstine (ed.), The China Mission Year Book, 1917, Christian Literature Society for China](<https://www.jcyxysg.sdu.edu.cn/ziliao/1-1/China_Mission_Year_Book/1917.pdf#page=198>)<br>Printed page 180, PDF page 198, upper entry. Chapter title and author: printed page 174 / PDF page 192; preface dated 23 July 1917: printed page iv / PDF page 6.<br>原樣：Poseh or Pak-shik; body text: Poseh (百色) |
 | 南寧 | Nanning<br>把握：高 | 1900、1904、1917；另有 1916 年度郵政報告（刊年未另核） | 保留歷史原刊已有嘅 Nanning，用作南寧城區名；字母同現代漢語拼音相同。<br>既有記錄核過 1917 年名錄 p.89 同 1916 年度郵政報告 p.30 掃描；本對話再核 1900 年 Engineering News p.4 嘅 Nanning、1904 年郵政索引 p.94 嘅 Nanning-fu。<br>審閱重點：早於漢語拼音唔等於以粵音為本；名錄條末 1898 係傳教站開設年，唔係出版年；原證指城區／府城，唔等同今日全部市域 | [Engineering News and American Railway Journal, 5 July 1900, volume XLIV, no. 1](<https://upload.wikimedia.org/wikipedia/commons/4/49/Engineering_News-Record_and_American_Railway_Journal_1900-07-05-_Vol_44_Iss_1_%28IA_sim_enr_1900-07-05_44_1%29.pdf#page=4>)<br>Printed page 4, PDF page 4, lower right column: two occurrences of the exact unhyphenated Nanning in the railway discussion, including a connection with Pa Khoi.<br>原樣：Nanning<br><br>[Imperial Maritime Customs, Index to the Postal Working Map (first issue April 1903; Shanghai printing 1904)](<https://upload.wikimedia.org/wikipedia/commons/d/d8/Index_to_the_postal_working_map_%28IA_indextopostalwor00chin%29.pdf#page=108>)<br>Printed page 94, PDF page 108, last row; publication title page is PDF page 7.<br>原樣：Nanning-fu — 南寧府 — Kuangsi — Wuchow<br><br>[Directory of Protestant Missions in China, 1917](<https://divinity-adhoc.library.yale.edu/directories/new/1917_directory.pdf#page=114>)<br>Printed page 89, PDF page 114, left column near bottom.<br>原樣：南寧府 Nanning, Si. 1898. |
 | 欽州 | Yamchow<br>把握：中<br>其他寫法：Yamhsien (the 1940 primary entry for 欽縣)；Yamchowshing (candidate from a customs-report electronic transcription, not independently scan-verified) | 1940；另有 1916 年度郵政報告（刊年未另核） | 用有原刊依據嘅 Yamchow；1940 年名簿將佢同欽縣 Yamhsien 互相轉引。<br>1940 年封面及 p.140 原刊條目已目視；1916 年度郵政報告 p.30 嘅 Yamchow 亦已目視。<br>審閱重點：中等把握：城市指涉成立，但未定位舊電報局建築；Yamchowshing 只見電子轉錄候選，未獨立核掃描 | [交通部《電報局名簿》 / Ministry of Communications, List of Telegraph Offices, May 1940](<https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=151>)<br>Printed page 140, PDF page 151, left column; corroborated in 1916 Post Office report printed page 30, Kwangtung District item 8<br>原樣：Yamchow (See Yam-hsien); Yamhsien (Yamchow) 欽縣 |
 | 北海 | Pakhoi<br>把握：高<br>其他寫法：Peihai (1911 Encyclopaedia Britannica electronic transcription alternative) | 1940；另有 1916 年度郵政報告（刊年未另核）、1911 年百科電子轉錄 | 用直接對應北海嘅粵音歷史港名 Pakhoi。<br>1940 年名簿 p.120 同 1916 年度郵政報告 p.30 原刊均已目視；Peihai 電子轉錄只作補充。<br>審閱重點：所指係港埠／城區，唔係歷代行政界線完全相同 | [交通部《電報局名簿》 / Ministry of Communications, List of Telegraph Offices, May 1940](<https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=131>)<br>Printed page 120, PDF page 131, left column Pakhoi entry; also 1916 Post Office report printed page 30, Kwangtung District item 2<br>原樣：Pakhoi 北海 9 |
@@ -240,4 +241,4 @@
 |---|---|---|---|---|
 | 茂名 | Moming<br>把握：中<br>其他寫法：Mowming 茂名（高州） (1940 telegraph directory p.38; historical county seat, different location)；Mauming（原先程式生成後備：mau6 ming4 去聲調並連寫；2026-11-30 已核輸出；唔係歷史原證） | Moming：用戶選名，未有已核歷史刊年；另存 1940、1945 年 Mowming 原證及 2026-11-30 嘅 Mauming 生成紀錄 | 按用戶審核決定採 Moming；列為指定顯示名，未聲稱係原刊舊拼法或生成粵拼。<br>既有研究未核得 Moming 字形嘅歷史原證。已核嘅 1940 年名簿及 1945 年索引作 Mowming，指舊縣城高州；Mauming 則係原先已核嘅程式生成後備。1959 年建市沿革讀自市長署名文章嘅官方協會轉載。<br>審閱重點：中等把握：用戶批准選名唔等於證明 Moming 有歷史原證；現代茂名同舊茂名縣城高州仍須分開；Mowming 唔能自動證明現點或 Moming 字形；Mauming 係原先生成後備；Moming 唔係該程式輸出；1959 係建市年，唔係文章出版年 | [用戶審核後指定 Moming；沿革背景：王雄飛（茂名市市長）：從「南方油城」到「濱海綠城」](<https://www.citieschina.org.cn/show/id/a1705893800565.html>)<br>所鏈接文章「構築『兩軸—兩個圈層』城市新格局」首段只支持建市沿革；Moming 來自本對話用戶嘅明示選名，唔係該文引文<br>原樣：Moming（用戶指定顯示名，唔係歷史文獻引文） |
 
-由 `node scripts/build-name-review.mjs` 生成。資料 SHA-256：`57c91fde767a6276f3969a58072db1dd7d9be670e26db81497c508f1304a9462`。
+由 `node scripts/build-name-review.mjs` 生成。資料 SHA-256：`81ac812f4c375fcf0ce57698b8bfb13fa223971bdd39fda3a2e6b124dae13e2e`。

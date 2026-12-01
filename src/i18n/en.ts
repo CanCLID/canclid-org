@@ -16,7 +16,7 @@ export const en = {
     externalNav: "External links",
     projects: "Projects",
     switchLanguage: "Read this page in Cantonese",
-    mapDescription: `An ink-wash scroll map of the ${n("西江")} and ${n("嶺南")}: from the ${n("五嶺")} (${names("越城嶺", "都龐嶺", "萌渚嶺", "騎田嶺", "大庾嶺")}) in the north, west to ${names("海防", "崇左", "南寧")}; following the ${n("西江")} through ${names("貴港", "桂平", "鬱林", "容縣", "梧州", "賀州", "羅定", "德慶", "雲浮", "肇慶")} and ${n("羚羊峽")}; joining the ${n("北江")} from ${names("韶關", "清遠")} and the ${n("東江")} from ${n("惠州")}; reaching ${names("廣州", "佛山", "順德", "江門")}, the ${n("四邑")}, ${names("深圳", "珠海", "澳門", "香港")}; and looking south towards ${names("茂名", "湛江")} and ${n("儋州")} on ${n("海南")}.`,
+    mapDescription: `An ink-wash scroll map of the ${n("西江")} and ${n("嶺南")}: from the ${n("五嶺")} (${names("越城嶺", "都龐嶺", "萌渚嶺", "騎田嶺", "大庾嶺")}) in the north, west to ${names("百色", "海防", "崇左", "南寧")}; following the ${n("西江")} through ${names("貴港", "桂平", "鬱林", "容縣", "梧州", "賀州", "羅定", "德慶", "雲浮", "肇慶")} and ${n("羚羊峽")}; joining the ${n("北江")} from ${names("韶關", "清遠")} and the ${n("東江")} from ${n("惠州")}; reaching ${names("廣州", "佛山", "順德", "江門")}, the ${n("四邑")}, ${names("深圳", "珠海", "澳門", "香港")}; and looking south towards ${names("茂名", "湛江")} and ${n("儋州")} on ${n("海南")}.`,
     headlineLabel: "We are the team building modern Cantonese technology standards and the infrastructure behind them",
     headlineIntro: "We are the team building",
     headlineFirst: "Modern Cantonese",

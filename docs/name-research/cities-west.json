@@ -1,5 +1,28 @@
 [
   {
+    "n": "百色",
+    "en": "Pak-shik",
+    "sourceType": "historical",
+    "sourceTitle": "R. A. Jaffray, “Kwangsi”, in E. C. Lobenstine (ed.), The China Mission Year Book, 1917, Christian Literature Society for China",
+    "url": "https://www.jcyxysg.sdu.edu.cn/ziliao/1-1/China_Mission_Year_Book/1917.pdf#page=198",
+    "locator": "Printed page 180, PDF page 198, upper entry. Chapter title and author: printed page 174 / PDF page 192; preface dated 23 July 1917: printed page iv / PDF page 6.",
+    "original": "Poseh or Pak-shik; body text: Poseh (百色)",
+    "alternatives": [
+      "Poseh (historical alternative printed alongside Pak-shik in the same entry)"
+    ],
+    "referent": "Historical 百色 town on the right/Yu River upstream of Nanning, explicitly described as a city. The map marks the modern urban centre at 106.63 E, 23.89 N, not the whole modern prefecture-level administrative area.",
+    "confidence": "high",
+    "rule": "Use the directly attested historical Pak-shik, retaining its hyphen. Of the two printed forms, Pak-shik is selected as closer to Cantonese pronunciation; the source itself does not identify the dialect behind each romanization.",
+    "notes": "Original printed pages 180, 174 and iv were visually checked. The entry’s 1914 is the year missionary work opened, not the publication year. Modern coordinates are rounded from GeoNames city-seat record 1816269 (PPLA2): 106.62684 E, 23.89013 N, https://www.geonames.org/1816269/baise.html . This modern point is not a survey of the historical town boundary.",
+    "searches": [
+      "\"百色\" \"Pak\" old map",
+      "\"百色\" \"Pose\" 1940",
+      "\"Baise\" \"Pak-shik\"",
+      "\"Pak-shik\" \"Poseh\"",
+      "Baise geonames 106.6 23.9"
+    ]
+  },
+  {
     "n": "崇左",
     "en": "Sungzo",
     "sourceType": "jyutping",

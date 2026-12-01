@@ -74,10 +74,10 @@ export const projects: Project[] = [
     name: "ToJyutping",
     en: {
       displayName: "ToJyutping",
-      word: "Annotation",
-      desc: "Automatic Cantonese pronunciation annotation",
+      word: "Software",
+      desc: "Python Jyutping library",
     },
-    desc: "粵語拼音自動標註工具",
+    desc: "Python 粵拼庫",
     licence: "BSD-2-Clause",
     url: "https://github.com/CanCLID/ToJyutping",
     links: [
@@ -178,7 +178,7 @@ export const projects: Project[] = [
     name: "canto-filter",
     en: {
       displayName: "canto-filter",
-      word: "Filtering",
+      word: "Classifier",
       desc: "Cantonese corpus filter (canto-filter)",
     },
     desc: "粵文語料篩選器（canto-filter）",
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     name: "張悦楷講古語音數據集",
     en: {
       displayName: "The Zoeng Jyut Gaai Story-telling Speech Dataset",
-      word: "Synthesis",
+      word: "Text-to-Speech",
       desc: "Zoeng Jyut Gaai storytelling speech dataset",
     },
     desc: "張悦楷講古語音數據集",
@@ -260,7 +260,7 @@ export const projects: Project[] = [
     name: "Common Voice 粵語",
     en: {
       displayName: "Common Voice Cantonese Dataset",
-      word: "Recognition",
+      word: "Speech Recognition",
       desc: "Mozilla’s open Cantonese speech dataset",
     },
     desc: "Mozilla 開源粵語語音數據集",

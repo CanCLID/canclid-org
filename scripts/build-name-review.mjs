@@ -21,7 +21,7 @@ const canonical = (await Promise.all(Object.keys(groups).map(async category =>
 const annotations = (await Promise.all(['cities', 'geography', 'culture'].map(group =>
   readJSON(`docs/name-review/${group}.json`)
 ))).flat();
-assert.equal(canonical.length, 147, 'Review must cover exactly 147 research records');
+assert.equal(canonical.length, 148, 'Review must cover exactly 148 research records');
 assert.equal(annotations.length, canonical.length, 'Review annotations must cover every research record');
 const byName = new Map();
 for (const note of annotations) {
@@ -49,7 +49,7 @@ const records = canonical.map(({ category, research }) => {
 });
 for (const name of byName.keys()) assert.ok(names.has(name), `Annotation has no research record: ${name}`);
 const counts = Object.fromEntries(Object.keys(kinds).map(kind => [kind, records.filter(row => row.research.sourceType === kind).length]));
-assert.deepEqual(counts, { historical: 102, official: 20, jyutping: 24, editorial: 1 }, 'Classification changed: review the stated coverage deliberately');
+assert.deepEqual(counts, { historical: 103, official: 20, jyutping: 24, editorial: 1 }, 'Classification changed: review the stated coverage deliberately');
 const digest = createHash('sha256').update(JSON.stringify(records)).digest('hex');
 
 function normalizeText(value) {
@@ -133,10 +133,10 @@ const html = `<!doctype html>
 <div class="filter"><label for="category">類別</label><select id="category">${options([['all', '全部類別'], ...Object.entries(groups)], 'all')}</select></div>
 <div class="filter"><label for="confidence">原研究把握</label><select id="confidence">${options([['all', '全部把握程度'], ...Object.entries(confidenceLabels)], 'all')}</select></div>
 <div class="filter search"><label for="search">搜尋中文、英文或已記錄異寫</label><input id="search" type="search" placeholder="例如：南寧、Nanning-fu、Canton" autocomplete="off"></div>
-<button id="export" type="button">匯出全部 147 項審閱 JSON</button></div><p class="persistence" id="persistence" role="status">審閱結果只儲存喺呢個瀏覽器，唔會傳送、改研究記錄或者改網站；完成後請匯出。</p><p id="export-status" class="persistence" role="status" hidden></p><details id="export-fallback" hidden><summary>下載未開始？展開複製完整審閱 JSON</summary><p class="persistence">以下同下載檔案內容完全相同，包含全部 147 項。可全選後複製，再儲存成 <code>.json</code> 檔案；再次撳「匯出」會更新內容。</p><label for="export-json">完整審閱 JSON（唯讀）</label><textarea id="export-json" rows="8" readonly spellcheck="false" aria-describedby="export-status"></textarea><button id="select-export" type="button">全選 JSON</button></details></section>
-<noscript><p>JavaScript 未啟用：下表顯示全部 147 項；篩選、儲存同匯出審閱功能未啟用。</p></noscript>
-<p id="result-count" role="status">顯示全部 147 項。</p><div class="table-scroll" role="region" aria-label="可橫向捲動嘅譯名審閱表" tabindex="0"><table><caption>逐行打開「原文、異寫及完整記錄」可睇原始拼法、候選、指涉範圍同搜尋記錄；窄畫面可橫向捲動。</caption><colgroup><col class="name"><col class="en"><col class="years"><col class="evidence"><col class="source"><col class="review"></colgroup><thead><tr><th scope="col">中文名</th><th scope="col">目前英文／選名理據</th><th scope="col">來源年份</th><th scope="col">證據與審閱重點</th><th scope="col">原始來源</th><th scope="col">你嘅審閱</th></tr></thead><tbody>${rows}</tbody></table></div><p class="empty" id="empty" hidden>冇符合目前篩選嘅項目；可清除搜尋字或者揀「全部」。</p>
-<p class="footer">由 <code>scripts/build-name-review.mjs</code> 讀取 147 項研究記錄同粵文審閱摘要生成。資料指紋：<code>${digest.slice(0, 16)}</code>。呢份檔案可以獨立保存，唔需要外部程式或網絡先睇到表格。</p>
+<button id="export" type="button">匯出全部 ${records.length} 項審閱 JSON</button></div><p class="persistence" id="persistence" role="status">審閱結果只儲存喺呢個瀏覽器，唔會傳送、改研究記錄或者改網站；完成後請匯出。</p><p id="export-status" class="persistence" role="status" hidden></p><details id="export-fallback" hidden><summary>下載未開始？展開複製完整審閱 JSON</summary><p class="persistence">以下同下載檔案內容完全相同，包含全部 ${records.length} 項。可全選後複製，再儲存成 <code>.json</code> 檔案；再次撳「匯出」會更新內容。</p><label for="export-json">完整審閱 JSON（唯讀）</label><textarea id="export-json" rows="8" readonly spellcheck="false" aria-describedby="export-status"></textarea><button id="select-export" type="button">全選 JSON</button></details></section>
+<noscript><p>JavaScript 未啟用：下表顯示全部 ${records.length} 項；篩選、儲存同匯出審閱功能未啟用。</p></noscript>
+<p id="result-count" role="status">顯示全部 ${records.length} 項。</p><div class="table-scroll" role="region" aria-label="可橫向捲動嘅譯名審閱表" tabindex="0"><table><caption>逐行打開「原文、異寫及完整記錄」可睇原始拼法、候選、指涉範圍同搜尋記錄；窄畫面可橫向捲動。</caption><colgroup><col class="name"><col class="en"><col class="years"><col class="evidence"><col class="source"><col class="review"></colgroup><thead><tr><th scope="col">中文名</th><th scope="col">目前英文／選名理據</th><th scope="col">來源年份</th><th scope="col">證據與審閱重點</th><th scope="col">原始來源</th><th scope="col">你嘅審閱</th></tr></thead><tbody>${rows}</tbody></table></div><p class="empty" id="empty" hidden>冇符合目前篩選嘅項目；可清除搜尋字或者揀「全部」。</p>
+<p class="footer">由 <code>scripts/build-name-review.mjs</code> 讀取 ${records.length} 項研究記錄同粵文審閱摘要生成。資料指紋：<code>${digest.slice(0, 16)}</code>。呢份檔案可以獨立保存，唔需要外部程式或網絡先睇到表格。</p>
 </main><script id="review-data" type="application/json">${scriptJSON({ digest, records })}</script><script>
 'use strict';
 ${normalizeText.toString()}
@@ -157,7 +157,7 @@ function storageStatus() {
 function updateCount(visible) {
   const filled = [...reviews.values()].filter(review => !review.stale && (review.decision !== '未審' || review.note.trim())).length;
   const stale = [...reviews.values()].filter(review => review.stale).length;
-  document.getElementById('result-count').textContent = '顯示 ' + visible + ' / 147 項 · 已填審閱 ' + filled + ' 項' + (stale ? ' · 舊記錄待重新審閱 ' + stale + ' 項' : '') + '（全部類型合計）';
+  document.getElementById('result-count').textContent = '顯示 ' + visible + ' / ${records.length} 項 · 已填審閱 ' + filled + ' 項' + (stale ? ' · 舊記錄待重新審閱 ' + stale + ' 項' : '') + '（全部類型合計）';
   document.getElementById('empty').hidden = visible !== 0;
 }
 function filterRows() {
@@ -206,13 +206,13 @@ const exportText = document.getElementById('export-json');
 exportFallback.addEventListener('toggle', () => { exportText.value = exportFallback.open ? latestExport : ''; });
 document.getElementById('select-export').addEventListener('click', () => { exportText.focus(); exportText.select(); });
 document.getElementById('export').addEventListener('click', () => {
-  const output = { schemaVersion: 2, datasetSHA256: dataset.digest, exportedAt: new Date().toISOString(), note: '本機審閱記錄；未修改網站或研究來源。包含全部 147 項，唔受目前篩選影響。每項 fingerprint 綁定研究及摘要；stale 記錄須重新審閱，previousReview 保留舊結果。', records: records.map(({ category, research, annotation, fingerprint }) => ({ category, research, annotation, fingerprint, review: reviews.get(research.n) })) };
+  const output = { schemaVersion: 2, datasetSHA256: dataset.digest, exportedAt: new Date().toISOString(), note: '本機審閱記錄；未修改網站或研究來源。包含全部 ${records.length} 項，唔受目前篩選影響。每項 fingerprint 綁定研究及摘要；stale 記錄須重新審閱，previousReview 保留舊結果。', records: records.map(({ category, research, annotation, fingerprint }) => ({ category, research, annotation, fingerprint, review: reviews.get(research.n) })) };
   latestExport = JSON.stringify(output, null, 2) + '\\n';
   exportFallback.hidden = false;
   exportText.value = exportFallback.open ? latestExport : '';
   const status = document.getElementById('export-status');
   status.hidden = false;
-  status.textContent = '已準備全部 147 項審閱記錄並嘗試下載；如瀏覽器冇開始下載，可展開下面嘅 JSON 複製。';
+  status.textContent = '已準備全部 ${records.length} 項審閱記錄並嘗試下載；如瀏覽器冇開始下載，可展開下面嘅 JSON 複製。';
   try {
     const url = URL.createObjectURL(new Blob([latestExport], { type: 'application/json;charset=utf-8' }));
     const anchor = document.createElement('a');
@@ -223,7 +223,7 @@ document.getElementById('export').addEventListener('click', () => {
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   } catch {
-    status.textContent = '呢個瀏覽器未能開始下載；請展開下面嘅 JSON，複製全部 147 項審閱記錄。';
+    status.textContent = '呢個瀏覽器未能開始下載；請展開下面嘅 JSON，複製全部 ${records.length} 項審閱記錄。';
   }
 });
 document.documentElement.classList.add('enhanced');
@@ -232,7 +232,7 @@ filterRows();
 </script></body></html>
 `;
 
-let markdown = `# 英文譯名審閱表\n\n${intro}\n\n${caveat}\n\n${nanningNote}\n\n[互動審閱表](english-name-review.html)可篩選類型、類別、把握程度，同搜尋所有已記錄異寫；可逐項填寫審閱結果、意見，再匯出全部 147 項 JSON。若瀏覽器冇開始下載，可展開唯讀 JSON 全選複製。審閱只儲存喺本機瀏覽器，唔會修改網站或研究來源。每項審閱綁定研究及摘要版本；資料變更或舊記錄冇版本指紋時，結果會重設為未審，舊意見及舊結果保留，匯出亦會標明待重新審閱。\n\n下表保留全部已記錄異寫。完整原文、指涉範圍、採用規則及備註見[完整證據表](english-names.md)，原始搜尋記錄見 [name-research](name-research/)；HTML 每行亦保留完整原始 JSON。年份唔係「最早見於」年份；把握沿用原研究判斷。\n`;
+let markdown = `# 英文譯名審閱表\n\n${intro}\n\n${caveat}\n\n${nanningNote}\n\n[互動審閱表](english-name-review.html)可篩選類型、類別、把握程度，同搜尋所有已記錄異寫；可逐項填寫審閱結果、意見，再匯出全部 ${records.length} 項 JSON。若瀏覽器冇開始下載，可展開唯讀 JSON 全選複製。審閱只儲存喺本機瀏覽器，唔會修改網站或研究來源。每項審閱綁定研究及摘要版本；資料變更或舊記錄冇版本指紋時，結果會重設為未審，舊意見及舊結果保留，匯出亦會標明待重新審閱。\n\n下表保留全部已記錄異寫。完整原文、指涉範圍、採用規則及備註見[完整證據表](english-names.md)，原始搜尋記錄見 [name-research](name-research/)；HTML 每行亦保留完整原始 JSON。年份唔係「最早見於」年份；把握沿用原研究判斷。\n`;
 for (const [kind, kindLabel] of Object.entries(kinds)) {
   markdown += `\n## ${kindLabel}（${counts[kind]} 項）\n`;
   for (const [category, label] of Object.entries(groups)) {
