@@ -2819,6 +2819,10 @@ html[lang='en'] .ft > div {
   html[lang='en'] .ft .en {
     font-size: 12.5px;
   }
+  /* In the plain fallback list, a short English word still needs room for its original Jyutping. */
+  html[lang='en']:is(.nogl, :not(.js)) .wk {
+    grid-template-columns: minmax(8em, max-content) minmax(0, 1fr) auto;
+  }
 }
 
 @media (min-width: 821px) and (max-height: 820px) {

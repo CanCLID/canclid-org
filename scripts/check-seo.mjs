@@ -5,6 +5,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log('Usage: node scripts/check-seo.mjs [dist-directory] [optional-baseline-dist]\nBuild and generate both OG images before running this check.');
+  process.exit(0);
+}
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(process.argv[2] ?? `${root}/dist`);
 const baseline = process.argv[3] ? resolve(process.argv[3]) : null;

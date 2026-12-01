@@ -1,5 +1,6 @@
 // Build and subset fonts first: npm run build && npm run font && npm run build.
 // Then: node scripts/make-og.mjs
+// Rebuild afterwards to copy the generated public/og*.png into the deployment.
 // Optional: --url http://127.0.0.1:4372 --out-dir /tmp/canclid-og
 // Without --url this serves dist/ on a temporary loopback port and stops it on exit.
 // CHROME_PATH overrides Playwright Chromium; an installed Chrome/Chromium is the fallback.
@@ -86,6 +87,9 @@ const captureStyle = `
   html, body { overflow: hidden !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
   .hd { height: 100px !important; padding: 0 52px !important; }
+  /* Keep the paper gradients, but avoid a filtered header layer whose GPU compositing can
+     vary by one colour level between otherwise identical Chromium sessions. */
+  .hd::before { filter: none !important; }
   .hd .bn { font-size: 20px !important; }
   .hd .be { font-size: 12px !important; }
   .hd .ext-nav, .hero .org, .hero .lede, .hero .hint { display: none !important; }
@@ -164,7 +168,22 @@ async function capture(browser, origin, locale) {
     }
     if (composition[1].top < composition[0].bottom + 20 || composition[1].bottom > composition[2].top - 20) throw new Error(`Overlapping ${locale} title and header/footer.`);
     if (failures.length) throw new Error(`${locale} page errors:\n${failures.join('\n')}`);
-    const png = await page.screenshot({ type: 'png', animations: 'disabled', fullPage: false });
+    // A first screenshot can precede Chromium's final filtered-layer composite. Require two
+    // identical captures so an unfinished mist/blur layer cannot leak into the published image.
+    let png;
+    let settled = false;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const next = await page.screenshot({ type: 'png', animations: 'disabled', fullPage: false });
+      if (png?.equals(next)) {
+        png = next;
+        settled = true;
+        break;
+      }
+      png = next;
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    }
+    if (!settled) throw new Error(`${locale} image did not become pixel-stable.`);
+    if (failures.length) throw new Error(`${locale} page errors:\n${failures.join('\n')}`);
     if (png.readUInt32BE(16) !== size.width || png.readUInt32BE(20) !== size.height) throw new Error('Unexpected PNG dimensions.');
     return png;
   } finally {
