@@ -337,23 +337,39 @@
   },
   {
     "n": "水松",
-    "en": "Water Pine",
-    "sourceType": "official",
-    "sourceTitle": "Agriculture, Fisheries and Conservation Department — Plant List of Shing Mun Arboretum (March 2024)",
-    "url": "https://www.afcd.gov.hk/english/conservation/con_flo/con_flo_shing/files/common/2024Mar_Plant_List_of_Shing_Mun_Arboretum.pdf#page=3",
-    "locator": "Printed/PDF p. 3; Terrace D row, Taxodiaceae",
-    "original": "Glyptostrobus pensilis | 水松 | Water Pine",
+    "en": "Swamp Cypress",
+    "sourceType": "editorial",
+    "sourceTitle": "Town Planning Board — Fanling/Sheung Shui Extension Area Outline Zoning Plan No. S/FSSE/2, Explanatory Statement (February 2024)",
+    "url": "https://www.legco.gov.hk/yr2024/english/brief/sfsse2_20240223-e.pdf#page=29",
+    "locator": "Explanatory Statement, printed p. 5, §8.2.5 (Sub-Area 4)",
+    "original": "Chinese Swamp Cypress Glyptostrobus pensilis",
     "alternatives": [
       "Chinese Swamp Cypress",
+      "Water Pine",
       "Glyptostrobus pensilis"
     ],
     "referent": "Glyptostrobus pensilis trees represented in the river landscape, not a particular Hong Kong grove.",
     "confidence": "high",
-    "rule": "Ordinary species or vessel names are translated using an attested English common name; they are not place-name romanizations.",
-    "notes": "官方植物表直接對應中英文同學名；選短而準確嘅 Water Pine。Chinese Swamp Cypress 亦見立法會文件，但唔需要把植物名轉成粵拼。",
+    "rule": "按維護者指定，地圖用 Swamp Cypress 做 Chinese Swamp Cypress 嘅簡稱。",
+    "notes": "城規會文件用全名 Chinese Swamp Cypress。網站舊稱 Water Pine 見漁護署植物表，兩個用名都指水松 Glyptostrobus pensilis。",
     "searches": [
       "site:gov.hk \"Glyptostrobus pensilis\" \"Chinese Swamp\"",
-      "\"水松\" \"Glyptostrobus pensilis\" site:afcd.gov.hk"
+      "\"水松\" \"Glyptostrobus pensilis\" site:afcd.gov.hk",
+      "\"The Swamp Cypresses\" Glyptostrobus 1926"
+    ],
+    "additionalSources": [
+      {
+        "title": "Agriculture, Fisheries and Conservation Department — Plant List of Shing Mun Arboretum (March 2024)",
+        "url": "https://www.afcd.gov.hk/english/conservation/con_flo/con_flo_shing/files/common/2024Mar_Plant_List_of_Shing_Mun_Arboretum.pdf#page=3",
+        "locator": "Printed/PDF p. 3; Terrace D row, Taxodiaceae",
+        "original": "Glyptostrobus pensilis | 水松 | Water Pine"
+      },
+      {
+        "title": "Nature — “The Swamp Cypresses” (10 July 1926)",
+        "url": "https://dbc.wroc.pl/Content/30906/PDF/33792.pdf#page=27",
+        "locator": "Research Items, printed p. 63, PDF p. 27",
+        "original": "The Swamp Cypresses"
+      }
     ]
   },
   {

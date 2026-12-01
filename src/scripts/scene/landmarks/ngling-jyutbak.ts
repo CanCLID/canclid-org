@@ -493,7 +493,7 @@ export function buildNglingJyutbakLandmarks(ctx) {
     pineLeft.position.set(-0.086, 0, 0.032);
     const banyanFront = makeGungbatTree(0.76, 'banyan');
     banyanFront.position.set(0.068, 0, 0.048);
-    // Famous 500-year-old Caoxi Ancient Glyptostrobus Water Pines ("南華寺卓錫泉千年古水松")!
+    // Famous 500-year-old Caoxi Ancient Glyptostrobus swamp cypresses ("南華寺卓錫泉千年古水松")!
     const coukaiWaterPine1 = makeGungbatTree(1.12, 'waterpine');
     coukaiWaterPine1.position.set(-0.074, 0, -0.054);
     const coukaiWaterPine2 = makeGungbatTree(0.94, 'waterpine');
@@ -712,7 +712,7 @@ export function buildNglingJyutbakLandmarks(ctx) {
     backRoof.position.set(0, 0.042, -0.098);
     g.add(backGallery, backRoof);
 
-    // Lush Lingnan water-garden banyans & Shunde Glyptostrobus water pine ("順德水鄉細葉榕與水松")
+    // Lush Lingnan water-garden banyans & Shunde Glyptostrobus swamp cypress ("順德水鄉細葉榕與水松")
     const tr1 = makeGungbatTree(0.88, 'banyan');
     tr1.position.set(-0.118, 0.008, -0.058);
     const tr2 = makeGungbatTree(0.84, 'banyan');

@@ -26,6 +26,8 @@
   --ln: #c4c8cd;
   --pale: #e8bbb6;
   --pad: clamp(20px, 3.9vw, 56px);
+  --story-width: 1800px;
+  --story-inset: max(0px, calc((100% - var(--story-width)) / 2));
   /* Ku Mincho, then 昭源宋體 (Chiron Sung HK, loaded from Google Fonts) for a character Ku Mincho lacks: the user
      asked for it as the fallback in place of Noto Serif. What follows is only reached if neither file loads. */
   --serif: KuMincho, 'Chiron Sung HK', 'I.Ming', '一點明體', 'Songti TC', 'PMingLiU', serif;
@@ -208,7 +210,7 @@ b {
   isolation: isolate;
   height: 70px;
   box-sizing: border-box;
-  padding: 0 var(--pad);
+  padding: 0 calc(var(--story-inset) + var(--pad));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -352,6 +354,10 @@ b {
 /* ---- Pinned Ink-Wash Stage ---- */
 .stage {
   scroll-margin-top: 84px;
+}
+:root:is(.nogl, :not(.js)) .stage {
+  max-width: var(--story-width);
+  margin-inline: auto;
 }
 .map-track {
   display: contents;
@@ -704,7 +710,7 @@ b {
 .js:not(.nogl) .hero {
   position: absolute;
   isolation: isolate;
-  left: 0;
+  left: var(--story-inset);
   top: 53.5%;
   width: min(31vw, 445px);
   padding: 24px min(3vw, 38px) 24px var(--pad);
@@ -846,7 +852,7 @@ b {
   filter: blur(18px);
 }
 .js:not(.nogl) .panel.side-left {
-  left: 0;
+  left: var(--story-inset);
   right: auto;
   padding: 24px min(3.8vw, 48px) 24px var(--pad);
 }
@@ -858,7 +864,7 @@ b {
     radial-gradient(ellipse 62% 74% at 18% 50%, var(--g) 50%, rgba(245, 245, 245, 0.68) 66%, rgba(245, 245, 245, 0) 84%);
 }
 .js:not(.nogl) .panel.side-right {
-  right: 0;
+  right: var(--story-inset);
   left: auto;
   padding: 24px var(--pad) 24px min(3.8vw, 48px);
 }
@@ -877,7 +883,7 @@ b {
 @media (min-width: 821px) {
   /* Shot 3 ("梧州正中・西江走廊"): dock Chapter 2 panel into the open top-left inland corner so Guiping/Rongxian below & Wuzhou/Zhaoqing/Qingyuan/Shaoguan stay completely unobstructed */
   .js:not(.nogl) .panel.pos-top-left {
-    left: 0;
+    left: var(--story-inset);
     right: auto;
     top: clamp(114px, 13.5svh, 140px);
     width: min(29vw, 500px);
@@ -924,7 +930,7 @@ b {
   /* Chapter 4 ("語音數據集・珠三角與四邑近景"): dock panel into the open top-right corner so Kaiping/Taishan at bottom-left & HK/Macao/Shenzhen below stay completely unobstructed */
   .js:not(.nogl) .panel.pos-top-right {
     left: auto;
-    right: 0;
+    right: var(--story-inset);
     top: clamp(94px, 10.4svh, 110px);
     bottom: auto;
     width: min(26.5vw, 468px);
@@ -1805,6 +1811,7 @@ a.wk:hover .ic,
 /* ---- Finale: the index of projects in the left column (mirrors the opening `.hero` beside the whole map) & lower contact ---- */
 .all,
 .contact {
+  margin-inline: var(--story-inset);
   padding: clamp(72px, 9vw, 128px) var(--pad) 0;
   max-width: min(1620px, calc(100vw - 2 * var(--pad)));
   scroll-margin-top: 88px;
@@ -1835,6 +1842,15 @@ a.wk:hover .ic,
   }
   .js:not(.nogl) .panel.pos-bottom-left::before {
     inset: 34px 30px -60px -60px;
+  }
+}
+/* On the centered desktop composition, scenery can extend behind either end of a docked
+   paragraph. Keep paper under the text and let the existing blur soften its edges. */
+@media (min-width: 1800px) {
+  .js:not(.nogl) .panel.rows-c:is(.pos-top-left, .pos-top-right)::before {
+    inset: 6px 20px;
+    background: var(--g);
+    box-shadow: 0 0 32px 16px var(--g);
   }
 }
 @media (min-width: 900px) {
@@ -2250,7 +2266,7 @@ a.wk:hover .ic,
 }
 .ft {
   margin-top: clamp(72px, 9vw, 128px);
-  padding: 34px var(--pad) 40px;
+  padding: 34px calc(var(--story-inset) + var(--pad)) 40px;
   border-top: 1px solid var(--ln);
   display: flex;
   align-items: center;

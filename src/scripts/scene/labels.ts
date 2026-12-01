@@ -92,7 +92,7 @@ export function createLabelSystem({
   let ferrySightLabel = null;
 
   // at: where the name is to stand when this one is pointed at, for a kind of thing that grows in many
-  // places (a water pine, a banyan). Without it the name stays at the sight's own spot.
+  // places (a swamp cypress, a banyan). Without it the name stays at the sight's own spot.
   function addSightHitBox(name, x, z, rx, rz, h, at = null) {
     const geo = new THREE.CylinderGeometry(1, 1.05, 1, 12);
     const m = new THREE.Mesh(geo, hitProxyMat);
@@ -333,7 +333,7 @@ export function createLabelSystem({
       const r = allSection.getBoundingClientRect();
       if (r.bottom > pinTop && r.top < pinTop + H) {
         out.push({
-          x0: 0,
+          x0: Math.max(0, r.left - pad),
           y0: Math.max(0, r.top - pinTop - 12),
           x1: r.right - 18,
           y1: Math.min(H, r.bottom - pinTop + 12),

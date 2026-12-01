@@ -8,7 +8,7 @@ export const yue = {
   home: "主頁",
   switchLanguage: "用英文閱讀呢頁",
   chapterNav: "章節",
-  overview: "總覽",
+  overview: "開始",
   externalNav: "外部連結",
   projects: "項目",
   mapDescription:

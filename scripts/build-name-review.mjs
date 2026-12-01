@@ -49,7 +49,7 @@ const records = canonical.map(({ category, research }) => {
 });
 for (const name of byName.keys()) assert.ok(names.has(name), `Annotation has no research record: ${name}`);
 const counts = Object.fromEntries(Object.keys(kinds).map(kind => [kind, records.filter(row => row.research.sourceType === kind).length]));
-assert.deepEqual(counts, { historical: 103, official: 20, jyutping: 24, editorial: 1 }, 'Classification changed: review the stated coverage deliberately');
+assert.deepEqual(counts, { historical: 103, official: 19, jyutping: 24, editorial: 2 }, 'Classification changed: review the stated coverage deliberately');
 const digest = createHash('sha256').update(JSON.stringify(records)).digest('hex');
 
 function normalizeText(value) {

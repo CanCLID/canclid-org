@@ -214,7 +214,7 @@ export const CULTURE = [
   { id: 'lingziu', n: '南華寺靈照塔', en: "Lingziu Pagoda, Nam Wa Temple", lon: 113.66, lat: 24.54, y: 0.27 },
   { id: 'peiwan', n: '披雲樓', en: "Peiwan Tower", lon: 112.456, lat: 23.102, y: 0.25 },
   { id: 'cingfai', n: '清暉園', en: "Cingfai Garden", lon: 113.19, lat: 22.91, y: 0.22 },
-  { id: 'waterpine', n: '水松', en: "Water Pine", lon: 113.10, lat: 22.80, y: 0.20 },
+  { id: 'waterpine', n: '水松', en: "Swamp Cypress", lon: 113.10, lat: 22.80, y: 0.20 },
   { id: 'boats', n: '龍舟', en: "Dragon Boat", lon: 112.97, lat: 22.81, y: 0.08 },
   { id: 'hungtausyun', n: '紅頭船', en: "Red-headed Junk", lon: 113.74, lat: 22.34, y: 0.12 },
   // 天星小輪：個名跟住隻船行（scene/vessels.ts 每格話畀 scene/labels.ts 知隻船喺邊），呢度嘅經緯度只係航線中點（同下面 `ferry` 一樣）。

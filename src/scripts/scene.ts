@@ -297,7 +297,9 @@ async function startScene(gl: THREE.WebGLRenderer) {
       // At the end of the spacer the list has reached this height in the viewport.
       // Read it only when fitting the camera, including when the browser bars resize the pin.
       const indexTop = allSection && spacer ? allSection.offsetTop - spacer.offsetHeight : undefined;
-      scrollCam.setViewport(W, H, indexTop);
+      // The hero and chapter panels share equal outer margins on ultrawide screens.
+      // Fit the story inside them while keeping the entire canvas available for drawing and picking.
+      scrollCam.setViewport(W, H, W - 2 * hero.offsetLeft, indexTop);
       play.setViewport(W, H);
       labelSys.setLabelViewport(W, H);
     }

@@ -113,10 +113,10 @@
   },
   {
     "n": "水松",
-    "summary": "沿用植物常名 Water Pine，對應 Glyptostrobus pensilis。",
-    "evidence": "漁護署 2024 年 3 月植物表印頁／PDF 頁 3 直接對應中英文及學名。",
-    "years": "2024",
-    "cautions": ["屬物種常名，唔係地方舊稱；亦唔指某片香港樹林。"]
+    "summary": "維護者指定用 Swamp Cypress，簡寫自 Chinese Swamp Cypress。",
+    "evidence": "城規會 2024 年說明書第 8.2.5 段將 Chinese Swamp Cypress 同學名 Glyptostrobus pensilis 並列。漁護署同年嘅城門標本林植物表載有「水松」同舊顯示名 Water Pine。",
+    "years": "1926 年為英文用語背景；2024 年為兩份政府文件年份",
+    "cautions": ["1926 年《Nature》用複數 The Swamp Cypresses 合稱水松屬同落羽杉屬。地圖上嘅單數簡稱專指水松。"]
   },
   {
     "n": "龍舟",

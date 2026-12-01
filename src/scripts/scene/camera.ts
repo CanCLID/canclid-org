@@ -59,6 +59,7 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
   let phoneIndexTop: number | undefined;
   let W = 0;
   let H = 0;
+  let storyWidth = 0;
   let lastOx = NaN;
   let lastOy = NaN;
 
@@ -90,7 +91,7 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
       tmp.multiplyScalar(scaleFactor);
       goalShift = rawShift;
     } else {
-      const vw = W || window.innerWidth || 1440;
+      const vw = storyWidth || window.innerWidth || 1440;
       const vh = H || window.innerHeight || 900;
       const pad = Math.min(56, Math.max(20, vw * 0.039));
 
@@ -120,7 +121,8 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
       const chapterShift =
         Math.abs(rawShift) > 0.03 ? Math.sign(rawShift) * exactPanelShift : rawShift;
 
-      goalShift = lerp(chapterShift, overviewShift, w);
+      // The composition is centered. Convert its shift to a fraction of the full projection width.
+      goalShift = lerp(chapterShift, overviewShift, w) * (vw / (W || vw));
     }
 
     if (a.orbit && a.orbit.panFrom !== undefined) {
@@ -220,10 +222,11 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     }
   }
 
-  function setViewport(nextW: number, nextH: number, indexTop?: number) {
+  function setViewport(nextW: number, nextH: number, nextStoryWidth: number, indexTop?: number) {
     phoneIndexTop = nextW <= PHONE_MAX_W ? indexTop : undefined;
     W = nextW;
     H = nextH;
+    storyWidth = nextStoryWidth;
     camera.aspect = W / H;
     lastOx = NaN;
     frameView();

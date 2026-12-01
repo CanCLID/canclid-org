@@ -134,7 +134,7 @@ const englishNames: Readonly<Record<string, string>> = {
   "南華寺靈照塔": "Lingziu Pagoda, Nam Wa Temple",
   "披雲樓": "Peiwan Tower",
   "清暉園": "Cingfai Garden",
-  "水松": "Water Pine",
+  "水松": "Swamp Cypress",
   "龍舟": "Dragon Boat",
   "紅頭船": "Red-headed Junk",
   "天星小輪": "Star Ferry",

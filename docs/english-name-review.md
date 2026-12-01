@@ -1,6 +1,6 @@
 # 英文譯名審閱表
 
-全部 148 項：歷史來源 103 項、現代官方／通用名稱 20 項、粵拼生成後備 24 項、維護者指定寫法 1 項。
+全部 148 項：歷史來源 103 項、現代官方／通用名稱 19 項、粵拼生成後備 24 項、維護者指定寫法 2 項。
 
 「歷史來源」沿用現有研究分類，唔等於每項都已目視原刊，亦唔等於全部係粵音。年份係本次找到嘅見證／版本，唔係最早出現年份；1958 年後嘅見證另作註明。證據層級、地點承接及未核實候選逐項列出。現代名稱同生成後備唔當成歷史譯名。「維護者指定寫法」係維護者審閱後採用嘅選擇，唔代表已有歷史見證，亦唔係自動生成嘅粵拼。
 
@@ -140,7 +140,7 @@
 | 廣東諮議局 | Kwangtung Provincial Assembly<br>把握：中<br>其他寫法：Site of Guangdong Provincial Assembly | 編目約 1988–1991；唔係 1911 年用例 | 採傳統省名 Kwangtung，同檔案編目用語 Provincial Assembly。<br>哥倫比亞大學檔案編目印頁 4／PDF 頁 5 見 Kwangtung Provincial Assembly；香港教育局古蹟表另支持 Assembly。<br>審閱重點：來源屬後出檔案編目，未證整串英文名喺清末已使用。；1878–1911 係編目所涵蓋材料年代，唔係英文名稱刊年；同期原刊仍可補強。 | [Columbia University Libraries — Leslie H. Chen historiographic materials finding aid](<https://www.columbia.edu/cu/libraries/inside/projects/findingaids/scans/pdfs2/09_CHAP-COH_06.pdf#page=5>)<br>Printed p. 4 / PDF p. 5; Early Years [1878–1911] contents<br>原樣：Kwangtung Provincial Assembly |
 | 南華寺 | Nam Wa Temple<br>把握：高<br>其他寫法：Nam-wa Monastery；Nanhua Temple | 主證 1904；另一形式見 1886 | 採原刊直接對應南華古寺嘅 Nam Wa Temple。<br>1904 年 Kerr 原刊印頁 82／PDF 頁 90 已核影像，Nam Wa Temple 同南華古寺並列；1886 年 Henry 著作章目另見 Nam-wa Monastery。<br>審閱重點：主證係已核影像嘅 1904 年用例；1886 年另一形式未在此升格成同等影像核證。 | [John Glasgow Kerr, A Guide to the City and Suburbs of Canton (1904)](<https://static1.squarespace.com/static/5eb38e390317134fef4df566/t/64fa80f8bffcb50717f3894f/1694138623370/Kerr%2C%2BJohn%2BGlasgow%2C%2BA%2BGuide%2Bto%2Bthe%2BCity%2Band%2BSuburbs%2Bof%2BCanton%2B%281904%29.pdf#page=90>)<br>Printed p. 82; PDF p. 90; paragraph identifying 南華古寺<br>原樣：Nam Wa Temple |
 
-## 現代官方／通用（20 項）
+## 現代官方／通用（19 項）
 
 ### 東部城鎮（4 項）
 
@@ -164,14 +164,13 @@
 | 大庾嶺 | Ta-yu-ling<br>把握：高<br>其他寫法：Ta-yü-ling — Getty TGN modern variant derived from NGA, not used as pre-1958 evidence | 1970 | 採官方地質出版物嘅 Ta-yu-ling，指粵贛邊界山嶺。<br>1970 年 USGS 原刊掃描已下載並目視核對，原文定位為山嶺。<br>審閱重點：屬 1958 年後官方非漢語拼音用例，唔係已證 1958 年前用例。；未核實粵音為本嘅歷史山嶺名。；唔將梅嶺關隘專名或範圍過廣嘅 Bohea 舊稱套到整條山嶺。 | [K. Y. Lee, Some Rare-Element Mineral Deposits in Mainland China, U.S. Geological Survey Bulletin 1312-N (1970)](<https://pubs.usgs.gov/bul/1312n/report.pdf#page=19>)<br>Printed p. N15 (PDF19), Nan-ling Range / Regional Geology; original scan downloaded and visually checked.<br>原樣：Ta-yu-ling |
 | 大帽山 | Tai Mo Shan<br>把握：高 | 2023 | 採香港既有官方粵音名 Tai Mo Shan。<br>香港天文台 2023 年官方原頁已核，明指香港最高峰。<br>審閱重點：本項採現代官方頁為證，未以該頁證明歷史首次出現年代。 | [Hong Kong Observatory, Tai Mo Shan weather radar: over24 years of long and meritorious service (30October2023)](<https://www.hko.gov.hk/en/Whats-New/108364/Tai-Mo-Shan-weather-radar-over-24-years-of-long-and-meritorious-service>)<br>Heading and first paragraph; official page checked.<br>原樣：Tai Mo Shan |
 
-### 景物及文化名稱（13 項）
+### 景物及文化名稱（12 項）
 
 | 中文名 | 採用寫法 | 來源年份 | 證據與審閱重點 | 原始來源 |
 |---|---|---|---|---|
 | 龍母聖像 | Dragon Mother Statue<br>把握：中<br>其他寫法：Lung Mo | 中文報道 2007；神號英譯報告刊年未核 | 神號譯作 Dragon Mother，加 Statue，指梧州龍母雕像。<br>2007 年新聞及照片確認雕像；香港政府文物報告另有 Dragon Mother 神號譯法。<br>審閱重點：Dragon Mother Statue 係編輯組合；機構來源唔等於官方核定全名。；現有證據唔係歷史英文全名用例。 | [廣西新聞網 — 全國最高的龍母像在廣西梧州落成（組圖）](<https://v.gxnews.com.cn/a/958274>)<br>2007-02-10 report and reporter photographs of the 38-metre Wuzhou statue<br>原樣：龙母像 |
 | 荔枝 | Lychee<br>把握：高<br>其他寫法：Litchi chinensis | 檔名標示 2017；未另核刊年 | 沿用植物常名 Lychee，對應 Litchi chinensis。<br>漁護署植物表 PDF 頁 9 直接列中英文名及學名。<br>審閱重點：屬物種常名，唔係歷史地名；只引用物種名稱，唔移用城門標本位置。 | [Agriculture, Fisheries and Conservation Department — Plant List of Shing Mun Arboretum](<https://www.afcd.gov.hk/english/conservation/con_flo/con_flo_shing/files/20170804_Plant_List_of_Shing_Mun_Arboretum_website_use.pdf#page=9>)<br>PDF p. 9; Terrace S row for Litchi chinensis<br>原樣：Litchi chinensis &#124; 荔枝 &#124; Lychee |
 | 細葉榕 | Chinese Banyan<br>把握：高<br>其他寫法：Ficus microcarpa | 未核刊年；當代政府資料庫 | 沿用植物常名 Chinese Banyan，對應 Ficus microcarpa。<br>政府古樹名木記錄直接對應細葉榕、Chinese Banyan 及學名。<br>審閱重點：屬物種常名；場景植物唔係資料庫中嗰棵香港登記樹木。 | [Register of Old and Valuable Trees — Tree Detail](<https://ovt.greening.gov.hk/detail.aspx?id=566&lang=en&m=13>)<br>Botanical Name, Common Name and Chinese Name fields<br>原樣：Ficus microcarpa; Chinese Banyan; 榕樹（細葉榕） |
-| 水松 | Water Pine<br>把握：高<br>其他寫法：Chinese Swamp Cypress；Glyptostrobus pensilis | 2024 | 沿用植物常名 Water Pine，對應 Glyptostrobus pensilis。<br>漁護署 2024 年 3 月植物表印頁／PDF 頁 3 直接對應中英文及學名。<br>審閱重點：屬物種常名，唔係地方舊稱；亦唔指某片香港樹林。 | [Agriculture, Fisheries and Conservation Department — Plant List of Shing Mun Arboretum (March 2024)](<https://www.afcd.gov.hk/english/conservation/con_flo/con_flo_shing/files/common/2024Mar_Plant_List_of_Shing_Mun_Arboretum.pdf#page=3>)<br>Printed/PDF p. 3; Terrace D row, Taxodiaceae<br>原樣：Glyptostrobus pensilis &#124; 水松 &#124; Water Pine |
 | 龍舟 | Dragon Boat<br>把握：高 | 2026 | 沿用船類常名 Dragon Boat。<br>海事處 2026 年第 96 號通告使用 Dragon Boat Race、dragon boats。<br>審閱重點：屬當代機構用語支持嘅普通物件名，唔係歷史地名。；場景船隻唔代表通告所述青衣賽事。 | [Hong Kong Marine Department Notice No. 96 of 2026](<https://www.mardep.gov.hk/filemanager/en/share/notices/pdf/mdn26096.pdf#page=1>)<br>Notice title and opening paragraph about the dragon boat race off Tsing Yi<br>原樣：Dragon Boat Race; dragon boats |
 | 紅頭船 | Red-headed Junk<br>把握：中<br>其他寫法：Red-headed Boat | 2025 | 從 Red-headed Junk Site 抽取船類名 Red-headed Junk。<br>香港中文大學（深圳）書院 2025 年實地考察文章使用 Red-headed Junk Site。<br>審閱重點：現用船名由遺址名稱抽取，唔係已核舊時英文船名。；場景船隻唔代表澄海遺址位置。 | [Duan Family College, The Chinese University of Hong Kong, Shenzhen — Chaoshan Study Tour: Tracing Cultural Roots](<https://duanfamily.cuhk.edu.cn/en/article/148>)<br>2025-07-03 field-study account, cultural-landmark itinerary<br>原樣：Red-headed Junk Site |
 | 天星小輪 | Star Ferry<br>把握：高<br>其他寫法：The “Star” Ferry | 未核刊年；當代營運者網頁 | 沿用營運者名稱 Star Ferry。<br>天星小輪官方網站直接使用 Star Ferry。<br>審閱重點：呢條依據係現行官方用名，未用嚟確立最早歷史用例。 | [The Star Ferry Company — official website](<https://www.starferry.com.hk/en/home>)<br>Site heading and introductory paragraph on Victoria Harbour crossings<br>原樣：Star Ferry |
@@ -233,7 +232,7 @@
 | 瑞石樓 | Seoisek Tower<br>把握：中<br>其他寫法：Ruishi Building；Ruishi Lou | 未核刊年；當代政府旅遊冊 | 瑞石生成 Seoisek，加 Tower，指開平錦江里瑞石樓。<br>開平政府旅遊冊 PDF 頁 2 寫 Kaiping Ruishi Building；Seoisek 由粵拼生成。<br>審閱重點：Seoisek Tower 係項目生成名，唔係旅遊冊原稱。；Tower 係建築類型譯詞，唔代表官方將 Building 改名。 | [Kaiping municipal government — Kaiping Diaolou bilingual tourism brochure](<https://www.kaiping.gov.cn/attachment/0/96/96958/1195423.pdf#page=2>)<br>PDF p. 2; caption 開平·瑞石樓 / Kaiping Ruishi Building<br>原樣：Kaiping Ruishi Building |
 | 港珠澳大橋 | Hong Kong–Zyuhoi–Macao Bridge<br>把握：中<br>其他寫法：Hong Kong-Zhuhai-Macao Bridge | 未核刊年；當代政府網頁 | 保留 Hong Kong、Macao，將 Zhuhai 按規則替換為粵拼生成嘅 Zyuhoi。<br>官方網站使用 Hong Kong-Zhuhai-Macao Bridge；現用中間構件由珠海嘅粵拼生成。<br>審閱重點：Hong Kong–Zyuhoi–Macao Bridge 係項目構成名，唔係政府正式橋名或歷史用例。 | [Hong Kong-Zhuhai-Macao Bridge Hong Kong Project — Cross-boundary Traffic](<https://www.hzmb.gov.hk/en/cross-boundary.html>)<br>Page heading and references to the bridge<br>原樣：Hong Kong-Zhuhai-Macao Bridge |
 
-## 維護者指定寫法（1 項）
+## 維護者指定寫法（2 項）
 
 ### 東部城鎮（1 項）
 
@@ -241,4 +240,10 @@
 |---|---|---|---|---|
 | 茂名 | Moming<br>把握：中<br>其他寫法：Mowming 茂名（高州） (1940 telegraph directory p.38; historical county seat, different location)；Mauming（原先程式生成後備：mau6 ming4 去聲調並連寫；2026-11-30 已核輸出；唔係歷史原證） | Moming：用戶選名，未有已核歷史刊年；另存 1940、1945 年 Mowming 原證及 2026-11-30 嘅 Mauming 生成紀錄 | 按用戶審核決定採 Moming；列為指定顯示名，未聲稱係原刊舊拼法或生成粵拼。<br>既有研究未核得 Moming 字形嘅歷史原證。已核嘅 1940 年名簿及 1945 年索引作 Mowming，指舊縣城高州；Mauming 則係原先已核嘅程式生成後備。1959 年建市沿革讀自市長署名文章嘅官方協會轉載。<br>審閱重點：中等把握：用戶批准選名唔等於證明 Moming 有歷史原證；現代茂名同舊茂名縣城高州仍須分開；Mowming 唔能自動證明現點或 Moming 字形；Mauming 係原先生成後備；Moming 唔係該程式輸出；1959 係建市年，唔係文章出版年 | [用戶審核後指定 Moming；沿革背景：王雄飛（茂名市市長）：從「南方油城」到「濱海綠城」](<https://www.citieschina.org.cn/show/id/a1705893800565.html>)<br>所鏈接文章「構築『兩軸—兩個圈層』城市新格局」首段只支持建市沿革；Moming 來自本對話用戶嘅明示選名，唔係該文引文<br>原樣：Moming（用戶指定顯示名，唔係歷史文獻引文） |
 
-由 `node scripts/build-name-review.mjs` 生成。資料 SHA-256：`81ac812f4c375fcf0ce57698b8bfb13fa223971bdd39fda3a2e6b124dae13e2e`。
+### 景物及文化名稱（1 項）
+
+| 中文名 | 採用寫法 | 來源年份 | 證據與審閱重點 | 原始來源 |
+|---|---|---|---|---|
+| 水松 | Swamp Cypress<br>把握：高<br>其他寫法：Chinese Swamp Cypress；Water Pine；Glyptostrobus pensilis | 1926 年為英文用語背景；2024 年為兩份政府文件年份 | 維護者指定用 Swamp Cypress，簡寫自 Chinese Swamp Cypress。<br>城規會 2024 年說明書第 8.2.5 段將 Chinese Swamp Cypress 同學名 Glyptostrobus pensilis 並列。漁護署同年嘅城門標本林植物表載有「水松」同舊顯示名 Water Pine。<br>審閱重點：1926 年《Nature》用複數 The Swamp Cypresses 合稱水松屬同落羽杉屬。地圖上嘅單數簡稱專指水松。 | [Town Planning Board — Fanling/Sheung Shui Extension Area Outline Zoning Plan No. S/FSSE/2, Explanatory Statement (February 2024)](<https://www.legco.gov.hk/yr2024/english/brief/sfsse2_20240223-e.pdf#page=29>)<br>Explanatory Statement, printed p. 5, §8.2.5 (Sub-Area 4)<br>原樣：Chinese Swamp Cypress Glyptostrobus pensilis<br><br>[Agriculture, Fisheries and Conservation Department — Plant List of Shing Mun Arboretum (March 2024)](<https://www.afcd.gov.hk/english/conservation/con_flo/con_flo_shing/files/common/2024Mar_Plant_List_of_Shing_Mun_Arboretum.pdf#page=3>)<br>Printed/PDF p. 3; Terrace D row, Taxodiaceae<br>原樣：Glyptostrobus pensilis &#124; 水松 &#124; Water Pine<br><br>[Nature — “The Swamp Cypresses” (10 July 1926)](<https://dbc.wroc.pl/Content/30906/PDF/33792.pdf#page=27>)<br>Research Items, printed p. 63, PDF p. 27<br>原樣：The Swamp Cypresses |
+
+由 `node scripts/build-name-review.mjs` 生成。資料 SHA-256：`8317b6b24552a9a1bbb07af0d1ff585893fc9c4f96a49515942dded81eb4770b`。
