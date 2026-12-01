@@ -55,6 +55,8 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
   let goalShift = -0.115;
   let curShift = -0.115;
   let wide = 1;
+  let closing = 0;
+  let phoneIndexTop: number | undefined;
   let W = 0;
   let H = 0;
   let lastOx = NaN;
@@ -63,7 +65,6 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
   const openWideOf = (p: number) => clamp(1 - (p - KEY[1].p) / (KEY[2].p - KEY[1].p));
   const endWideOf = (p: number) =>
     clamp((p - KEY[KEY.length - 3].p) / (KEY[KEY.length - 2].p - KEY[KEY.length - 3].p));
-  const wideOf = (p: number) => Math.max(openWideOf(p), endWideOf(p));
 
   function aim(p: number) {
     KEY = camera.aspect < 0.9 && (W || window.innerWidth) <= PHONE_MAX_W ? KEY_PHONE : KEY_WIDE;
@@ -79,12 +80,13 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     tmp.lerpVectors(a.rawOff, b.rawOff, t).multiplyScalar(lensMulOf(goalFov));
 
     const rawShift = lerp(a.shift, b.shift, t);
-    const w = smooth(wideOf(p));
-    const endW = smooth(endWideOf(p));
+    closing = endWideOf(p);
+    wide = Math.max(openWideOf(p), closing);
+    const w = smooth(wide);
     let scaleFactor = 1;
 
     if (camera.aspect < 0.9) {
-      scaleFactor = 1 + (0.9 - camera.aspect) * (1.25 + 0.80 * wideOf(p));
+      scaleFactor = 1 + (0.9 - camera.aspect) * (1.25 + 0.80 * wide);
       tmp.multiplyScalar(scaleFactor);
       goalShift = rawShift;
     } else {
@@ -93,7 +95,7 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
       const pad = Math.min(56, Math.max(20, vw * 0.039));
 
       // Overview available canvas (right of `.hero` at opening, or right of `.all` at return-to-origin finale!)
-      const heroR = lerp(Math.min(vw * 0.31, 445), Math.min(vw * 0.34, 475), endW);
+      const heroR = lerp(Math.min(vw * 0.31, 445), Math.min(vw * 0.34, 475), smooth(closing));
       const availW = Math.max(400, vw - heroR - pad * 0.4);
       const mapAspect = availW / vh;
       const overviewScale = mapAspect < 1.38 ? (1.38 / mapAspect) * 0.98 : 1.0;
@@ -187,24 +189,25 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     } else {
       goalPos.copy(goalLook).add(tmp);
     }
-    wide = wideOf(p);
   }
 
   function frameView() {
     if (W <= 0 || H <= 0) return;
-    let ox = 0;
-    let oy = 0;
-    if (W / H >= 0.9) {
-      ox = Math.round(W * curShift);
-      oy = Math.round(H * 0.026);
-    } else {
-      ox = 0;
-      // where the look point stands, from the top: in a chapter the middle of the open strip, in the
-      // overview (the hero's headline above it, or the whole map at the end) well down the screen
+    const portrait = W / H < 0.9;
+    const ox = portrait ? 0 : Math.round(W * curShift);
+    let chapterOffset = H * 0.026;
+    let overviewOffset = chapterOffset;
+    if (portrait) {
+      // The chapter fills the strip above the sheet. The opening map leaves space for the headline.
       const chapterMid = W <= PHONE_MAX_W ? (PHONE_HEAD + H - PHONE_PEEK) / 2 : H * 0.28;
-      const mid = lerp(chapterMid, H * 0.72, smooth(wide));
-      oy = Math.round(H / 2 - mid);
+      chapterOffset = H / 2 - chapterMid;
+      overviewOffset = H / 2 - H * 0.72;
     }
+    if (phoneIndexTop !== undefined && closing > 0) {
+      // The closing map fits between the header and the top of the arriving project list.
+      overviewOffset = H / 2 - (PHONE_HEAD + phoneIndexTop) / 2;
+    }
+    const oy = Math.round(lerp(chapterOffset, overviewOffset, smooth(wide)));
     const fovChanged = Math.abs(camera.fov - curFov) > 1e-4;
     if (fovChanged) {
       camera.fov = curFov;
@@ -217,7 +220,8 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     }
   }
 
-  function setViewport(nextW: number, nextH: number) {
+  function setViewport(nextW: number, nextH: number, indexTop?: number) {
+    phoneIndexTop = nextW <= PHONE_MAX_W ? indexTop : undefined;
     W = nextW;
     H = nextH;
     camera.aspect = W / H;

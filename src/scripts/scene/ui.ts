@@ -154,8 +154,10 @@ export function createScrollNavigation(els: ScrollNavElements) {
     const inFinale = progress >= 0.996;
     finale = inFinale;
     if (allSection) {
-      allSection.classList.toggle('on', inFinale);
-      allSection.inert = !inFinale;
+      // On phones the list scrolls into view naturally during the pullback.
+      const showIndex = phone.matches ? progress >= CH[CH.length - 1].to : inFinale;
+      allSection.classList.toggle('on', showIndex);
+      allSection.inert = !showIndex;
       // Under reduced motion, and where the index is an ordinary list, every seal is stamped from the start.
       const stamping = dwellPx > 0 && !still;
       const q = stamping && inFinale ? clamp(over / dwellPx) : 0;

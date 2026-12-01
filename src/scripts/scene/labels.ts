@@ -317,22 +317,26 @@ export function createLabelSystem({
   function getActiveTextRects() {
     const out = [];
     const pad = 16;
+    // At the end of the phone track, the map scrolls away under the fixed header.
+    // Express screen rectangles in the same coordinate system as the projected names.
+    const indexOn = allSection?.classList.contains('on');
+    const pinTop = W <= 820 && indexOn ? pin.getBoundingClientRect().top : 0;
     if (header) {
       const hr = header.getBoundingClientRect();
-      out.push({ x0: 0, y0: 0, x1: W, y1: hr.bottom + 18 });
+      out.push({ x0: 0, y0: 0, x1: W, y1: hr.bottom - pinTop + 18 });
     }
     if (hero && !hero.classList.contains('off')) {
       const r = hero.getBoundingClientRect();
-      out.push({ x0: r.left - pad, y0: r.top - pad, x1: r.right + pad, y1: r.bottom + pad, overview: true });
+      out.push({ x0: r.left - pad, y0: r.top - pinTop - pad, x1: r.right + pad, y1: r.bottom - pinTop + pad, overview: true });
     }
-    if (allSection && allSection.classList.contains('on')) {
+    if (indexOn) {
       const r = allSection.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < H) {
+      if (r.bottom > pinTop && r.top < pinTop + H) {
         out.push({
           x0: 0,
-          y0: Math.max(0, r.top - 12),
+          y0: Math.max(0, r.top - pinTop - 12),
           x1: r.right - 18,
-          y1: Math.min(H, r.bottom + 12),
+          y1: Math.min(H, r.bottom - pinTop + 12),
           overview: true,
         });
       }
@@ -346,9 +350,9 @@ export function createLabelSystem({
         const isLeft = isTopLeft || (!isTopRight && p.classList.contains('side-left'));
         out.push({
           x0: isRight ? r.left + 22 : r.left - pad,
-          y0: r.top - 8,
+          y0: r.top - pinTop - 8,
           x1: isLeft ? r.right - 22 : r.right + pad,
-          y1: r.bottom + 8,
+          y1: r.bottom - pinTop + 8,
         });
       }
     }

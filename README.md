@@ -115,6 +115,7 @@ node scripts/qa/capture.mjs http://127.0.0.1:4372/ final-yue
 node scripts/qa/capture.mjs http://127.0.0.1:4372/en/ final-en
 node scripts/qa/compare.mjs /tmp/canclid-english-qa/baseline /tmp/canclid-english-qa/final-yue
 node scripts/qa/interactions.mjs http://127.0.0.1:4372/
+node scripts/qa/mobile-finale.mjs http://127.0.0.1:4372/
 node scripts/qa/fallback.mjs http://127.0.0.1:4372/ --viewports 1440x900,375x667,320x568
 node scripts/qa/benchmark.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ --rounds 3 --out /tmp/canclid-english-qa/perf-yue
 node scripts/qa/benchmark.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/en/ --rounds 3 --out /tmp/canclid-english-qa/perf-en

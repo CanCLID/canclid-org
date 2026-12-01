@@ -353,6 +353,9 @@ b {
 .stage {
   scroll-margin-top: 84px;
 }
+.map-track {
+  display: contents;
+}
 .pin {
   position: relative;
 }
@@ -2558,6 +2561,11 @@ a.wk:hover .ic,
   }
   .stop h3 {
     font-size: 23px;
+  }
+  /* The native list enters over the foot of the final view. Its map leaves with it
+     once the camera reaches the end of the scroll spacer. */
+  .js:not(.nogl) .map-track {
+    display: flow-root;
   }
   .js:not(.nogl) .all {
     width: auto;

@@ -294,7 +294,10 @@ async function startScene(gl: THREE.WebGLRenderer) {
     if (W !== viewW || H !== viewH) {
       viewW = W;
       viewH = H;
-      scrollCam.setViewport(W, H);
+      // At the end of the spacer the list has reached this height in the viewport.
+      // Read it only when fitting the camera, including when the browser bars resize the pin.
+      const indexTop = allSection && spacer ? allSection.offsetTop - spacer.offsetHeight : undefined;
+      scrollCam.setViewport(W, H, indexTop);
       play.setViewport(W, H);
       labelSys.setLabelViewport(W, H);
     }
