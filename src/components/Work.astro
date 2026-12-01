@@ -13,15 +13,22 @@
 // line more would cost the one screen it has to fit).
 import Jyutping from './Jyutping.astro';
 import Icon from './Icon.astro';
-import type { Project } from '../data/projects';
-const { project, single = false } = Astro.props as { project: Project; single?: boolean };
+import { assertEnglishProjects, type Project } from '../data/projects';
+const { project, single = false, locale = 'yue' } = Astro.props as { project: Project; single?: boolean; locale?: 'yue' | 'en' };
+if (locale === 'en') assertEnglishProjects();
+const copy = locale === 'en' ? project.en : { displayName: project.name, word: project.word, desc: project.desc };
+if (!copy) throw new Error(`Missing English project copy: ${project.name}`);
 const links = !single && project.links && project.links.length > 0 ? project.links : null;
 const Row = links ? 'div' : 'a';
 const rowAttrs = links ? {} : { href: project.url, target: '_blank', rel: 'noopener' };
 // The titles of the row: the name of the work, or the places it is listed in, each a link.
 const titles: { text: string; url?: string }[] = links
-  ? links.map((l) => ({ text: l.label, url: l.url }))
-  : [{ text: project.name }];
+  ? links.map((l) => {
+      const text = locale === 'en' ? l.enLabel : l.label;
+      if (!text?.trim()) throw new Error(`Missing ${locale} project link label: ${project.name}`);
+      return { text, url: l.url };
+    })
+  : [{ text: copy.displayName }];
 // A title in two scripts (Common Voice 粵語數據集, Chrome 版) is two parts, each of which breaks as a whole.
 const parts = (text: string) => {
   if (/^[\x00-\x7F]+$/.test(text)) return { ascii: true, mixed: null };
@@ -32,7 +39,7 @@ const parts = (text: string) => {
   <Row class:list={['wk', links && 'wk-m']} {...rowAttrs}>
     <span class="ww">
       <span class="wj" lang="yue-Latn" aria-hidden="true"><Jyutping text={project.word} /></span>
-      {project.word}
+      {copy.word}
     </span>
     <span class="wb">
       {titles.map((t) => {
@@ -45,13 +52,13 @@ const parts = (text: string) => {
           <span class="wn"><span class="wp">{t.text}</span></span>
         );
         return t.url ? (
-          <a class="wlk" href={t.url} target="_blank" rel="noopener" aria-label={`${project.name}（${t.text}）`}>
+          <a class="wlk" href={t.url} target="_blank" rel="noopener" aria-label={locale === 'en' ? `${copy.displayName} (${t.text})` : `${project.name}（${t.text}）`}>
             {title}
             <span class="wa"><Icon name="out" /></span>
           </a>
         ) : title;
       })}
-      <span class="wd">{project.desc}</span>
+      <span class="wd">{copy.desc}</span>
       {project.commands && (
         <span class="code" lang="en">
           {project.commands.map((c) => <code>{c}</code>)}

@@ -855,10 +855,9 @@ function registerJyutpingTypingDemo() {
     this.dataset.playing = String(nextPlaying);
 
     if (this.toggleBtn) {
-      const playLabel = this.toggleBtn.dataset.labelPlay ?? '繼續示範';
-      const pauseLabel = this.toggleBtn.dataset.labelPause ?? '暫停示範';
+      const label = nextPlaying ? this.toggleBtn.dataset.labelPause : this.toggleBtn.dataset.labelPlay;
       // Changing accessible label between Pause/Play must not pair with aria-pressed.
-      this.toggleBtn.setAttribute('aria-label', nextPlaying ? pauseLabel : playLabel);
+      if (label) this.toggleBtn.setAttribute('aria-label', label);
     }
 
     if (this.playIconEl && this.pauseIconEl) {

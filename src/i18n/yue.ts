@@ -1,10 +1,12 @@
 import type { PageMessages } from "./types";
 import { assertNonEmptyStrings } from "./validate";
+import { preservedContent } from "./preserved-content";
 
 // Original Cantonese copy, kept unchanged when the shared page was extracted.
 export const yue = {
     skip: "跳去主要內容",
     home: "主頁",
+    switchLanguage: "用英文閱讀呢頁",
     chapterNav: "章節",
     overview: "總覽",
     externalNav: "外部連結",
@@ -23,6 +25,7 @@ export const yue = {
     audioPlay: "播放原聲樣本",
     audioPause: "暫停原聲樣本",
     audioProgress: "原聲樣本播放進度",
+    audioGloss: preservedContent.audioQuote.text,
     playKeys: "W A S D 平移・Q E 旋轉・滾輪放大縮細・Esc 返回長卷",
     playGo: "我想玩呢幅地圖！",
     playBack: "返回長卷",
@@ -44,21 +47,24 @@ export const yue = {
     chapters: [
     {
         zh: "粵拼",
-        seal: "正音",
+        nav: "粵拼",
+        seal: preservedContent.seals[0],
         reach: "崇左花山岩畫・南寧龍象塔・英國駐北海領事館・湛江法國公使署・儋州東坡書院",
         say: "粵語拼音係技術建設嘅基礎。我哋團隊維護粵拼標準參考網站，並提供漢字粵拼轉換工具同學習工具。",
         cat: "粵拼",
     },
     {
         zh: "輸入法",
-        seal: "落字",
+        nav: "輸入法",
+        seal: preservedContent.seals[1],
         reach: "容縣真武閣・梧州龍母聖像・賀州黃姚古戲台・德慶悅城龍母廟・肇慶披雲樓",
         say: "粵拼輸入法係書寫粵文第一途徑，我哋係 rime-cantonese 嘅創始同維護團隊。rime-cantonese 係最廣泛使用嘅粵拼輸入法碼表，係搜狗粵拼、Gboard 粵拼、Linux 系統內置粵拼鍵盤背後嘅輸入法碼表。我哋團隊亦推動咗蘋果公司喺 macOS 同 iOS 系統內置鍵盤中加入粵拼。",
         cat: "輸入法",
     },
     {
         zh: "AI 工具",
-        seal: "辨文",
+        nav: "AI 工具",
+        seal: preservedContent.seals[2],
         reach: "梅關古道・韶關南華寺・順德清暉園",
         say: "我哋團隊係粵文篩選分類器 canto-filter 嘅創始同維護人。canto-filter 幫 Google 翻譯揾到足量嘅預訓練語料，谷歌翻譯因而",
         sayLink: {
@@ -71,7 +77,8 @@ export const yue = {
     },
     {
         zh: "語音數據集",
-        seal: "留聲",
+        nav: "語音數據集",
+        seal: preservedContent.seals[3],
         reach: "陳氏書院・廣東諮議局・廣州塔・開平瑞石樓・港澳中銀大廈",
         say: "紅木棉樹下、珠江兩岸、四邑僑鄉以至港澳海濱，張悦楷八十年代電台講古：188.25 個鐘，2,903,094 個字，人手轉寫同校對，以 CC0 開源放出，配合對話語料同語音識別評測。",
         cat: "語音數據集",

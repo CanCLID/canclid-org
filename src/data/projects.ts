@@ -1,8 +1,15 @@
+import { assertNonEmptyStrings } from '../i18n/validate';
+
 // Our projects. The site lists only the ones in `panelWorks` at the foot of this file. Only verified facts go here: names, descriptions and licences
 // come from the repositories and dataset pages themselves. `word` is the two-character
 // Cantonese word the page shows beside the project; its Jyutping is generated at build time.
 export const categories = ["粵拼", "輸入法", "AI 工具", "語音數據集"] as const;
 export type Category = (typeof categories)[number];
+export interface ProjectEnglish {
+  displayName: string;
+  word: string;
+  desc: string;
+}
 export interface Project {
   cat: Category;
   word: string;
@@ -11,11 +18,13 @@ export interface Project {
   licence: string;
   url: string;
   commands?: string[];
+  // Only projects selected by panelWorks need a translation; the build validates every displayed field.
+  en?: ProjectEnglish;
   // A work listed in more than one place (a browser extension in two stores). It is still one row on its panel,
   // with its word and its description once; where the other rows have the name it has one title link for each
   // entry here, and the entry's `label` is the text of the link (Work.astro, `.wk-m`). `url` stays the primary
   // link, which the index at the end of the scroll and the structured data use, under the work's `name`.
-  links?: { url: string; label: string }[];
+  links?: { url: string; label: string; enLabel?: string }[];
 }
 export const github = "https://github.com/CanCLID";
 export const huggingface = "https://huggingface.co/CanCLID";
@@ -25,6 +34,11 @@ export const projects: Project[] = [
     cat: "粵拼",
     word: "標準",
     name: "jyutping.org",
+    en: {
+      displayName: "jyutping.org",
+      word: "Standard",
+      desc: "Jyutping reference website",
+    },
     desc: "粵拼參考網站",
     licence: "MIT",
     url: "https://jyutping.org",
@@ -33,6 +47,11 @@ export const projects: Project[] = [
     cat: "粵拼",
     word: "工具",
     name: "inject-jyutping",
+    en: {
+      displayName: "inject-jyutping",
+      word: "Extension",
+      desc: "Add Jyutping to Chinese text on web pages",
+    },
     desc: "幫網頁漢字加註粵拼嘅瀏覽器擴充功能",
     licence: "BSD-2-Clause",
     url: "https://chromewebstore.google.com/detail/inject-jyutping/lfgpgjkjglogbndlkikjgbbfoiofbdjp?pli=1",
@@ -40,10 +59,12 @@ export const projects: Project[] = [
       {
         url: "https://chromewebstore.google.com/detail/inject-jyutping/lfgpgjkjglogbndlkikjgbbfoiofbdjp?pli=1",
         label: "注入粵拼 Chrome 版",
+        enLabel: "Chrome version",
       },
       {
         url: "https://addons.mozilla.org/en-US/firefox/addon/inject-jyutping/",
         label: "注入粵拼 Firefox 版",
+        enLabel: "Firefox version",
       },
     ],
   },
@@ -51,6 +72,11 @@ export const projects: Project[] = [
     cat: "粵拼",
     word: "標註",
     name: "ToJyutping",
+    en: {
+      displayName: "ToJyutping",
+      word: "Annotation",
+      desc: "Automatic Cantonese pronunciation annotation",
+    },
     desc: "粵語拼音自動標註工具",
     licence: "BSD-2-Clause",
     url: "https://github.com/CanCLID/ToJyutping",
@@ -58,10 +84,12 @@ export const projects: Project[] = [
       {
         url: "https://pypi.org/project/ToJyutping/",
         label: "ToJyutping",
+        enLabel: "ToJyutping",
       },
       {
         url: "https://www.npmjs.com/package/to-jyutping",
         label: "to-jyutping",
+        enLabel: "to-jyutping",
       },
     ],
     commands: ["pip install ToJyutping", "npm install to-jyutping"],
@@ -88,6 +116,11 @@ export const projects: Project[] = [
     cat: "輸入法",
     word: "詞庫",
     name: "rime-cantonese",
+    en: {
+      displayName: "rime-cantonese",
+      word: "Lexicon",
+      desc: "Upstream lexicon for Rime’s Cantonese Jyutping scheme",
+    },
     desc: "Rime 粵語拼音方案嘅上游詞表",
     licence: "CC-BY-4.0",
     url: "https://github.com/CanCLID/rime-cantonese-upstream",
@@ -96,6 +129,11 @@ export const projects: Project[] = [
     cat: "輸入法",
     word: "輸入法下載主頁",
     name: "jyutping.net",
+    en: {
+      displayName: "jyutping.net",
+      word: "Input",
+      desc: "Download Cantonese Jyutping input methods",
+    },
     desc: "粵語拼音輸入法下載網站",
     licence: "BSD-2-Clause",
     url: "https://jyutping.net",
@@ -138,6 +176,11 @@ export const projects: Project[] = [
     cat: "AI 工具",
     word: "粵文分類篩選器",
     name: "canto-filter",
+    en: {
+      displayName: "canto-filter",
+      word: "Filtering",
+      desc: "Cantonese corpus filter (canto-filter)",
+    },
     desc: "粵文語料篩選器（canto-filter）",
     licence: "MIT",
     url: "https://pypi.org/project/canto-filter/",
@@ -146,6 +189,11 @@ export const projects: Project[] = [
     cat: "AI 工具",
     word: "機械翻譯",
     name: "Google 翻譯",
+    en: {
+      displayName: "Google Translate",
+      word: "Translation",
+      desc: "Online machine translation to and from Cantonese",
+    },
     desc: "支援粵語互譯嘅線上機器翻譯",
     licence: "",
     url: "https://translate.google.com/?hl=zh-TW&tab=TT&sl=en&tl=yue&text=What%20do%20we%20eat%20tonight%3F&op=translate",
@@ -195,7 +243,13 @@ export const projects: Project[] = [
   {
     cat: "語音數據集",
     word: "語音合成",
+    // The project’s own English title: https://canclid.github.io/zoengjyutgaai/ (also its BibTeX title).
     name: "張悦楷講古語音數據集",
+    en: {
+      displayName: "The Zoeng Jyut Gaai Story-telling Speech Dataset",
+      word: "Synthesis",
+      desc: "Zoeng Jyut Gaai storytelling speech dataset",
+    },
     desc: "張悦楷講古語音數據集",
     licence: "CC0",
     url: "https://canclid.github.io/zoengjyutgaai/",
@@ -204,6 +258,11 @@ export const projects: Project[] = [
     cat: "語音數據集",
     word: "語音識別",
     name: "Common Voice 粵語數據集",
+    en: {
+      displayName: "Common Voice Cantonese Dataset",
+      word: "Recognition",
+      desc: "Mozilla’s open Cantonese speech dataset",
+    },
     desc: "Mozilla 開源粵語語音數據集",
     licence: "CC0-1.0",
     url: "https://commonvoice.mozilla.org/yue",
@@ -231,3 +290,17 @@ export const panelWorks: Record<Category, string[]> = {
 export const shown: Project[] = categories.flatMap((cat) =>
   panelWorks[cat].map(byName),
 );
+
+/** Only displayed projects are required; hidden catalogue entries remain untranslated. */
+export function assertEnglishProjects(items: readonly Project[] = shown): void {
+  for (const project of items) {
+    assertNonEmptyStrings({
+      displayName: project.en?.displayName,
+      word: project.en?.word,
+      desc: project.en?.desc,
+    }, `projects[${project.name}].en`);
+    for (const [index, link] of (project.links ?? []).entries()) {
+      assertNonEmptyStrings(link.enLabel, `projects[${project.name}].links[${index}].enLabel`);
+    }
+  }
+}

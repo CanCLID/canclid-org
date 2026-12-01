@@ -1,14 +1,20 @@
 import type { APIRoute } from 'astro';
 import { shown, categories, github, huggingface } from '../data/projects';
 import {
-  SITE_URL,
   ORG_NAME_ZH,
   ORG_NAME_EN,
   ORG_SHORT,
   CONTACT_EMAIL,
   MEMBER_CITIES,
   CONTACT_LINKS,
+  PAGE_DESC_EN,
+  getMemberCities,
+  getProjectContent,
+  getEnglishLinkLabel,
+  getCategoryLabel,
 } from '../data/seo';
+import { getLocaleConfig } from '../i18n/locales';
+import { englishName } from '../data/english-names';
 
 export const GET: APIRoute = () => {
   const catalog = categories
@@ -34,15 +40,29 @@ export const GET: APIRoute = () => {
     })
     .join('\n\n');
 
+  const englishIndex = categories.map((cat) => {
+    const items = shown.filter((p) => p.cat === cat).map((p) => {
+      const english = getProjectContent(p, 'en');
+      const licence = p.licence ? ` [${p.licence}]` : '';
+      const links = (p.links ?? []).map((link) => `[${getEnglishLinkLabel(link)}](${link.url})`);
+      const more = links.length ? ` — ${links.join(' / ')}` : '';
+      return `- [${english.displayName}](${p.url}): ${english.word} — ${english.desc}${licence}${more}`;
+    }).join('\n');
+    return `### ${getCategoryLabel(cat, 'en')}\n\n${items}`;
+  }).join('\n\n');
+
   const body = `# ${ORG_NAME_ZH} (${ORG_SHORT}) — Full Reference for AI & Search Agents
 
 Organization Name (Cantonese / Traditional Chinese): ${ORG_NAME_ZH}
 Organization Name (English): ${ORG_NAME_EN}
 Acronym: ${ORG_SHORT}
-Canonical Website: ${SITE_URL}/
+Canonical Website (Cantonese): ${getLocaleConfig('yue').url}
+Canonical Website (English): ${getLocaleConfig('en').url}
 Primary Language: Written Cantonese in Traditional Characters (yue-Hant)
-Target Region: Entire Cantonese-speaking linguistic region (Guangzhou, Hong Kong, Macao, Nanning, Wuzhou, Pearl River Delta, West River & Beibu Gulf corridors, and overseas Cantonese communities)
+Alternate Website Language: English (en)
+Target Region: Entire Cantonese-speaking linguistic region (${['廣州', '香港', '澳門', '南寧', '梧州', '珠江三角洲'].map(englishName).join(', ')}, ${englishName('西江')} & ${englishName('北部灣')} corridors, and overseas Cantonese communities)
 Member Locations: ${MEMBER_CITIES.join(', ')}
+Member Locations (English): ${getMemberCities('en').join(', ')}
 Contact Email: ${CONTACT_EMAIL}
 
 ## Overview
@@ -56,6 +76,16 @@ CanCLID (${ORG_NAME_EN}) builds and maintains open-source computational linguist
 4. **語音數據集 (Speech Corpora)**: Zoeng Jyut Gaai (張悦楷) 1980s Cantonese radio storytelling speech corpus (\`zoengjyutgaai\`: 188.25 hours, 2,903,094 characters, manually transcribed and proofread, released under CC0) and the Mozilla Common Voice Cantonese crowdsourced speech dataset (\`Common Voice 粵語數據集\`, CC0-1.0).
 
 These are the ${shown.length} projects the site presents. Every other repository and dataset is on the GitHub and Hugging Face organization pages listed under Official Channels.
+
+## English Introduction
+
+${PAGE_DESC_EN}
+
+Read the English page at ${getLocaleConfig('en').url} or the Cantonese page at ${getLocaleConfig('yue').url}. The pages describe the same workgroup and the same ${shown.length} projects. Dataset language remains Cantonese; an English description does not change the language of the recordings or transcripts.
+
+## English Project Index
+
+${englishIndex}
 
 ${catalog}
 
