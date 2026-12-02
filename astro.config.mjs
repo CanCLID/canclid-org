@@ -9,6 +9,8 @@ export default defineConfig({
   },
   vite: {
     build: {
+      // Safari 16.0–16.3 needs min/max-width queries for the phone layout.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16', 'ios16'],
       chunkSizeWarningLimit: 550,
       rolldownOptions: {
         output: {
