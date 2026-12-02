@@ -310,192 +310,6 @@ const googleFontHref =
                             </p>
                         </div>
 
-                        {chapters.map((ch, i) => {
-                            const side = CHAPTERS[i].side;
-                            const headingId = `ch${i}-h`;
-                            return (
-                                <article
-                                    class={`panel side-${side}${ch.cat === "輸入法" ? " ch-ime" : ch.cat === "AI 工具" ? " ch-ai" : ""}`}
-                                    id={`ch${i}`}
-                                    tabindex="-1"
-                                    aria-labelledby={headingId}
-                                >
-                                    <div class="panel-main">
-                                        <div class="ph-row">
-                                            <span class="seal" aria-hidden="true" lang={locale === "en" ? "yue-Hant" : undefined}>
-                                                {ch.seal}
-                                            </span>
-                                            <div>
-                                                <h2 class="ph" id={headingId}>
-                                                    {ch.zh}
-                                                    <span
-                                                        class="pj"
-                                                        lang="yue-Latn"
-                                                        aria-hidden="true"
-                                                    >
-                                                        <Jyutping text={yue.chapters[i].zh} />
-                                                    </span>
-                                                </h2>
-                                                <p class="reach">{ch.reach}</p>
-                                            </div>
-                                            <!-- A phone only (global.css, the block for narrow windows): the panel is a
-                                                 sheet that shows its title and two lines until this is pressed. -->
-                                            <button
-                                                class="sheet-tog"
-                                                type="button"
-                                                aria-expanded="false"
-                                            >
-                                                <span class="st-open">{t.expand}</span>
-                                                <span class="st-shut">{t.collapse}</span>
-                                                <svg
-                                                    class="ic"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    viewBox="0 0 24 24"
-                                                    width="16"
-                                                    height="16"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="1.6"
-                                                    aria-hidden="true"
-                                                >
-                                                    <path d="M6 14.5 12 8.5l6 6"></path>
-                                                </svg>
-                                            </button>
-                                        </div>
-
-                                        <p class="ps">
-                                            {ch.say}
-                                            {ch.sayLink && (
-                                                <a
-                                                    href={ch.sayLink.url}
-                                                    target="_blank"
-                                                    rel="noopener"
-                                                >
-                                                    {ch.sayLink.text}
-                                                </a>
-                                            )}
-                                            {ch.sayTail}
-                                        </p>
-
-                                        {ch.cat === "AI 工具" && (
-                                            <figure class="gt">
-                                                <picture>
-                                                    <source
-                                                        srcset="/img/google-translate-yue.webp"
-                                                        type="image/webp"
-                                                    />
-                                                    <img
-                                                        src="/img/google-translate-yue.png"
-                                                        width="960"
-                                                        height="491"
-                                                        loading="lazy"
-                                                        decoding="async"
-                                                        alt={t.translateAlt}
-                                                    />
-                                                </picture>
-                                            </figure>
-                                        )}
-
-                                        {ch.cat === "語音數據集" && (
-                                            <div class="zg-sample">
-                                                <p class="zg-quote" id="zg-quote" lang={locale === "en" ? "yue-Hant" : undefined}>
-                                                    <span>{preservedContent.audioQuote.parts[0]}</span>
-                                                    <span>
-                                                        {preservedContent.audioQuote.parts[1]}
-                                                    </span>
-                                                </p>
-                                                <p
-                                                    class="zg-jp"
-                                                    lang="yue-Latn"
-                                                    aria-hidden="true"
-                                                >
-                                                    <Jyutping text={preservedContent.audioQuote.text} />
-                                                </p>
-                                                {locale === "en" && <p class="zg-gloss" id="zg-gloss">{t.audioGloss}</p>}
-                                                <audio
-                                                    id="zg-audio"
-                                                    class="zg-audio"
-                                                    controls
-                                                    {...{ loading: "lazy" }}
-                                                    preload="none"
-                                                    src="/audio/saamgwokjinji-029-201.mp3"
-                                                    aria-describedby={locale === "en" ? "zg-quote zg-gloss" : "zg-quote"}
-                                                />
-                                                <div
-                                                    class="zg-ui"
-                                                    id="zg-ui"
-                                                    hidden
-                                                >
-                                                    <button
-                                                        type="button"
-                                                        class="zg-btn"
-                                                        id="zg-btn"
-                                                        data-playing="false"
-                                                        data-label-play={t.audioPlay}
-                                                        data-label-pause={t.audioPause}
-                                                        aria-label={t.audioPlay}
-                                                        aria-describedby={locale === "en" ? "zg-quote zg-gloss" : "zg-quote"}
-                                                    >
-                                                        <svg
-                                                            class="zg-ic zg-ic-play"
-                                                            viewBox="0 0 16 16"
-                                                            width="22"
-                                                            height="22"
-                                                            fill="currentColor"
-                                                            aria-hidden="true"
-                                                        >
-                                                            <path d="M3.5 2v12L14 8 3.5 2Z" />
-                                                        </svg>
-                                                        <svg
-                                                            class="zg-ic zg-ic-pause"
-                                                            viewBox="0 0 16 16"
-                                                            width="22"
-                                                            height="22"
-                                                            fill="currentColor"
-                                                            aria-hidden="true"
-                                                        >
-                                                            <path d="M3.4 2.4h2.9v11.2H3.4V2.4Zm6.3 0h2.9v11.2H9.7V2.4Z" />
-                                                        </svg>
-                                                    </button>
-                                                    <input
-                                                        type="range"
-                                                        class="zg-seek"
-                                                        id="zg-seek"
-                                                        min="0"
-                                                        max="7.62"
-                                                        step="0.02"
-                                                        value="0"
-                                                        aria-label={t.audioProgress}
-                                                    />
-                                                    <span
-                                                        class="zg-time"
-                                                        id="zg-time"
-                                                        lang="en"
-                                                    >
-                                                        0:00 / 0:08
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {ch.works.length > 0 && (
-                                            <ul class="wl" role="list">
-                                                {ch.works.map((n) => (
-                                                    <Work project={byName(n)} locale={locale} />
-                                                ))}
-                                            </ul>
-                                        )}
-                                    </div>
-
-                                    {ch.cat === "輸入法" && (
-                                        <div class="ime-aside">
-                                            <JyutpingTypingDemo locale={locale} />
-                                        </div>
-                                    )}
-                                </article>
-                            );
-                        })}
-
                         <div class="play" inert>
                             <p class="play-keys" id="play-keys">
                                 {t.playKeys}
@@ -509,6 +323,198 @@ const googleFontHref =
                                     {t.playBack}
                                 </span>
                             </button>
+                        </div>
+                    </div>
+
+                    <div class="chapter-layer">
+                        <div class="chapter-screen">
+                            {chapters.map((ch, i) => {
+                                const side = CHAPTERS[i].side;
+                                const headingId = `ch${i}-h`;
+                                return (
+                                    <div class="chapter-run" style={`--from:${CHAPTERS[i].from}; --duration:${CHAPTERS[i].to - CHAPTERS[i].from}`}>
+                                        <article
+                                            class={`panel side-${side}${ch.cat === "輸入法" ? " ch-ime" : ch.cat === "AI 工具" ? " ch-ai" : ""}`}
+                                            id={`ch${i}`}
+                                            tabindex="-1"
+                                            aria-labelledby={headingId}
+                                        >
+                                            <div class="panel-main">
+                                                <div class="ph-row">
+                                                    <span class="seal" aria-hidden="true" lang={locale === "en" ? "yue-Hant" : undefined}>
+                                                        {ch.seal}
+                                                    </span>
+                                                    <div>
+                                                        <h2 class="ph" id={headingId}>
+                                                            {ch.zh}
+                                                            <span
+                                                                class="pj"
+                                                                lang="yue-Latn"
+                                                                aria-hidden="true"
+                                                            >
+                                                                <Jyutping text={yue.chapters[i].zh} />
+                                                            </span>
+                                                        </h2>
+                                                        <p class="reach">{ch.reach}</p>
+                                                    </div>
+                                                    <!-- A phone only (global.css, the block for narrow windows): the panel is a
+                                                         sheet that shows its title and two lines until this is pressed. -->
+                                                    <button
+                                                        class="sheet-tog"
+                                                        type="button"
+                                                        aria-expanded="false"
+                                                    >
+                                                        <span class="st-open">{t.expand}</span>
+                                                        <span class="st-shut">{t.collapse}</span>
+                                                        <svg
+                                                            class="ic"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                            viewBox="0 0 24 24"
+                                                            width="16"
+                                                            height="16"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            stroke-width="1.6"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <path d="M6 14.5 12 8.5l6 6"></path>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+
+                                                <p class="ps">
+                                                    {ch.say}
+                                                    {ch.sayLink && (
+                                                        <a
+                                                            href={ch.sayLink.url}
+                                                            target="_blank"
+                                                            rel="noopener"
+                                                        >
+                                                            {ch.sayLink.text}
+                                                        </a>
+                                                    )}
+                                                    {ch.sayTail}
+                                                </p>
+
+                                                {ch.cat === "AI 工具" && (
+                                                    <figure class="gt">
+                                                        <picture>
+                                                            <source
+                                                                srcset="/img/google-translate-yue.webp"
+                                                                type="image/webp"
+                                                            />
+                                                            <img
+                                                                src="/img/google-translate-yue.png"
+                                                                width="960"
+                                                                height="491"
+                                                                loading="lazy"
+                                                                decoding="async"
+                                                                alt={t.translateAlt}
+                                                            />
+                                                        </picture>
+                                                    </figure>
+                                                )}
+
+                                                {ch.cat === "語音數據集" && (
+                                                    <div class="zg-sample">
+                                                        <p class="zg-quote" id="zg-quote" lang={locale === "en" ? "yue-Hant" : undefined}>
+                                                            <span>{preservedContent.audioQuote.parts[0]}</span>
+                                                            <span>
+                                                                {preservedContent.audioQuote.parts[1]}
+                                                            </span>
+                                                        </p>
+                                                        <p
+                                                            class="zg-jp"
+                                                            lang="yue-Latn"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <Jyutping text={preservedContent.audioQuote.text} />
+                                                        </p>
+                                                        {locale === "en" && <p class="zg-gloss" id="zg-gloss">{t.audioGloss}</p>}
+                                                        <audio
+                                                            id="zg-audio"
+                                                            class="zg-audio"
+                                                            controls
+                                                            {...{ loading: "lazy" }}
+                                                            preload="none"
+                                                            src="/audio/saamgwokjinji-029-201.mp3"
+                                                            aria-describedby={locale === "en" ? "zg-quote zg-gloss" : "zg-quote"}
+                                                        />
+                                                        <div
+                                                            class="zg-ui"
+                                                            id="zg-ui"
+                                                            hidden
+                                                        >
+                                                            <button
+                                                                type="button"
+                                                                class="zg-btn"
+                                                                id="zg-btn"
+                                                                data-playing="false"
+                                                                data-label-play={t.audioPlay}
+                                                                data-label-pause={t.audioPause}
+                                                                aria-label={t.audioPlay}
+                                                                aria-describedby={locale === "en" ? "zg-quote zg-gloss" : "zg-quote"}
+                                                            >
+                                                                <svg
+                                                                    class="zg-ic zg-ic-play"
+                                                                    viewBox="0 0 16 16"
+                                                                    width="22"
+                                                                    height="22"
+                                                                    fill="currentColor"
+                                                                    aria-hidden="true"
+                                                                >
+                                                                    <path d="M3.5 2v12L14 8 3.5 2Z" />
+                                                                </svg>
+                                                                <svg
+                                                                    class="zg-ic zg-ic-pause"
+                                                                    viewBox="0 0 16 16"
+                                                                    width="22"
+                                                                    height="22"
+                                                                    fill="currentColor"
+                                                                    aria-hidden="true"
+                                                                >
+                                                                    <path d="M3.4 2.4h2.9v11.2H3.4V2.4Zm6.3 0h2.9v11.2H9.7V2.4Z" />
+                                                                </svg>
+                                                            </button>
+                                                            <input
+                                                                type="range"
+                                                                class="zg-seek"
+                                                                id="zg-seek"
+                                                                min="0"
+                                                                max="7.62"
+                                                                step="0.02"
+                                                                value="0"
+                                                                aria-label={t.audioProgress}
+                                                            />
+                                                            <span
+                                                                class="zg-time"
+                                                                id="zg-time"
+                                                                lang="en"
+                                                            >
+                                                                0:00 / 0:08
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                                {ch.works.length > 0 && (
+                                                    <ul class="wl" role="list">
+                                                        {ch.works.map((n) => (
+                                                            <Work project={byName(n)} locale={locale} />
+                                                        ))}
+                                                    </ul>
+                                                )}
+                                            </div>
+
+                                            {ch.cat === "輸入法" && (
+                                                <div class="ime-aside">
+                                                    <JyutpingTypingDemo locale={locale} />
+                                                </div>
+                                            )}
+                                        </article>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
 

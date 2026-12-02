@@ -25,29 +25,54 @@ export function createScrollNavigation(els: ScrollNavElements) {
   // this page visit: scrolling, changing chapters and resizing never forget it; only 「收埋」 closes it.
   const phone = window.matchMedia('(max-width: 820px)');
   let sheetsExpanded = false;
+  const pin = stage.querySelector<HTMLElement>('.pin')!;
+  const header = document.querySelector<HTMLElement>('.hd')!;
+  const isPinnedMode = () => !document.documentElement.classList.contains('nogl');
+  const sheetIsTall = (panel: HTMLElement) => panel.offsetHeight > pin.clientHeight - header.offsetHeight;
+
+  function fitSheets() {
+    if (!phone.matches || !isPinnedMode()) return;
+    const viewport = pin.clientHeight;
+    const available = viewport - header.offsetHeight;
+    const heights = panels.map(panel => panel.getBoundingClientRect().height);
+    // Even at large text sizes, give each article enough document travel to reach its last link.
+    const minSpan = Math.max(0, ...heights.map((h, i) => (h - available + 2) / (CH[i].to - CH[i].from)));
+    stage.style.setProperty('--sheet-viewport', `${viewport}px`);
+    stage.style.setProperty('--min-sheet-span', `${Math.ceil(minSpan)}px`);
+    panels.forEach((panel, i) => panel.style.setProperty('--sheet-height', `${heights[i]}px`));
+  }
+  const sheetResize = new ResizeObserver(fitSheets);
+  for (const el of [pin, header, ...panels]) sheetResize.observe(el);
   function setSheet(panel: HTMLElement, open: boolean) {
     if (panel.classList.contains('open') === open) return;
     panel.classList.toggle('open', open);
     panel.querySelector('.sheet-tog')?.setAttribute('aria-expanded', String(open));
   }
-  function chooseSheetExpansion(open: boolean) {
+  function chooseSheetExpansion(panel: HTMLElement, open: boolean) {
+    const index = panels.indexOf(panel);
+    const oldSpan = scrollSpan();
     sheetsExpanded = open;
-    for (const panel of panels) {
-      setSheet(panel, open);
-      if (!open) panel.scrollTop = 0;
+    for (const sheet of panels) setSheet(sheet, open);
+    fitSheets();
+    const span = scrollSpan();
+    // An oversized article opens at its heading even when tapped halfway through a chapter.
+    const readFromTop = open && sheetIsTall(panel);
+    if (readFromTop || span !== oldSpan) {
+      const y = readFromTop ? Math.ceil(CH[index].from * span) : progress * span;
+      window.scrollTo({ top: window.scrollY + stage.getBoundingClientRect().top + y, behavior: 'instant' });
     }
   }
   for (const panel of panels) {
     panel.querySelector('.sheet-tog')?.addEventListener('click', (e) => {
       if (!phone.matches || !isPinnedMode()) return;
       e.stopPropagation();
-      chooseSheetExpansion(!sheetsExpanded);
+      chooseSheetExpansion(panel, !sheetsExpanded);
     });
     // shut, the whole sheet is the button: anywhere on it opens it
     panel.addEventListener('click', (e) => {
       if (!phone.matches || !isPinnedMode() || panel.classList.contains('open')) return;
       if ((e.target as Element).closest('a, button, input, audio')) return;
-      chooseSheetExpansion(true);
+      chooseSheetExpansion(panel, true);
     });
   }
 
@@ -97,8 +122,6 @@ export function createScrollNavigation(els: ScrollNavElements) {
     el.addEventListener('focusin', on);
     el.addEventListener('focusout', off);
   });
-
-  const isPinnedMode = () => !document.documentElement.classList.contains('nogl');
 
   function scrollSpan() {
     if (spacer && spacer.offsetHeight > 0) return spacer.offsetHeight;
@@ -224,7 +247,8 @@ export function createScrollNavigation(els: ScrollNavElements) {
       const idx = Number(m.dataset.idx);
       const r = stage.getBoundingClientRect();
       const span = scrollSpan();
-      const targetP = idx === -1 ? 0 : CH[idx].from + 0.025;
+      const tallSheet = idx >= 0 && phone.matches && sheetsExpanded && sheetIsTall(panels[idx]);
+      const targetP = idx === -1 ? 0 : CH[idx].from + (tallSheet ? 1 / span : 0.025);
       window.scrollTo({
         top: window.scrollY + r.top + span * targetP,
         behavior: still ? 'auto' : 'smooth',

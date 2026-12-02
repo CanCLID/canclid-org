@@ -34,6 +34,10 @@ try {
           checks.sheets = [];
           const assertSheetState = async (index, expanded) => {
             const panel = page.locator('.panel').nth(index);
+            await page.waitForFunction(i => {
+              const el = document.querySelectorAll('.panel')[i];
+              return el?.classList.contains('on') && !el.inert;
+            }, index, { timeout: 8000 });
             const toggle = panel.locator('.sheet-tog');
             const state = {
               open: await panel.evaluate(el => el.classList.contains('open')),
@@ -43,7 +47,6 @@ try {
             const expectedLabel = label === 'en' ? (expanded ? 'Collapse' : 'Expand') : (expanded ? '收埋' : '展開');
             assert(state.open === expanded && state.ariaExpanded === String(expanded), `${label} chapter ${index + 1}: sheet expansion and ARIA did not match ${expanded}.`);
             assert(state.text === expectedLabel, `${label} chapter ${index + 1}: expected ${expectedLabel}, got ${state.text}.`);
-            assert(await panel.evaluate(el => el.classList.contains('on') && !el.inert), `${label} chapter ${index + 1}: active sheet is hidden or inert.`);
             return state;
           };
           for (const [index, fraction] of [.17, .337, .56, .835].entries()) {
@@ -55,9 +58,46 @@ try {
               await toggle.click();
             }
             const beforeScroll = await assertSheetState(index, true);
+            const sheet = await panel.evaluate(el => {
+              const { left, right, top, bottom } = el.getBoundingClientRect();
+              const visibleTop = Math.max(top, document.querySelector('.hd').getBoundingClientRect().bottom);
+              const visibleBottom = Math.min(bottom, innerHeight);
+              const x = (left + right) / 2;
+              const y = (visibleTop + visibleBottom) / 2;
+              const overflowY = getComputedStyle(el).overflowY;
+              return {
+                x, y, pageY: scrollY, sheetY: el.scrollTop,
+                innerScroller: overflowY === 'scroll' || (overflowY === 'auto' && el.scrollHeight > el.clientHeight + 1),
+                underPointer: visibleBottom > visibleTop && el.contains(document.elementFromPoint(x, y)),
+              };
+            });
+            assert(sheet.underPointer && !sheet.innerScroller,
+              `${label} chapter ${index + 1}: expanded sheet must be visible without its own scrollbar: ${JSON.stringify(sheet)}`);
+            if (index === 2) {
+              checks.aiSheet = await panel.evaluate(async el => {
+                const image = el.querySelector('.gt img');
+                await image.decode();
+                const lastLink = [...el.querySelectorAll('.wl a[href]')].at(-1);
+                const headerBottom = document.querySelector('.hd').getBoundingClientRect().bottom;
+                const fits = node => {
+                  const r = node.getBoundingClientRect();
+                  return r.width > 0 && r.height > 0 && r.top >= headerBottom - 1 && r.bottom <= innerHeight + 1;
+                };
+                const link = lastLink.getBoundingClientRect();
+                return {
+                  article: fits(el), paragraph: fits(el.querySelector('.ps')), image: fits(image), finalLink: fits(lastLink),
+                  linkReachable: lastLink.contains(document.elementFromPoint(link.x + link.width / 2, link.y + link.height / 2)),
+                };
+              });
+              assert(Object.values(checks.aiSheet).every(Boolean),
+                `${label}: expanded AI article, translation image and last link should be visible together: ${JSON.stringify(checks.aiSheet)}`);
+            }
             await page.screenshot({ path: join(out, `${label}-${width}-chapter${index + 1}-open.png`) });
-            await page.evaluate(() => scrollBy(0, 80));
-            await page.waitForTimeout(300);
+            await page.mouse.move(sheet.x, sheet.y);
+            await page.mouse.wheel(0, 80);
+            await page.waitForFunction(start => scrollY > start, sheet.pageY, { timeout: 5000 });
+            assert(await panel.evaluate((el, start) => el.scrollTop === start, sheet.sheetY),
+              `${label} chapter ${index + 1}: scrolling over the expanded sheet moved its contents internally.`);
             const afterScroll = await assertSheetState(index, true);
             checks.sheets.push({ chapter: index + 1, expanded: true, inheritedFromPreviousChapter: index > 0, persistedAfterPageScroll: true, beforeScroll, afterScroll });
             await checkHan(`chapter ${index + 1} sheet interaction`);
@@ -76,7 +116,7 @@ try {
           const resize = await page.evaluate(async () => {
             const pin = document.querySelector('.pin');
             const canvas = pin.querySelector('.gl');
-            const sheet = pin.querySelector('.panel.on');
+            const sheet = document.querySelector('.stage .panel.on');
             const labels = [...pin.querySelectorAll('.lb')].filter(el => Number(el.style.opacity) > .35);
             const projected = labels.map(el => el.style.transform);
             const height = pin.clientHeight;
@@ -117,6 +157,35 @@ try {
             `${label}: browser-bar resize allocated an intermediate or duplicate buffer: ${JSON.stringify(resize)}`);
           assert(resize.labelsMoved && resize.sheetAtFoot && resize.pageHeightStable,
             `${label}: pin contents or page height lost their position during browser-bar resize: ${JSON.stringify(resize)}`);
+
+          await page.setViewportSize({ width: 320, height: 568 });
+          await page.locator('.mark[href="#ch3"]').click();
+          const speech = page.locator('#ch3');
+          await assertSheetState(3, false);
+          await speech.locator('.sheet-tog').click();
+          await assertSheetState(3, true);
+          const start = await speech.evaluate(el => ({
+            y: scrollY, headerBottom: document.querySelector('.hd').getBoundingClientRect().bottom,
+            headingTop: el.querySelector('h2').getBoundingClientRect().top,
+            remaining: [...el.querySelectorAll('.wl a[href]')].at(-1).getBoundingClientRect().bottom - innerHeight,
+          }));
+          assert(start.headingTop >= start.headerBottom - 1 && start.headingTop < 568,
+            `${label}: Speech sheet should open at its heading: ${JSON.stringify(start)}`);
+          const travel = Math.max(0, Math.ceil(start.remaining) + 12);
+          if (travel > 0) {
+            await page.mouse.move(160, 500);
+            await page.mouse.wheel(0, travel);
+            await page.waitForFunction(y => scrollY >= y - 1, start.y + travel, { timeout: 5000 });
+          }
+          await assertSheetState(3, true);
+          const end = await speech.locator('.wl a[href]').last().evaluate(link => {
+            const rect = link.getBoundingClientRect();
+            return { bottom: rect.bottom, hit: link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)) };
+          });
+          assert(end.bottom <= 569 && end.hit && await speech.evaluate(el => el.scrollTop === 0),
+            `${label}: document scrolling should reveal the last Speech link: ${JSON.stringify(end)}`);
+          checks.oversizedSpeech = { start, travel, end };
+          await page.setViewportSize({ width, height });
           save();
         } else {
           await jump(page, .337);
