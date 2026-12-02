@@ -2,8 +2,10 @@
 // Keep Chinese identity keys; only display names are translated.
 const englishNames: Readonly<Record<string, string>> = {
   "百色": "Pak-shik",
+  "憑祥": "Pingsiang",
   "崇左": "Sungzo",
   "南寧": "Nanning",
+  "東興": "Tong-hing",
   "防城港": "Fongsinggong",
   "欽州": "Yamchow",
   "北海": "Pakhoi",
@@ -31,6 +33,7 @@ const englishNames: Readonly<Record<string, string>> = {
   "四會": "Szewui",
   "清遠": "Tsing Yuen",
   "英德": "Ying Tak",
+  "樂昌": "Lokchong",
   "韶關": "Shiu Kwan",
   "增城": "Tsangsheng",
   "惠州": "Waichow",

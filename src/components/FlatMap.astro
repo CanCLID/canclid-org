@@ -13,6 +13,10 @@ const name = (item: { n: string; en?: string }) => {
 };
 const xy = ([lon, lat]: [number, number]) => [(lon - 106.0) * 136, (26.1 - lat) * 124];
 const poly = (pts: [number, number][]) => pts.map((p) => xy(p).map((v) => v.toFixed(1)).join(',')).join(' ');
+// Place secondary labels on the clear side of the river or coastline in this fixed overview.
+const secondaryAnchors = new Map<string, 'start' | 'end'>([
+  ['憑祥', 'end'], ['東興', 'end'], ['樂昌', 'start'],
+]);
 ---
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 990" role="img" aria-label={copy.flatMapLabel}>
   <polyline points={poly(NGLING_BOUNDARY)} fill="none" stroke="#8C3A2B" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.65" />
@@ -33,12 +37,13 @@ const poly = (pts: [number, number][]) => pts.map((p) => xy(p).map((v) => v.toFi
     />
   ))}
   <polyline points={poly(STEM)} fill="none" stroke="#4580AE" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
-  {CITY.filter((c) => c.rank === 1).map((c) => {
+  {CITY.filter((c) => c.rank === 1 || secondaryAnchors.has(c.n)).map((c) => {
     const [x, y] = xy([c.lon, c.lat]);
+    const anchor = secondaryAnchors.get(c.n) ?? 'start';
     return (
       <g>
         <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={c.member ? 4.6 : 3.2} fill={c.member ? '#C83422' : '#F5F5F5'} stroke={c.member ? '#C83422' : '#12151C'} stroke-width="1.2" />
-        <text x={(x + 7).toFixed(0)} y={(y + 5).toFixed(0)} font-size="14" fill="#12151C">{name(c)}</text>
+        <text x={(x + (anchor === 'end' ? -7 : 7)).toFixed(0)} y={(y + 5).toFixed(0)} text-anchor={anchor} font-size={c.rank === 1 ? 14 : 13} fill="#12151C">{name(c)}</text>
       </g>
     );
   })}

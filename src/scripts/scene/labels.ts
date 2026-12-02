@@ -1,5 +1,5 @@
 // @ts-nocheck
-// 60 Cantonese city markers, off-scene 3D raycast hover/tap proxies & collision-free Syun-paper cartouche placement.
+// City markers, off-scene 3D raycast hover/tap proxies & collision-free Syun-paper cartouche placement.
 import * as THREE from 'three';
 import { DATA } from '../../data/river';
 import { RED, INK, GROUND, TELE_MUL, v3, clamp } from './constants';
@@ -25,7 +25,7 @@ export function createLabelSystem({
   const tmp = new THREE.Vector3();
   const scrollHint = hero?.querySelector('.hint');
 
-  // ---- 6. Ground 3-Tier Cantonese City Marks (60 Cities) & Collision-Free Ink Scroll Labels
+  // ---- 6. Ground 3-Tier Cantonese City Marks & Collision-Free Ink Scroll Labels
   // The marks lie on the ground and never change, so the whole map's are two meshes, not two for every
   // city: the solid discs and rings in one, the see-through rings in the other, with colour and
   // opacity on the vertices.

@@ -1,7 +1,7 @@
 // Geography of the 西江 & 嶺南 pseudo-3D Gungbat scroll, as longitude and latitude.
 // - Coastlines & islands: 1:10m Natural Earth (`./coastline`)
 // - West River main stem (166 pts) & 40 major/secondary tributaries + Pearl River Delta waterways: `./hydrography`
-// - 60 Cantonese-speaking cities across 邕潯、勾漏、欽廉、廣府、四邑、香山、高陽、吳化 dialect corridors.
+// - 63 cities across 邕潯、勾漏、欽廉、廣府、四邑、香山、高陽、吳化 dialect corridors.
 import { LAND_POLYS, COAST_STROKES } from './coastline';
 import { STEM_LL, BRANCHES_LL, PINCH_AT } from './hydrography';
 
@@ -21,7 +21,7 @@ export const BRANCH: Record<string, LL[]> = Object.fromEntries(
 export const COAST = COAST_STROKES;
 
 /**
- * 60 Cantonese-speaking cities along the West River, Pearl River Delta, Beibu Gulf, and Western Guangdong:
+ * City markers across Lingnan and the Beibu Gulf:
  * - rank 1: Metropolitan & prefecture-level Cantonese hubs (shown in overview + zoomed)
  * - rank 2: Major river-confluence & dialect-corridor cities (shown as camera approaches)
  * - rank 3: Historic riverside Cantonese county towns (shown at close scroll range)
@@ -29,8 +29,10 @@ export const COAST = COAST_STROKES;
 export const CITY = [
   // ---- 桂西／桂南／桂東南：右江、左江、邕江、鬱江、潯江、北流河（繡江）、南流江、欽廉海岸 ----
   { n: '百色', en: "Pak-shik", lon: 106.63, lat: 23.89, member: false, rank: 1 },
+  { n: '憑祥', en: "Pingsiang", lon: 106.76, lat: 22.10, member: false, rank: 2 },
   { n: '崇左', en: "Sungzo", lon: 107.36, lat: 22.40, member: false, rank: 1 },
   { n: '南寧', en: "Nanning", lon: 108.33, lat: 22.81, member: true, rank: 1 },
+  { n: '東興', en: "Tong-hing", lon: 107.97, lat: 21.55, member: false, rank: 2 },
   { n: '防城港', en: "Fongsinggong", lon: 108.35, lat: 21.69, member: false, rank: 2 },
   { n: '欽州', en: "Yamchow", lon: 108.64, lat: 21.97, member: false, rank: 1 },
   { n: '北海', en: "Pakhoi", lon: 109.12, lat: 21.48, member: false, rank: 1 },
@@ -59,9 +61,10 @@ export const CITY = [
   { n: '肇慶', en: "Shiuhing", lon: 112.46, lat: 23.05, member: false, rank: 1 },
   { n: '四會', en: "Szewui", lon: 112.70, lat: 23.34, member: false, rank: 2 },
 
-  // ---- 北江與東江走廊（韶關、英德、清遠、增城、惠州） ----
+  // ---- 北江與東江走廊（樂昌、韶關、英德、清遠、增城、惠州） ----
   { n: '清遠', en: "Tsing Yuen", lon: 113.06, lat: 23.68, member: false, rank: 1 },
   { n: '英德', en: "Ying Tak", lon: 113.40, lat: 24.18, member: false, rank: 3 },
+  { n: '樂昌', en: "Lokchong", lon: 113.35, lat: 25.13, member: false, rank: 2 },
   { n: '韶關', en: "Shiu Kwan", lon: 113.55, lat: 24.80, member: false, rank: 1 },
   { n: '增城', en: "Tsangsheng", lon: 113.83, lat: 23.29, member: false, rank: 3 },
   { n: '惠州', en: "Waichow", lon: 114.41, lat: 23.09, member: false, rank: 2 },
@@ -291,7 +294,7 @@ export interface CameraKey {
 //  ・開卷同收卷嘅全景：望嘅位向東移咗 1.04 度（111.90°E）。手機條直條闊度裝唔晒由南寧到香港成幅圖，本來對住中間
 //    （110.86°E）嘅話廣州喺最右邊度、珠三角切咗出去；用戶話要向東移少少先睇到珠三角。而家右邊係廣州、珠海同珠江口，
 //    左邊到湛江、鬱林為止，南寧同北海喺畫面外面（佢哋喺「粵拼」同「輸入法」嘅鏡頭有自己嘅位）。
-//  ・粵拼鏡頭一：望嘅位向西移，崇左花山岩畫同南寧龍象塔一上一下；以前淨係見到南寧同下面半個北部灣。
+//  ・粵拼鏡頭一：由憑祥、崇左慢慢向東望南寧；章頭向西多少少，窄屏都顯示得晒憑祥個名。
 //  ・粵拼鏡頭二：連方向都轉咗，由南偏西望北偏東（N25°E，桌面係 N68.5°E），等湛江（醒獅、公使署）喺上面、
 //    儋州東坡書院喺下面，啱直條。桌面嗰個方向兩樣嘢一左一右，手機度一係入唔晒，一係中間全部係海。
 //  ・輸入法鏡頭一：望嘅位向東移，北海領事館同湛江醒獅、公使署都入鏡。
@@ -304,7 +307,7 @@ const KEYS: CameraKey[] = [
   { p: 0.00, look: W(110.86, 23.10), off: [0.0, 7.12, 7.52], shift: -0.142, fov: 12.5, m: { look: W(111.90, 23.10) } },
   { p: 0.06, look: W(110.84, 23.08), off: [0.0, 6.96, 7.36], shift: -0.142, fov: 12.5, m: { look: W(111.88, 23.08) } },
   // 第 1 章「粵拼」鏡頭一（左側面板，地圖右置）：精確對齊 Google Earth 33.3° 斜俯角與 N41°E（西南向東北）視角
-  { p: 0.10, look: W(108.38, 22.26), off: [-1.95, 1.95, 2.24], shift: -0.165, fov: 34, m: { look: W(107.85, 22.45) } },
+  { p: 0.10, look: W(108.38, 22.26), off: [-1.95, 1.95, 2.24], shift: -0.165, fov: 34, m: { look: W(107.55, 22.45) } },
   { p: 0.15, look: W(108.48, 22.34), off: [-1.86, 1.86, 2.14], shift: -0.165, fov: 34, m: { look: W(107.95, 22.50) } },
   // 第 1 章鏡頭二（全卷第二個鏡頭）：由北部灣西南面望向東北偏東（N68.5°E）、俯角 32.6°。方向同俯角係照用戶畀嘅
   // Google Earth 截圖擬合出嚟嘅（用 12 個城市喺截圖入面嘅位置，誤差係畫面高度嘅 1.2%）：左邊北海，中間湛江、茂名，

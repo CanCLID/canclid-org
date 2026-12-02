@@ -21,7 +21,7 @@ const canonical = (await Promise.all(Object.keys(groups).map(async category =>
 const annotations = (await Promise.all(['cities', 'geography', 'culture'].map(group =>
   readJSON(`docs/name-review/${group}.json`)
 ))).flat();
-assert.equal(canonical.length, 151, 'Review must cover exactly 151 research records');
+assert.equal(canonical.length, 154, 'Review must cover exactly 154 research records');
 assert.equal(annotations.length, canonical.length, 'Review annotations must cover every research record');
 const byName = new Map();
 for (const note of annotations) {
@@ -49,7 +49,7 @@ const records = canonical.map(({ category, research }) => {
 });
 for (const name of byName.keys()) assert.ok(names.has(name), `Annotation has no research record: ${name}`);
 const counts = Object.fromEntries(Object.keys(kinds).map(kind => [kind, records.filter(row => row.research.sourceType === kind).length]));
-assert.deepEqual(counts, { historical: 106, official: 19, jyutping: 24, editorial: 2 }, 'Classification changed: review the stated coverage deliberately');
+assert.deepEqual(counts, { historical: 109, official: 19, jyutping: 24, editorial: 2 }, 'Classification changed: review the stated coverage deliberately');
 const digest = createHash('sha256').update(JSON.stringify(records)).digest('hex');
 
 function normalizeText(value) {

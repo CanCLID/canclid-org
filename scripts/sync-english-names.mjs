@@ -31,7 +31,7 @@ for (const row of records) {
 
 const riverPath = 'src/data/river.ts';
 const river = await readFile(riverPath, 'utf8');
-const expectedCounts = { CITY: 60, RIVER: 25, PEAKS: 23, CULTURE: 33 };
+const expectedCounts = { CITY: 63, RIVER: 25, PEAKS: 23, CULTURE: 33 };
 let updatedRiver = river;
 const sections = [];
 for (const [group, count] of Object.entries(expectedCounts)) {

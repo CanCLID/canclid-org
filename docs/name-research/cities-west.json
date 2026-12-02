@@ -23,6 +23,27 @@
     ]
   },
   {
+    "n": "憑祥",
+    "en": "Pingsiang",
+    "sourceType": "historical",
+    "sourceTitle": "Chinese Maritime Customs, M. Cupelli, “Lungchow: Trade Report for the Year 1925”, with the Chinese report 龍州關民國十四年華洋貿易統計報告書",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/SSID-14458965_%E6%B0%91%E5%9C%8B%E5%8F%B2%E6%96%99%E5%8F%A2%E5%88%8A%E7%BA%8C%E7%B7%A8_691_%E7%B6%93%E6%BF%9F_%E5%95%86%E8%B2%BF.pdf#page=81",
+    "locator": "Lungchow report p. 3 (PDF p. 81), first line, on the proposed Lungchow–Nanning road. Chinese version p. 6 (PDF p. 84), section 十雜論, names 憑祥 on the same road between 龍州 and 寧明.",
+    "original": "Pingsiang",
+    "alternatives": [
+      "Pingxiang (modern Hanyu Pinyin)"
+    ],
+    "referent": "Guangxi border settlement on the route from Lungchow toward Ningming and Nanning. The map point is the present seat of 憑祥市 in Chongzuo, distinct from 萍鄉 in Jiangxi.",
+    "confidence": "high",
+    "rule": "Retain the spelling in the English report of the regional customs office, matched by the corresponding Chinese text.",
+    "notes": "Both printed pages were checked visually. The English report covers 1925 and carries the dates 31 December 1925 and 28 February 1926. The map rounds GeoNames populated-place record 1798655 (106.75667 E, 22.09694 N) to 106.76 E, 22.10 N: https://www.geonames.org/1798655/pingxiang.html .",
+    "searches": [
+      "Pinghsiang Lungchow Kwangsi Pinghsiang railroad 1920",
+      "Pingxiang Guangxi city coordinates GeoNames",
+      "憑祥 龍州 海關 寧明"
+    ]
+  },
+  {
     "n": "崇左",
     "en": "Sungzo",
     "sourceType": "jyutping",
@@ -80,6 +101,27 @@
       "1916 Report on the Post Office Kwangsi District Nanning",
       "Engineering News and American Railway Journal 5 July 1900 Nanning Pa Khoi",
       "Index to the Postal Working Map 1904 Nanning-fu 南寧府 page 94"
+    ]
+  },
+  {
+    "n": "東興",
+    "en": "Tong-hing",
+    "sourceType": "historical",
+    "sourceTitle": "John V. A. MacMurray (ed.), Treaties and Agreements with and concerning China, 1894–1919, vol. I, Oxford University Press, 1921",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Treaties_and_agreements_with_and_concerning_China%2C_1894-1919_%28IA_cu31924017545231%29.pdf#page=82",
+    "locator": "印刷頁 28（PDF 第 82 頁），第 1895/5 號中法商務續約第一條。",
+    "original": "Tong-hing opposite Monkay on the frontier of Kwang-tung",
+    "alternatives": [
+      "Dongxing（聯合國地名資料庫嘅現代漢語拼音）"
+    ],
+    "referent": "條文指當時廣東邊境、芒街（Monkay）對岸嘅聚落，即今日廣西防城港東興市北侖河畔嘅城區。",
+    "confidence": "high",
+    "rule": "採用條約英譯本第一條正文所載嘅 Tong-hing，保留連字號同小寫 h。",
+    "notes": "已目視印刷頁 28。條約日期係 1895 年 6 月 20 日，英譯收喺 1921 年出版嘅彙編。現代點位取自聯合國地名專家組城市資料庫東興條目，坐標由中國地名研究所提供（東經 107.97°、北緯 21.55°）：https://ungegn.un.org/dashboard/cities/details?id=1995",
+    "searches": [
+      "\"Tong-hing\" Monkay China treaty",
+      "\"Tung-hing\" Moncay Kwangtung",
+      "Dongxing Guangxi UNGEGN coordinates"
     ]
   },
   {
@@ -642,6 +684,28 @@
       "\"Yingtak\" book Canton",
       "\"Yingtak\" \"Twentieth century impressions\"",
       "\"英德\" \"Ying Tak\" Canton guide"
+    ]
+  },
+  {
+    "n": "樂昌",
+    "en": "Lokchong",
+    "sourceType": "historical",
+    "sourceTitle": "Imperial Maritime Customs, Returns of Trade and Trade Reports, 1908, Part II, vol. IV (Shanghai, 1909), Canton report by Paul H. King",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/NLC404-01J002759-50231_%E9%80%9A%E5%95%86%E5%90%84%E9%97%9C%E8%8F%AF%E6%B4%8B%E8%B2%BF%E6%98%93%E5%85%A8%E5%B9%B4%E6%B8%85%E5%86%8A_1909%E5%B9%B41908%E5%8D%B74%E6%9C%9F.pdf#page=83",
+    "locator": "Printed p.522 (PDF p.83), Canton report, first paragraph, courier route from 樂昌 to 郴州; PDF p.1 gives the imprint.",
+    "original": "Lokchong, (樂昌) to Chenchow (郴州)",
+    "alternatives": [
+      "Lokcheong (George Trobridge photograph album, University of Bristol, Tr02-102, estimated 1920s, https://hpcbristol.net/visual/Tr02-102)",
+      "Lechang（今漢語拼音）"
+    ],
+    "referent": "清末由粵北樂昌通往湖南郴州嘅郵路起點；樂昌縣於 1994 年改設樂昌市。地圖標今樂城市區。",
+    "confidence": "high",
+    "rule": "採廣州海關記錄郵路時使用嘅粵音歷史拼法。",
+    "notes": "已目視核對原刊 p.522 同扉頁。撤縣設市見樂昌市政府〈乐昌市情简介〉（https://www.lechang.gov.cn/zjlc/lcgk/content/post_2835355.html）；樂城駐地坐標見 GeoNames 1804252（https://www.geonames.org/1804252/lecheng.html）。",
+    "searches": [
+      "Lokchong Lokcheong Lechang 樂昌 historical",
+      "Lokchong Kwangtung postal courier Chenchow",
+      "樂昌縣 撤縣設市；GeoNames Lecheng 1804252"
     ]
   },
   {
