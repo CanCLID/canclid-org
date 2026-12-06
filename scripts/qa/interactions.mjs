@@ -68,7 +68,8 @@ try {
               return {
                 x, y, pageY: scrollY, sheetY: el.scrollTop,
                 innerScroller: overflowY === 'scroll' || (overflowY === 'auto' && el.scrollHeight > el.clientHeight + 1),
-                underPointer: visibleBottom > visibleTop && el.contains(document.elementFromPoint(x, y)),
+                // elementsFromPoint lets the Astro dev toolbar (dev-only) sit on top without counting as a hit.
+                underPointer: visibleBottom > visibleTop && el.contains(document.elementsFromPoint(x, y).find((n) => !n.closest('astro-dev-toolbar'))),
               };
             });
             assert(sheet.underPointer && !sheet.innerScroller,
@@ -86,7 +87,7 @@ try {
                 const link = lastLink.getBoundingClientRect();
                 return {
                   article: fits(el), paragraph: fits(el.querySelector('.ps')), image: fits(image), finalLink: fits(lastLink),
-                  linkReachable: lastLink.contains(document.elementFromPoint(link.x + link.width / 2, link.y + link.height / 2)),
+                  linkReachable: lastLink.contains(document.elementsFromPoint(link.x + link.width / 2, link.y + link.height / 2).find((n) => !n.closest('astro-dev-toolbar'))),
                 };
               });
               assert(Object.values(checks.aiSheet).every(Boolean),
@@ -180,7 +181,7 @@ try {
           await assertSheetState(3, true);
           const end = await speech.locator('.wl a[href]').last().evaluate(link => {
             const rect = link.getBoundingClientRect();
-            return { bottom: rect.bottom, hit: link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)) };
+            return { bottom: rect.bottom, hit: link.contains(document.elementsFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2).find((n) => !n.closest('astro-dev-toolbar'))) };
           });
           assert(end.bottom <= 569 && end.hit && await speech.evaluate(el => el.scrollTop === 0),
             `${label}: document scrolling should reveal the last Speech link: ${JSON.stringify(end)}`);

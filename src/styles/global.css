@@ -17,6 +17,8 @@
 
 :root {
   interpolate-size: allow-keywords;
+  /* Light-only design: declare it so native controls and scrollbars follow the page, not the OS. */
+  color-scheme: light;
   --green: #17604b;
   --blue: #2a5f8f;
   --g: #f5f5f5;
@@ -25,6 +27,11 @@
   --mu: #5b6370;
   --ln: #c4c8cd;
   --pale: #e8bbb6;
+  /* Shared by the flat-map fallback and the Nanling peak label, which draw the same geography. */
+  --map-boundary: #8c3a2b;
+  --map-peak: #1e3a4c;
+  --map-branch: #679ac0;
+  --map-river: #4580ae;
   --pad: clamp(20px, 3.9vw, 56px);
   --story-width: 1800px;
   --story-inset: max(0px, calc((100% - var(--story-width)) / 2));
@@ -299,9 +306,14 @@ b {
 .mark.done {
   color: var(--ink);
 }
-.mark.on,
-.nogl .mark:is(:target-current, .on) {
+.mark.on {
   color: var(--red);
+}
+/* Guarded so a browser without :target-current drops only this rule, never the .on colour above. */
+@supports selector(:target-current) {
+  .nogl .mark:target-current {
+    color: var(--red);
+  }
 }
 .prog-bar {
   position: absolute;
@@ -349,6 +361,13 @@ b {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
+}
+/* The header icons are the page's smallest touch targets and sit in its densest tap field. */
+@media (pointer: coarse) {
+  .ext-nav .ic-link {
+    min-inline-size: 36px;
+    min-block-size: 36px;
+  }
 }
 
 /* ---- Pinned Ink-Wash Stage ---- */
@@ -496,6 +515,15 @@ b {
   height: auto;
   font-family: var(--serif);
 }
+/* The fallback map's hues, off the same tokens as the WebGL Nanling label. */
+.flat .fb-boundary { stroke: var(--map-boundary); }
+.flat .fb-peak { fill: var(--map-peak); }
+.flat .fb-coast { stroke: var(--blue); }
+.flat .fb-branch { stroke: var(--map-branch); }
+.flat .fb-river { stroke: var(--map-river); }
+.flat .fb-city { fill: var(--g); stroke: var(--ink); }
+.flat .fb-city.fb-member { fill: var(--red); stroke: var(--red); }
+.flat .fb-name { fill: var(--ink); }
 
 /* ---- Traditional Lingnan Scroll Cartouche Map Labels ("宣紙題籤輿圖標註" — High Contrast, Harmonious Gungbat Style) ---- */
 .labels {
@@ -709,7 +737,7 @@ b {
   padding: 2px 8px 2px 7px;
   background: rgba(250, 248, 243, 0.94);
   border: 1px solid rgba(30, 58, 76, 0.36);
-  border-left: 3px solid #1e3a4c;
+  border-left: 3px solid var(--map-peak);
   border-top: 1px solid rgba(200, 52, 34, 0.48);
   box-shadow: 0 2px 7px rgba(18, 21, 28, 0.10);
 }
