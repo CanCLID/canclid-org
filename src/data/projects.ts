@@ -75,21 +75,21 @@ export const projects: Project[] = [
     en: {
       displayName: "ToJyutping",
       word: "Software",
-      desc: "Python Jyutping library",
+      desc: "Jyutping for Python and JavaScript",
     },
-    desc: "Python 粵拼庫",
+    desc: "Python 同 JavaScript 粵拼庫",
     licence: "BSD-2-Clause",
     url: "https://github.com/CanCLID/ToJyutping",
     links: [
       {
         url: "https://pypi.org/project/ToJyutping/",
-        label: "ToJyutping",
-        enLabel: "ToJyutping",
+        label: "ToJyutping（PyPI）",
+        enLabel: "ToJyutping (PyPI)",
       },
       {
         url: "https://www.npmjs.com/package/to-jyutping",
-        label: "to-jyutping",
-        enLabel: "to-jyutping",
+        label: "to-jyutping（npm）",
+        enLabel: "to-jyutping (npm)",
       },
     ],
     commands: ["pip install ToJyutping", "npm install to-jyutping"],

@@ -13,6 +13,8 @@ import {
   getCategoryLabel,
 } from '../data/seo';
 
+import { en } from '../i18n/en';
+import { yue } from '../i18n/yue';
 import { getLocaleConfig } from '../i18n/locales';
 
 export const GET: APIRoute = () => {
@@ -41,8 +43,8 @@ export const GET: APIRoute = () => {
 
   const body = `# ${ORG_NAME_ZH} (${ORG_SHORT} · ${ORG_NAME_EN})
 
-> 現代粵語技術標準基礎設施建設團隊。粵拼詞庫字表、輸入法、AI 語料、語音數據集——覆蓋全粵語區嘅技術基建，全部開源。
-> Open-source infrastructure workgroup building modern computational linguistics standards, Jyutping romanization tools, input method engines, NLP classifiers/corpora, and speech datasets for Cantonese (yue / yue-Hant).
+> ${yue.lede}
+> ${en.lede}
 
 - Website: ${SITE_URL}/
 - English Website: ${getLocaleConfig('en').url}

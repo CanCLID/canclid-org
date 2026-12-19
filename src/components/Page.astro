@@ -355,7 +355,7 @@ const googleFontHref =
                                                                 <Jyutping text={yue.chapters[i].zh} />
                                                             </span>
                                                         </h2>
-                                                        <p class="reach">{ch.reach}</p>
+                                                        <p class="reach">{ch.reach.join(locale === "en" ? " · " : "・")}</p>
                                                     </div>
                                                     <!-- A phone only (global.css, the block for narrow windows): the panel is a
                                                          sheet that shows its title and two lines until this is pressed. -->
@@ -364,7 +364,7 @@ const googleFontHref =
                                                         type="button"
                                                         aria-expanded="false"
                                                     >
-                                                        <span class="st-open">{t.expand}</span>
+                                                        <span class="st-open">{ch.expand}</span>
                                                         <span class="st-shut">{t.collapse}</span>
                                                         <svg
                                                             class="ic"
@@ -382,8 +382,11 @@ const googleFontHref =
                                                     </button>
                                                 </div>
 
+                                                <p class="ps preview">{ch.preview}</p>
                                                 <p class="ps">
-                                                    {ch.say}
+                                                    {ch.cat === "粵拼" && (
+                                                        <>{t.jyutpingExample} <span class="jp-example"><span lang="yue-Hant" class="han">粵</span> <span lang="yue-Latn"><Jyutping text="粵" /></span></span>{locale === "en" ? ". " : "。"}</>
+                                                    )}{ch.say}
                                                     {ch.sayLink && (
                                                         <a
                                                             href={ch.sayLink.url}

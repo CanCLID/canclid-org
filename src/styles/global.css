@@ -1151,6 +1151,12 @@ b {
   color: var(--green);
   text-shadow: var(--halo);
 }
+.preview {
+  display: none;
+}
+.jp-example {
+  white-space: nowrap;
+}
 .ps {
   margin: 14px 0 0;
   font-size: clamp(16.5px, 1.3vw, 19px);
@@ -1493,8 +1499,8 @@ a.wk:hover .ic,
   color: var(--mu);
   font-variant-numeric: tabular-nums;
 }
-.jt-cand-item.is-top .jt-cand-num {
-  color: var(--red);
+.jt-cand-item.is-top :is(.jt-cand-num, .jt-cand-reading b) {
+  color: #b92e20;
 }
 .jt-cand-word {
   color: var(--ink);
@@ -1892,11 +1898,11 @@ a.wk:hover .ic,
     inset: 34px 30px -60px -60px;
   }
 }
-/* On the centered desktop composition, scenery can extend behind either end of a docked
-   paragraph. Keep paper under the text and let the existing blur soften its edges. */
-@media (min-width: 1800px) {
+/* Keep the center of the paper under both ends of each docked paragraph and project
+   link, including the AI and Speech views where the camera passes behind the text. */
+@media (min-width: 821px) {
   .js:not(.nogl) .panel.rows-c:is(.pos-top-left, .pos-top-right)::before {
-    inset: 6px 20px;
+    inset: -6px -8px;
     background: var(--g);
     box-shadow: 0 0 32px 16px var(--g);
   }
@@ -2382,6 +2388,10 @@ a.wk:hover .ic,
   .ext-nav {
     gap: 8px;
   }
+  .ext-nav :is(.ic-link, .lang-switch) {
+    min-inline-size: 36px;
+    min-block-size: 36px;
+  }
   .river-marks {
     order: 3;
     width: 100%;
@@ -2389,6 +2399,9 @@ a.wk:hover .ic,
     padding-bottom: 4px;
   }
   .mark {
+    flex: 1 0 auto;
+    justify-content: center;
+    min-inline-size: 36px;
     min-block-size: 32px;
     padding: 0 2px;
     font-size: 13px;
@@ -2493,18 +2506,15 @@ a.wk:hover .ic,
     padding-bottom: max(8px, env(safe-area-inset-bottom));
     cursor: auto;
   }
-  .js:not(.nogl) .panel:not(.open) :is(.reach, .gt, .zg-sample, .wl, .ime-aside) {
+  .js:not(.nogl) .panel:not(.open) :is(.reach, .ps:not(.preview), .gt, .zg-sample, .wl, .ime-aside) {
     display: none;
   }
-  .js:not(.nogl) .panel:not(.open) .ps {
+  .js:not(.nogl) .panel:not(.open) .preview {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
-  }
-  .js:not(.nogl) .panel:not(.open) .ps a {
-    pointer-events: none; /* the press opens the sheet; the link is followed from the open one */
   }
   .js:not(.nogl) .sheet-tog {
     flex: none;
@@ -2601,9 +2611,10 @@ a.wk:hover .ic,
     line-height: 1.3;
     white-space: normal;
   }
-  /* The title links inside a row (.wk-m) are what a thumb has to hit here: taller lines. */
-  .wlk {
-    padding: 6px 0;
+  .panel a.wk,
+  .panel .wlk {
+    min-block-size: 42px;
+    align-items: center;
   }
   .js:not(.nogl) .play {
     display: none;
@@ -2686,9 +2697,6 @@ a.wk:hover .ic,
     font-size: 14px;
     letter-spacing: 0.04em;
   }
-  .ext-nav {
-    gap: 4px;
-  }
   .mark {
     font-size: 12px;
     letter-spacing: 0.02em;
@@ -2717,18 +2725,12 @@ a.wk:hover .ic,
   letter-spacing: 0;
 }
 /* Keep the new language link beside the full Cantonese name on small phones. */
-@media (max-width: 360px) and (pointer: coarse) {
-  /* Keep 36px touch targets within the two rows the map camera leaves clear. */
-  .hd {
-    padding-inline: 12px;
-  }
+@media (max-width: 420px) {
+  .ext-nav { gap: 0; }
+  .hd { column-gap: 2px; }
 }
 @media (max-width: 400px) {
-  .hd {
-    column-gap: 2px;
-  }
-}
-@media (max-width: 400px) {
+  .hd { padding-inline: min(var(--pad), calc((100% - 318px) / 2)); }
   .brand .logo {
     width: 24px;
     height: 24px;
@@ -2740,6 +2742,7 @@ a.wk:hover .ic,
 }
 @media (max-width: 350px) {
   .hd {
+    padding-inline: min(14px, calc((100% - 302px) / 2));
     column-gap: 1px;
   }
   .bn {

@@ -5,7 +5,9 @@ export interface ChapterMessages {
     zh: string;
     nav: string;
     seal: string;
-    reach: string;
+    reach: string[];
+    preview: string;
+    expand: string;
     say: string;
     sayLink?: { text: string; url: string };
     sayTail?: string;
@@ -27,11 +29,23 @@ export interface PageMessages {
     headlineEnd: string;
     lede: string;
     scroll: string;
-    expand: string;
+    jyutpingExample: string;
+    readings: {
+        open: string;
+        hint: string;
+        title: string;
+        chapter: string;
+        all: string;
+        search: string;
+        empty: string;
+        close: string;
+    };
     collapse: string;
     translateAlt: string;
     audioPlay: string;
     audioPause: string;
+    audioError: string;
+    audioRetry: string;
     audioProgress: string;
     audioGloss: string;
     playKeys: string;

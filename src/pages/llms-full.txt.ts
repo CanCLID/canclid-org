@@ -69,7 +69,7 @@ Contact Email: ${CONTACT_EMAIL}
 
 ## Overview
 
-我哋係現代粵語技術標準基礎設施建設團隊。粵拼詞庫字表、輸入法、AI 語料、語音數據集——覆蓋全粵語區嘅技術基建，我哋開源做好，你攞去用。
+${yue.lede}
 
 CanCLID (${ORG_NAME_EN}) builds and maintains open-source computational linguistics infrastructure for Cantonese (\`yue\`):
 1. **粵拼 (Jyutping Romanization)**: Official Jyutping reference site (\`jyutping.org\`, MIT), browser extension adding Jyutping annotations on web pages (\`inject-jyutping\`, BSD-2-Clause), and automatic Cantonese character-to-Jyutping conversion (\`ToJyutping\` for Python and JavaScript/npm).
