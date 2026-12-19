@@ -24,6 +24,13 @@ export function createLabelSystem({
   let H = 0;
   const tmp = new THREE.Vector3();
   const scrollHint = hero?.querySelector('.hint');
+  const mapHint = hero?.querySelector('[data-map-hint]');
+  if (mapHint) {
+    mapHint.hidden = false;
+    const dismissHint = () => { mapHint.hidden = true; };
+    labelBox.addEventListener('pointerover', dismissHint, { once: true });
+    window.addEventListener('scene:fallback', dismissHint, { once: true });
+  }
 
   // ---- 6. Ground 3-Tier Cantonese City Marks & Collision-Free Ink Scroll Labels
   // The marks lie on the ground and never change, so the whole map's are two meshes, not two for every
@@ -299,6 +306,7 @@ export function createLabelSystem({
 
   function updateHoveredSight() {
     hoveredSight = tappedSight || (touchPointer ? null : sightAtPointer());
+    if (hoveredSight && mapHint && !mapHint.hidden) mapHint.hidden = true;
     pin.style.cursor = !tappedSight && hoveredSight ? 'pointer' : '';
   }
 

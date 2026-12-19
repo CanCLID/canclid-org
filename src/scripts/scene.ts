@@ -258,9 +258,16 @@ async function startScene(gl: THREE.WebGLRenderer) {
     onLeave: () => setPlaying(false),
   });
   playBtn?.addEventListener('click', (e) => {
+    if (!play.active && !nav.canRoam()) return;
     play.toggle();
     if (e.detail > 0) playBtn.blur(); // pressed with the mouse: the space bar must not press it again
   });
+  function syncStory() {
+    const progress = nav.readScroll();
+    if (!play.active) nav.turnPages();
+    else if (!nav.canRoam()) play.leave(); // Also covers resizing into the phone layout.
+    return progress;
+  }
   // Clicking the WebGL canvas, map labels, or buttons does not collapse an existing DOM Selection in Blink on its own:
   // clear any active selection whenever the user clicks outside selectable editorial copy.
   window.addEventListener('pointerdown', (e) => {
@@ -435,8 +442,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
           touched();
           scheduleFrame(true);
         } else {
-          nav.readScroll();
-          if (!play.active) nav.turnPages();
+          syncStory();
           stopFrame();
           signalOffscreen();
         }
@@ -457,8 +463,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
     'scroll',
     () => {
       if (!onScreen) {
-        nav.readScroll();
-        if (!play.active) nav.turnPages();
+        syncStory();
       }
     },
     { passive: true },
@@ -498,8 +503,7 @@ async function startScene(gl: THREE.WebGLRenderer) {
     const gap = now - last;
     const dt = clamp(gap / 1000, 0, 0.05);
     last = now;
-    const p = nav.readScroll();
-    if (!play.active) nav.turnPages();
+    const p = syncStory();
     if (resizeDue && !refitTimer) resizeBuffer();
     if (fpsEl) {
       fpsSum += gap;
@@ -586,9 +590,11 @@ async function startScene(gl: THREE.WebGLRenderer) {
   watchPixelRatio();
   reached('built');
   await breathe();
+  if (startupFailed) return;
+  nav.startLinks(play.leave);
   readViewport();
   resizeBuffer();
-  const initP = nav.readScroll();
+  const initP = syncStory();
   scrollCam.aim(initP);
   scrollCam.snap();
   if (startupFailed) return;

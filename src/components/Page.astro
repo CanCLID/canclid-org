@@ -6,6 +6,7 @@ import Jyutping from "../components/Jyutping.astro";
 import Work from "../components/Work.astro";
 import FlatMap from "../components/FlatMap.astro";
 import SceneLoader from "../components/SceneLoader.astro";
+import PlaceReadings from "../components/PlaceReadings.astro";
 import JyutpingTypingDemo from "../components/JyutpingTypingDemo.astro";
 import {
     byName,
@@ -242,6 +243,7 @@ const googleFontHref =
                                 <span
                                     class={`lb city-r${c.rank} ${c.member ? "mem-city" : ""}`}
                                     data-c={c.n}
+                                    data-en={locale === "yue" ? c.en : undefined}
                                 >
                                     <span class="lj" lang="yue-Latn">
                                         <Jyutping text={c.n} />
@@ -251,7 +253,7 @@ const googleFontHref =
                                 </span>
                             ))}
                             {RIVER.map((r) => (
-                                <span class="lb rv" data-c={r.n}>
+                                <span class="lb rv" data-c={r.n} data-en={locale === "yue" ? r.en : undefined}>
                                     <span class="lj" lang="yue-Latn">
                                         <Jyutping text={r.n} />
                                     </span>
@@ -263,6 +265,7 @@ const googleFontHref =
                                 <span
                                     class={`lb pk ${p.ngling ? "ngling" : p.major ? "pk-maj" : ""}`}
                                     data-c={p.n}
+                                    data-en={locale === "yue" ? p.en : undefined}
                                 >
                                     <span class="lj" lang="yue-Latn">
                                         <Jyutping text={p.n} />
@@ -272,7 +275,7 @@ const googleFontHref =
                                 </span>
                             ))}
                             {CULTURE.map((c) => (
-                                <span class="lb cu" data-c={c.n}>
+                                <span class="lb cu" data-c={c.n} data-en={locale === "yue" ? c.en : undefined}>
                                     <span class="lj" lang="yue-Latn">
                                         <Jyutping text={c.n} />
                                     </span>
@@ -304,10 +307,10 @@ const googleFontHref =
                             <p class="lede">
                                 {t.lede}
                             </p>
-                            <p class="hint" aria-label={t.scroll}>
-                                <!-- 文字版（2026-11-30 改用純箭頭動畫提示，原文保留方便還原）：向下滾，順流而下 -->
+                            <span data-map-hint hidden>{t.readings.hint}</span>
+                            <a class="hint" href="#ch0" aria-label={t.scroll}>
                                 <Icon name="down" size={26} />
-                            </p>
+                            </a>
                         </div>
 
                         <div class="play" inert>
@@ -345,7 +348,7 @@ const googleFontHref =
                                                         {ch.seal}
                                                     </span>
                                                     <div>
-                                                        <h2 class="ph" id={headingId}>
+                                                        <h2 class="ph" id={headingId} tabindex="-1">
                                                             {ch.zh}
                                                             <span
                                                                 class="pj"
@@ -355,7 +358,10 @@ const googleFontHref =
                                                                 <Jyutping text={yue.chapters[i].zh} />
                                                             </span>
                                                         </h2>
-                                                        <p class="reach">{ch.reach.join(locale === "en" ? " · " : "・")}</p>
+                                                        <p class="reach">
+                                                            {ch.reach.join(locale === "en" ? " · " : "・")}{" "}
+                                                            <button type="button" data-readings={i} aria-haspopup="dialog" aria-controls="place-readings">{t.readings.open}</button>
+                                                        </p>
                                                     </div>
                                                     <!-- A phone only (global.css, the block for narrow windows): the panel is a
                                                          sheet that shows its title and two lines until this is pressed. -->
@@ -534,7 +540,7 @@ const googleFontHref =
                     aria-labelledby="all-heading"
                 >
                     <div class="all-in">
-                        <h2 class="sh" id="all-heading">
+                        <h2 class="sh" id="all-heading" tabindex="-1">
                             {t.allHeading}
                             <span lang="yue-Latn" aria-hidden="true">
                                 <Jyutping text={yue.allHeading} />
@@ -616,7 +622,7 @@ const googleFontHref =
                 tabindex="-1"
                 aria-labelledby="contact-heading"
             >
-                <h2 class="sh" id="contact-heading">
+                <h2 class="sh" id="contact-heading" tabindex="-1">
                     {t.contact}
                     <span lang="yue-Latn" aria-hidden="true">
                         <Jyutping text={yue.contact} />
@@ -659,6 +665,7 @@ const googleFontHref =
                 </p>
             </div>
         </footer>
+        <PlaceReadings locale={locale} />
 
         <script>
             // Let the small, server-rendered loader paint before fetching and building the scene.

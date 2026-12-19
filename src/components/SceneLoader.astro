@@ -74,11 +74,14 @@ const stops = ["南寧", "梧州", "肇慶"].map(name => {
     const preview = local && new URLSearchParams(location.search).has("loading-preview");
     if (preview) history.scrollRestoration = "manual";
     let dismissed = false;
+    let inFlow = false;
     let timer;
     const covered = new Map();
     const restoreFocus = () => {
+        // The skip link and the two navigation rows come immediately after the loader.
+        // Focusing the hero instead would let the first Tab skip all three.
         if (root.contains(document.activeElement)) {
-            document.getElementById("main-heading")?.focus({ preventScroll: true });
+            document.activeElement.blur();
         }
     };
     function dismiss() {
@@ -102,11 +105,23 @@ const stops = ["南寧", "梧州", "肇慶"].map(name => {
     }
     function fallback() {
         clearTimeout(timer);
+        if (inFlow) return;
+        inFlow = true;
         html.classList.add("nogl");
         html.classList.remove("gl-on");
         // Also covers a module download failure, before scroll navigation can initialize.
         for (const panel of document.querySelectorAll(".hero, .panel, #all")) panel.inert = false;
         dismiss();
+        // The browser may have followed the fragment while its target was
+        // still pinned. Honor it again now that chapters are in document flow.
+        const target = document.getElementById(location.hash.slice(1));
+        if (target?.matches(".panel, #all, #contact")) target.scrollIntoView({ behavior: "instant" });
+        const language = document.querySelector(".lang-switch");
+        language?.addEventListener("click", () => {
+            const section = [...document.querySelectorAll(".panel, #all, #contact")]
+                .findLast(el => el.getBoundingClientRect().top <= innerHeight / 2);
+            language.hash = section?.id ?? "";
+        });
     }
     function chooseStatic() {
         fallback();

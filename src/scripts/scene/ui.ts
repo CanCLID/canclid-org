@@ -1,6 +1,7 @@
 // DOM scroll-chapter navigation, ARIA state sync & voice sample hairline player.
 import { DATA } from '../../data/river';
 import { clamp } from './constants';
+import { bindChapterLinks, takeSheetChoice } from './chapter-links';
 
 export interface ScrollNavElements {
   stage: HTMLElement;
@@ -24,7 +25,7 @@ export function createScrollNavigation(els: ScrollNavElements) {
   // its 「展開」) opens it over the map with everything in it. All chapters share the reader's choice for
   // this page visit: scrolling, changing chapters and resizing never forget it; only 「收埋」 closes it.
   const phone = window.matchMedia('(max-width: 820px)');
-  let sheetsExpanded = false;
+  let sheetsExpanded = takeSheetChoice();
   const pin = stage.querySelector<HTMLElement>('.pin')!;
   const header = document.querySelector<HTMLElement>('.hd')!;
   const isPinnedMode = () => !document.documentElement.classList.contains('nogl');
@@ -92,6 +93,9 @@ export function createScrollNavigation(els: ScrollNavElements) {
   let pointedStop = -1;
   let scrollStop = -1;
   let finale = false;
+  let mapPinned = false;
+  let atContact = false;
+  let syncLink: ReturnType<typeof bindChapterLinks> | undefined;
 
   function fitIndex() {
     if (!allSection || !allIn) return;
@@ -133,8 +137,14 @@ export function createScrollNavigation(els: ScrollNavElements) {
     const span = scrollSpan();
     progress = span > 0 ? clamp(-r.top / span) : 0;
     over = -r.top - span;
+    // On desktop the bottom of the stage is also the sticky map's release
+    // boundary. Progress alone stays at 1 all the way through the footer.
+    mapPinned = !phone.matches && r.bottom >= window.innerHeight - 1;
+    atContact = r.bottom <= window.innerHeight - Math.min(320, window.innerHeight * 0.4);
     return progress;
   }
+
+  const canRoam = () => progress >= 0.996 && mapPinned;
 
   function setMarkCurrent(el: HTMLElement, isCurrent: boolean) {
     el.classList.toggle('on', isCurrent);
@@ -191,11 +201,11 @@ export function createScrollNavigation(els: ScrollNavElements) {
       scrollStop = stamping && inFinale && q < WHOLE_FROM ? inked - 1 : -1;
     }
     if (playBox) {
-      const showPlay = inFinale || document.documentElement.classList.contains('playing');
+      const showPlay = canRoam();
       playBox.classList.toggle('on', showPlay);
       playBox.toggleAttribute('inert', !showPlay);
     }
-    if (allLink) setMarkCurrent(allLink, inFinale);
+    if (allLink) setMarkCurrent(allLink, inFinale && mapPinned);
 
     let active = -1;
     CH.forEach((c, i) => {
@@ -233,35 +243,39 @@ export function createScrollNavigation(els: ScrollNavElements) {
     if (progressFill) {
       progressFill.style.setProperty('--prog', progress.toFixed(4));
     }
+    syncLink?.(!hideHero ? 'top' : active >= 0 ? panels[active].id : inFinale ? (atContact ? 'contact' : 'all') : undefined);
   }
 
-  for (const m of marks) {
-    m.addEventListener('click', (e) => {
-      if (!isPinnedMode()) return; // Let native fragment navigation handle flow mode
-      e.preventDefault();
-      const idx = Number(m.dataset.idx);
-      const r = stage.getBoundingClientRect();
-      const span = scrollSpan();
-      const tallSheet = idx >= 0 && phone.matches && sheetsExpanded && sheetIsTall(panels[idx]);
-      const targetP = idx === -1 ? 0 : CH[idx].from + (tallSheet ? 1 / span : 0.025);
-      window.scrollTo({
-        top: window.scrollY + r.top + span * targetP,
-        behavior: still ? 'auto' : 'smooth',
-      });
-    });
-  }
-
-  if (allLink && allSection) {
-    allLink.addEventListener('click', (e) => {
-      if (!isPinnedMode()) return;
-      e.preventDefault();
-      const endOfScroll = window.scrollY + stage.getBoundingClientRect().top + scrollSpan() + 4;
+  function destination(id: string) {
+    if (id === 'top') return { top: 0, heading: 'main-heading' };
+    const rect = stage.getBoundingClientRect();
+    const start = window.scrollY + rect.top;
+    if (id === 'contact') return { top: window.scrollY + rect.bottom - header.offsetHeight, heading: 'contact-heading' };
+    const span = scrollSpan();
+    if (id === 'all' && allSection) {
+      const endOfScroll = start + span + 4;
       const top =
         dwellPx > 0
           ? endOfScroll + dwellPx * LINK_TO
           : Math.max(endOfScroll, window.scrollY + allSection.getBoundingClientRect().top - 124);
-      window.scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
-    });
+      return { top, heading: 'all-heading' };
+    }
+    const i = panels.findIndex(p => p.id === id);
+    if (i < 0) return;
+    const tall = phone.matches && sheetsExpanded && sheetIsTall(panels[i]);
+    const top = start + span * CH[i].from + (tall ? 1 : 0.025 * span);
+    return { top, heading: id + '-h' };
+  }
+
+  function startLinks(leaveMap: () => void) {
+    // Size the other edition's sheet with its final compact project rows.
+    // The taller unstyled version can change the span of the entire story.
+    if (sheetsExpanded && phone.matches) {
+      turnPages();
+      fitSheets();
+    }
+    fitIndex();
+    syncLink = bindChapterLinks(destination, () => sheetsExpanded, leaveMap, still);
   }
 
   fitIndex();
@@ -269,6 +283,8 @@ export function createScrollNavigation(els: ScrollNavElements) {
   document.fonts?.ready.then(fitIndex); // the page face is wider than the fallback it swaps in for
 
   return {
+    startLinks,
+    canRoam,
     readScroll,
     turnPages,
     getProgress: () => progress,
