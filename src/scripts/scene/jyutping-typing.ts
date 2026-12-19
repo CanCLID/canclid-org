@@ -791,8 +791,7 @@ function registerJyutpingTypingDemo() {
     const hostPanel = this.closest<HTMLElement>('.panel');
     const isPinnedMode = () =>
       document.documentElement.classList.contains('js') &&
-      !document.documentElement.classList.contains('nogl') &&
-      window.matchMedia('(min-width: 821px)').matches;
+      !document.documentElement.classList.contains('nogl');
 
     if (hostPanel && 'MutationObserver' in window) {
       this.panelOpen = !isPinnedMode() || hostPanel.classList.contains('on');

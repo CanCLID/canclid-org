@@ -418,9 +418,19 @@ export function createLabelSystem({
     const isHorizonView = camera.fov > 18;
     const lit = !zoomed && stretch >= 0 ? stretches[stretch] : null;
     const hoveredPlate = hasHanNames ? labelBox.querySelector('.lb:hover') : null;
+    // Fade each departing plate at its centre instead of masking the whole moving layer.
+    const fadeX = clamp(W * 0.022, 20, 38);
+    const fadeTop = clamp(H * 0.056, 46, 66);
+    const fadeBottom = clamp(H * 0.034, 24, 42);
 
     for (const l of lit ? lit.order : labels) {
       if (!l.el) continue;
+      const isSight = l.kind === 'sight';
+      const isHoveredSight = isSight && hoveredSight === l.name;
+      if (isSight) {
+        l.el.classList.toggle('on-hover', isHoveredSight);
+        if (!isHoveredSight && !l.op) continue;
+      }
       if (l.flyingAnchor) l.p.setFromMatrixPosition(l.flyingAnchor.matrixWorld);
       tmp.copy(l.p).project(camera);
       let sx = (tmp.x * 0.5 + 0.5) * W;
@@ -475,15 +485,12 @@ export function createLabelSystem({
       }
 
       let targetOp = 0;
-      const isSight = l.kind === 'sight';
-      const isHoveredSight = isSight && hoveredSight === l.name;
       const inFrustumZ = tmp.z > -1 && tmp.z < 1;
       if (isSight) {
         // Architectural/cultural names appear on hover or after a touch/pen tap.
         if (isHoveredSight && inFrustumZ) {
           targetOp = 1;
         }
-        l.el.classList.toggle('on-hover', isHoveredSight);
       } else {
         const inside = inFrustumZ && box.x0 > EDGE && box.x1 < W - EDGE && box.y0 > TOP_MARGIN && box.y1 < H - 16;
         if (inside) {
@@ -524,11 +531,19 @@ export function createLabelSystem({
       if (targetOp > 0.15) placed.push(box);
       const stepDamp = isSight ? (still ? 1 : Math.min(1, dt * 16)) : damp;
       l.op += (targetOp - l.op) * stepDamp;
-      const vis = l.op > 0.04;
-      l.el.style.opacity = vis ? l.op.toFixed(3) : '0';
-      l.el.style.pointerEvents = l.op > 0.35 ? 'auto' : 'none';
+      if (!targetOp && l.op <= 0.04) l.op = 0;
+      if (!l.op && !l.visible) continue;
+      const midY = sy - h / 2;
+      const fade = isSight ? 1 : clamp(Math.min(sx / fadeX, (W - sx) / fadeX, midY / fadeTop, (H - midY) / fadeBottom));
+      const opacity = l.op * fade;
+      const vis = opacity > 0.04;
+      if (!vis && !l.visible) continue;
+      l.visible = vis;
+      l.el.style.opacity = vis ? opacity.toFixed(3) : '0';
+      l.el.style.pointerEvents = opacity > 0.35 ? 'auto' : 'none';
       if (l.name === '百色' && overviewLeader) {
-        overviewLeader.setAttribute('opacity', overviewCallout && vis ? (l.op * 0.55).toFixed(3) : '0');
+        const alpha = overviewCallout && vis ? (opacity * 0.55).toFixed(3) : '0';
+        if (overviewLeader.getAttribute('opacity') !== alpha) overviewLeader.setAttribute('opacity', alpha);
       }
       if (vis) {
         const clampedX = isSight ? clamp(sx, w / 2 + 14, W - w / 2 - 14) : sx;

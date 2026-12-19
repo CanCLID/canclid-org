@@ -138,6 +138,7 @@ export function createScrollNavigation(els: ScrollNavElements) {
 
   function setMarkCurrent(el: HTMLElement, isCurrent: boolean) {
     el.classList.toggle('on', isCurrent);
+    if (el.hasAttribute('aria-current') === isCurrent) return;
     if (isCurrent) {
       el.setAttribute('aria-current', 'true');
     } else {
@@ -172,7 +173,7 @@ export function createScrollNavigation(els: ScrollNavElements) {
 
     const hideHero = progress > CH[0].from - 0.03;
     hero.classList.toggle('off', hideHero);
-    hero.inert = hideHero;
+    hero.toggleAttribute('inert', hideHero);
 
     const inFinale = progress >= 0.996;
     finale = inFinale;
@@ -180,7 +181,7 @@ export function createScrollNavigation(els: ScrollNavElements) {
       // On phones the list scrolls into view naturally during the pullback.
       const showIndex = phone.matches ? progress >= CH[CH.length - 1].to : inFinale;
       allSection.classList.toggle('on', showIndex);
-      allSection.inert = !showIndex;
+      allSection.toggleAttribute('inert', !showIndex);
       // Under reduced motion, and where the index is an ordinary list, every seal is stamped from the start.
       const stamping = dwellPx > 0 && !still;
       const q = stamping && inFinale ? clamp(over / dwellPx) : 0;
@@ -192,13 +193,9 @@ export function createScrollNavigation(els: ScrollNavElements) {
     if (playBox) {
       const showPlay = inFinale || document.documentElement.classList.contains('playing');
       playBox.classList.toggle('on', showPlay);
-      playBox.inert = !showPlay;
+      playBox.toggleAttribute('inert', !showPlay);
     }
-    if (allLink) {
-      allLink.classList.toggle('on', inFinale);
-      if (inFinale) allLink.setAttribute('aria-current', 'true');
-      else allLink.removeAttribute('aria-current');
-    }
+    if (allLink) setMarkCurrent(allLink, inFinale);
 
     let active = -1;
     CH.forEach((c, i) => {
@@ -206,11 +203,9 @@ export function createScrollNavigation(els: ScrollNavElements) {
       if (inRange) active = i;
       const panel = panels[i];
       if (!panel) return;
-      if (i === 1 || i === 2) {
-        panel.classList.add('pos-top-left');
-      } else if (i === 3) {
-        panel.classList.add('pos-top-right');
-      }
+      // A redundant classList.add still wakes the panel's typing/audio observers.
+      panel.classList.toggle('pos-top-left', i === 1 || i === 2);
+      panel.classList.toggle('pos-top-right', i === 3);
       // rows-c: the works are set one to a line like a table of contents (`.rows-c` in global.css). The three
       // docked panels always, and the first one too where the window is a phone's.
       panel.classList.toggle('rows-c', i > 0 || phone.matches);
@@ -218,7 +213,7 @@ export function createScrollNavigation(els: ScrollNavElements) {
       // steps aside (CHAPTERS in data/river.ts). The chapter is still the current one in the header.
       const shown = inRange && !(c.rest && progress >= c.rest[0] && progress < c.rest[1]);
       panel.classList.toggle('on', shown);
-      panel.inert = !shown;
+      panel.toggleAttribute('inert', !shown);
       setSheet(panel, phone.matches && sheetsExpanded);
     });
 

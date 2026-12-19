@@ -15,7 +15,7 @@
 // - scene/play.ts               : 「我想玩呢幅地圖！」 free roaming: W A S D, Q E, the wheel, dragging
 import * as THREE from 'three';
 import { DATA } from '../data/river';
-import { GROUND, TELE_FOV, TELE_MUL, clamp, smooth } from './scene/constants';
+import { GROUND, TELE_FOV, clamp, smooth } from './scene/constants';
 import { createScrollNavigation, initVoiceSamplePlayer } from './scene/ui';
 import './scene/jyutping-typing';
 import { buildGungbatTextures } from './scene/textures';
@@ -163,7 +163,6 @@ async function startScene(gl: THREE.WebGLRenderer) {
   // fps) stay comparable. ?fps shows the frame rate, the measured GPU time of a frame and the buffer size.
   const query = new URLSearchParams(window.location.search);
   const governor = createRenderGovernor({ hold: query.has('hold'), paper: paperPass });
-  const phoneInput = window.matchMedia('(max-width: 820px) and (pointer: coarse)');
   const glx = gl.getContext() as WebGL2RenderingContext;
   // The GPU's own stopwatch, where the browser has one: it tells the governor what a frame costs without
   // holding the frame up.
@@ -515,9 +514,11 @@ async function startScene(gl: THREE.WebGLRenderer) {
     first = false;
     if (play.active) play.step(dt);
     else scrollCam.step(k);
-    const phoneScroll = phoneInput.matches && !still && !play.active;
-    const moving = phoneScroll && (p !== previousProgress || scrollCam.isMoving());
-    if (governor.scrollFrame(gap, phoneScroll, moving)) resizeDue = true;
+    // Keep the resting quality budget separate on desktop too. A cheap overview
+    // must not trigger a larger drawing buffer in the middle of a camera move.
+    const scrolling = !still && !play.active;
+    const moving = scrolling && (p !== previousProgress || scrollCam.isMoving());
+    if (governor.scrollFrame(gap, scrolling, moving)) resizeDue = true;
     previousProgress = p;
     kapokFallScale.value = viewH * 0.5 * curDpr * 0.064 * fat * view().getLensMul();
     labelSys.updateHoveredSight();

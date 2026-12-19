@@ -472,6 +472,7 @@ export async function buildTerrain({ scene, TEX, fat, breathe }) {
       opacity: 0.78,
       depthWrite: false,
       side: THREE.DoubleSide,
+      forceSinglePass: true, // A flat ribbon has no overlapping front and back faces to sort.
     });
     for (const cp of cloudPlanes) {
       const m = new THREE.Mesh(cGeo, cMat);

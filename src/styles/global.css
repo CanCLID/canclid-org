@@ -447,51 +447,56 @@ b {
 .gl-on .gl {
   display: block;
 }
-/* Feathered Syun-paper ink-wash perimeter mask so the map dissolves organically into #F5F5F5 on all four edges */
-.js:not(.nogl) .gl {
+/* Paint the paper over the canvas once. The complementary gradient alphas give the
+   same edge fade as intersecting masks, without masking a moving full-screen layer. */
+.gl-on .pin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
   --fade-b: clamp(74px, 10.5svh, 120px);
   --fade-r: clamp(54px, 5.2vw, 92px);
   --fade-l: clamp(30px, 3vw, 54px);
   --fade-t: clamp(36px, 4.6svh, 60px);
-  mask-image:
+  background-image:
     linear-gradient(
       to top,
-      transparent 0,
-      rgba(0, 0, 0, 0.09) calc(var(--fade-b) * 0.18),
-      rgba(0, 0, 0, 0.34) calc(var(--fade-b) * 0.40),
-      rgba(0, 0, 0, 0.68) calc(var(--fade-b) * 0.65),
-      rgba(0, 0, 0, 0.91) calc(var(--fade-b) * 0.85),
-      #000 var(--fade-b)
+      var(--g) 0,
+      rgb(245 245 245 / 0.91) calc(var(--fade-b) * 0.18),
+      rgb(245 245 245 / 0.66) calc(var(--fade-b) * 0.40),
+      rgb(245 245 245 / 0.32) calc(var(--fade-b) * 0.65),
+      rgb(245 245 245 / 0.09) calc(var(--fade-b) * 0.85),
+      transparent var(--fade-b)
     ),
     linear-gradient(
       to left,
-      transparent 0,
-      rgba(0, 0, 0, 0.10) calc(var(--fade-r) * 0.18),
-      rgba(0, 0, 0, 0.36) calc(var(--fade-r) * 0.40),
-      rgba(0, 0, 0, 0.70) calc(var(--fade-r) * 0.65),
-      rgba(0, 0, 0, 0.92) calc(var(--fade-r) * 0.85),
-      #000 var(--fade-r)
+      var(--g) 0,
+      rgb(245 245 245 / 0.90) calc(var(--fade-r) * 0.18),
+      rgb(245 245 245 / 0.64) calc(var(--fade-r) * 0.40),
+      rgb(245 245 245 / 0.30) calc(var(--fade-r) * 0.65),
+      rgb(245 245 245 / 0.08) calc(var(--fade-r) * 0.85),
+      transparent var(--fade-r)
     ),
     linear-gradient(
       to right,
-      transparent 0,
-      rgba(0, 0, 0, 0.25) calc(var(--fade-l) * 0.35),
-      rgba(0, 0, 0, 0.75) calc(var(--fade-l) * 0.72),
-      #000 var(--fade-l)
+      var(--g) 0,
+      rgb(245 245 245 / 0.75) calc(var(--fade-l) * 0.35),
+      rgb(245 245 245 / 0.25) calc(var(--fade-l) * 0.72),
+      transparent var(--fade-l)
     ),
     linear-gradient(
       to bottom,
-      transparent 0,
-      rgba(0, 0, 0, 0.25) calc(var(--fade-t) * 0.35),
-      rgba(0, 0, 0, 0.75) calc(var(--fade-t) * 0.72),
-      #000 var(--fade-t)
+      var(--g) 0,
+      rgb(245 245 245 / 0.75) calc(var(--fade-t) * 0.35),
+      rgb(245 245 245 / 0.25) calc(var(--fade-t) * 0.72),
+      transparent var(--fade-t)
     ),
-    radial-gradient(ellipse 28% var(--fade-b) at 26% 100%, transparent 0%, rgba(0, 0, 0, 0.42) 48%, #000 100%),
-    radial-gradient(ellipse 32% calc(var(--fade-b) * 1.15) at 56% 100%, transparent 0%, rgba(0, 0, 0, 0.36) 45%, #000 100%),
-    radial-gradient(ellipse 26% var(--fade-b) at 84% 100%, transparent 0%, rgba(0, 0, 0, 0.42) 48%, #000 100%),
-    radial-gradient(ellipse var(--fade-r) 28% at 100% 38%, transparent 0%, rgba(0, 0, 0, 0.40) 46%, #000 100%),
-    radial-gradient(ellipse calc(var(--fade-r) * 1.12) 30% at 100% 66%, transparent 0%, rgba(0, 0, 0, 0.36) 44%, #000 100%);
-  mask-composite: intersect;
+    radial-gradient(ellipse 28% var(--fade-b) at 26% 100%, var(--g) 0%, rgb(245 245 245 / 0.58) 48%, transparent 100%),
+    radial-gradient(ellipse 32% calc(var(--fade-b) * 1.15) at 56% 100%, var(--g) 0%, rgb(245 245 245 / 0.64) 45%, transparent 100%),
+    radial-gradient(ellipse 26% var(--fade-b) at 84% 100%, var(--g) 0%, rgb(245 245 245 / 0.58) 48%, transparent 100%),
+    radial-gradient(ellipse var(--fade-r) 28% at 100% 38%, var(--g) 0%, rgb(245 245 245 / 0.60) 46%, transparent 100%),
+    radial-gradient(ellipse calc(var(--fade-r) * 1.12) 30% at 100% 66%, var(--g) 0%, rgb(245 245 245 / 0.64) 44%, transparent 100%);
 }
 .flat {
   display: none;
@@ -542,17 +547,6 @@ b {
   fill: none;
   stroke: var(--blue);
   stroke-width: 1;
-}
-.js:not(.nogl) .labels {
-  --lbl-fade-b: clamp(24px, 3.4svh, 42px);
-  --lbl-fade-x: clamp(20px, 2.2vw, 38px);
-  --lbl-fade-t: clamp(46px, 5.6svh, 66px);
-  mask-image:
-    linear-gradient(to top, transparent 0, rgba(0, 0, 0, 0.45) calc(var(--lbl-fade-b) * 0.45), #000 var(--lbl-fade-b)),
-    linear-gradient(to left, transparent 0, rgba(0, 0, 0, 0.45) calc(var(--lbl-fade-x) * 0.45), #000 var(--lbl-fade-x)),
-    linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.45) calc(var(--lbl-fade-x) * 0.45), #000 var(--lbl-fade-x)),
-    linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.45) calc(var(--lbl-fade-t) * 0.45), #000 var(--lbl-fade-t));
-  mask-composite: intersect;
 }
 .lb {
   position: absolute;
@@ -2422,7 +2416,7 @@ a.wk:hover .ic,
     padding: 0 var(--pad) 24px;
     mask-image: none;
   }
-  .js:not(.nogl) .gl {
+  .gl-on .pin::before {
     --fade-b: 48px;
     --fade-r: 22px;
     --fade-l: 22px;

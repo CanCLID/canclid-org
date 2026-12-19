@@ -186,7 +186,7 @@ function createBaseGovernor({ hold = false, paper: hasPaper = true } = {}) {
         trial = { cost, gap };
         return changed(-1);
       }
-    } else if (timed && cost < (fastScreen() || gap <= FAST_GAP ? UP_FAST_MS : UP_MS) && stepUp()) {
+    } else if (gap <= LATE_MS && timed && cost < (fastScreen() || gap <= FAST_GAP ? UP_FAST_MS : UP_MS) && stepUp()) {
       return changed(1);
     }
     calm++;
@@ -219,9 +219,9 @@ function createBaseGovernor({ hold = false, paper: hasPaper = true } = {}) {
   };
 }
 
-// During a phone scroll the camera has about a second to reach the next view. Use elapsed
-// foreground time for this decision: waiting for a fixed number of frames takes longest on
-// the very phones that need help. The resting governor keeps its budget throughout the scroll.
+// Use elapsed foreground time for the moving camera: waiting for a fixed number of
+// frames takes longest on the devices that need help. The resting governor keeps
+// its budget throughout the scroll.
 const SCROLL_WINDOW_MS = 1000;
 const SCROLL_SAMPLE_MS = 200;
 const SCROLL_FLOOR_DPR = 1.25;

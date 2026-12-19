@@ -111,9 +111,25 @@ test('a GPU query from before a refit cannot affect the next window', () => {
   assert.equal(run(3000, 40, 4), 2, 'new, cheap GPU samples keep the actual resolution');
 });
 
-test('the desktop governor and screenshot mode keep their original policies', () => {
-  const desktop = phone();
-  assert.equal(desktop.run(4000, 50, 25, true, false), 2);
-  assert.ok(desktop.run(4000, 50, 25, true, false) < 2, 'the regular governor still responds');
+test('ineligible motion uses the base governor and screenshots keep their initial resolution', () => {
+  const free = phone();
+  assert.equal(free.run(4000, 50, 25, true, false), 2);
+  assert.ok(free.run(4000, 50, 25, true, false) < 2, 'the regular governor still responds');
   assert.equal(phone(3, true).run(15000, 40, 25), 2);
+});
+
+test('a high-DPI desktop only raises detail at rest when frames arrive on time', () => {
+  const { governor, run } = phone();
+  const initial = governor.fit(1920, 950, 2);
+  assert.equal(run(5000, 16.67, 5), initial, 'no upscaling mid-scroll');
+  assert.equal(run(6000, 33.33, 5, false), initial, 'cheap GPU time alone does not mean spare capacity');
+  assert.ok(run(5000, 16.67, 5, false) > initial, 'detail can recover at rest');
+});
+
+test('desktop scrolling can temporarily ease a GPU bottleneck without changing resting detail', () => {
+  const { governor, run } = phone();
+  const initial = governor.fit(1920, 950, 2);
+  assert.equal(run(1000, 25, 14), initial * 0.84);
+  assert.equal(run(2000, 16, 7), initial * 0.84);
+  assert.equal(run(1000, 20, 7, false), initial);
 });

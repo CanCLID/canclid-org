@@ -2,8 +2,8 @@
 // - Coastlines & islands: 1:10m Natural Earth (`./coastline`)
 // - West River main stem (166 pts) & 40 major/secondary tributaries + Pearl River Delta waterways: `./hydrography`
 // - 63 cities across 邕潯、勾漏、欽廉、廣府、四邑、香山、高陽、吳化 dialect corridors.
-import { LAND_POLYS, COAST_STROKES } from './coastline';
-import { STEM_LL, BRANCHES_LL, PINCH_AT } from './hydrography';
+import { LAND_POLYS, COAST_STROKES } from './coastline.ts';
+import { STEM_LL, BRANCHES_LL, PINCH_AT } from './hydrography.ts';
 
 const COS = 0.9205; // cos(23°): keeps east-west distances true at this latitude
 export const W = (lon: number, lat: number): [number, number] => [

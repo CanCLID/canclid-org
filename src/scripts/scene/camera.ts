@@ -3,8 +3,8 @@
 // - Smoothly interpolates FOV, lookAt target (with optional elevation lookY), and lens-calibrated camera offset
 // - Automatically centers & scales the 3D viewport inside the open canvas beside active left/right chapter panels
 import * as THREE from 'three';
-import { DATA, W as toWorld } from '../../data/river';
-import { TELE_FOV, v3, clamp, smooth, lerp } from './constants';
+import { DATA, W as toWorld } from '../../data/river.ts';
+import { TELE_FOV, v3, clamp, smooth, lerp } from './constants.ts';
 
 // A phone, upright. The header is a strip of paper across the top of the screen and a chapter's panel a sheet
 // across its foot (global.css, the block for narrow windows), so the map is what shows between the two, and
@@ -64,6 +64,8 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
   let closingEdge = 0;
   let lastOx = NaN;
   let lastOy = NaN;
+  let openingWeight = 1;
+  let closingWeight = 0;
 
   const openWideOf = (p: number) => clamp(1 - (p - KEY[1].p) / (KEY[2].p - KEY[1].p));
   const endWideOf = (p: number) =>
@@ -119,12 +121,11 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
       const rightBias = lerp(0.505, 0.565, clamp((mapAspect - 1.32) / 0.40));
       const overviewShift = 0.5 - (copyEdge + availW * rightBias) / vw;
       const openCenterFrac = (panelEdge + chapAvailW * 0.50) / vw; // > 0.5 when panel is on left
-      const exactPanelShift = Math.abs(0.5 - openCenterFrac);
-      const chapterShift =
-        Math.abs(rawShift) > 0.03 ? Math.sign(rawShift) * exactPanelShift : rawShift;
-
-      // The composition is centered. Convert its shift to a fraction of the full projection width.
-      goalShift = lerp(chapterShift, overviewShift, w) * (vw / (W || vw));
+      // Fit each end of the move before interpolating. Thresholding the interpolated shift
+      // used to move the target by a whole panel offset in a single scroll tick.
+      const panelPx = Math.round(Math.abs(0.5 - openCenterFrac) * vw);
+      const chapterPx = lerp(Math.sign(a.shift), Math.sign(b.shift), t) * panelPx;
+      goalShift = lerp(chapterPx, Math.round(overviewShift * vw), w) / (W || vw);
     }
 
     if (a.orbit && a.orbit.panFrom !== undefined) {
@@ -195,30 +196,25 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     }
   }
 
-  function frameView() {
+  function frameView(k: number) {
     if (W <= 0 || H <= 0) return;
     const portrait = W / H < 0.9;
-    const ox = portrait ? 0 : Math.round(W * curShift);
-    let chapterOffset = H * 0.026;
-    let overviewOffset = chapterOffset;
-    if (portrait) {
-      // The chapter fills the strip above the sheet. The opening map leaves space for the headline.
-      const chapterMid = W <= PHONE_MAX_W ? (PHONE_HEAD + H - PHONE_PEEK) / 2 : H * 0.28;
-      chapterOffset = H / 2 - chapterMid;
-      overviewOffset = H / 2 - H * 0.72;
-    }
-    if (phoneIndexTop !== undefined && closing > 0) {
-      // The closing map fits between the header and the top of the arriving project list.
-      overviewOffset = H / 2 - (PHONE_HEAD + phoneIndexTop) / 2;
-    }
-    const oy = Math.round(lerp(chapterOffset, overviewOffset, smooth(wide)));
+    const ox = portrait ? 0 : W * curShift;
+    // Ease the framing with the lens. Keep the weights through a toolbar resize so
+    // we can refit all three positions without jumping to the end of a move.
+    openingWeight = lerp(openingWeight, closing > 0 ? 0 : smooth(wide), k);
+    closingWeight = lerp(closingWeight, smooth(closing), k);
+    const chapterMid = W <= PHONE_MAX_W ? (PHONE_HEAD + H - PHONE_PEEK) / 2 : H * 0.28;
+    const chapterY = Math.round(portrait ? H / 2 - chapterMid : H * 0.026);
+    const openingY = portrait ? Math.round(H / 2 - H * 0.72) : chapterY;
+    const closingY = phoneIndexTop === undefined ? openingY : Math.round(H / 2 - (PHONE_HEAD + phoneIndexTop) / 2);
+    const oy = chapterY + (openingY - chapterY) * openingWeight + (closingY - chapterY) * closingWeight;
     const fovChanged = Math.abs(camera.fov - curFov) > 1e-4;
     if (fovChanged) {
       camera.fov = curFov;
     }
     if (ox !== lastOx || oy !== lastOy || fovChanged) {
       camera.setViewOffset(W, H, ox, oy, W, H);
-      camera.updateProjectionMatrix();
       lastOx = ox;
       lastOy = oy;
     }
@@ -242,8 +238,7 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     closingEdge = lerp(Math.min(storyWidth * 0.34, 475), layout.indexWidth + plateRoom, wideDesktop);
     camera.aspect = W / H;
     lastOx = NaN;
-    frameView();
-    camera.updateProjectionMatrix();
+    frameView(0);
   }
 
   function step(k: number) {
@@ -251,7 +246,7 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     look.lerp(goalLook, k);
     curShift = lerp(curShift, goalShift, k);
     curFov = lerp(curFov, goalFov, k);
-    frameView();
+    frameView(k);
     camera.lookAt(look);
     camera.updateMatrixWorld();
   }
@@ -261,14 +256,16 @@ export function createScrollCamera(camera: THREE.PerspectiveCamera) {
     look.copy(goalLook);
     curShift = goalShift;
     curFov = goalFov;
-    frameView();
+    frameView(1);
     camera.lookAt(look);
     camera.updateMatrixWorld();
   }
 
   function isMoving() {
     return camera.position.distanceToSquared(goalPos) > 1e-6 || look.distanceToSquared(goalLook) > 1e-6 ||
-      Math.abs(curFov - goalFov) > 0.005 || Math.abs(curShift - goalShift) > 0.0005;
+      Math.abs(curFov - goalFov) > 0.005 || Math.abs(curShift - goalShift) > 0.0005 ||
+      Math.abs(openingWeight + closingWeight - smooth(wide)) > 0.001 ||
+      Math.abs(closingWeight - smooth(closing)) > 0.001;
   }
 
   // Free roaming (scene/play.ts) borrows the camera. lend(): the lens and the sideways set of the view as
