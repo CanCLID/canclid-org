@@ -9,6 +9,18 @@ const out = outputDir(values.out, 'interactions');
 const browser = await launchBrowser();
 const results = [];
 const hasHan = text => /[\u3400-\u9fff]/u.test(text || '');
+const sheetLabels = {
+  yue: ['睇粵拼工具', '示範同下載', '睇分類同翻譯', '原聲同數據'],
+  en: ['View tools', 'Demo & download', 'AI & translation', 'Audio & data'],
+};
+
+async function checkTypingButton(button, playing) {
+  const action = playing ? 'pause' : 'play';
+  const label = await button.getAttribute(`data-label-${action}`);
+  assert(await button.locator(`[data-icon-${action}]`).isVisible()
+    && await button.locator('svg:visible').count() === 1 && label && await button.getAttribute('aria-label') === label,
+    `Expected one visible ${action} icon and matching accessible name.`);
+}
 try {
   for (const route of ['/', '/en/']) {
     const label = route === '/' ? 'yue' : 'en';
@@ -44,12 +56,31 @@ try {
               ariaExpanded: await toggle.getAttribute('aria-expanded'),
               text: (await toggle.innerText()).trim(),
             };
-            const expectedLabel = label === 'en' ? (expanded ? 'Collapse' : 'Expand') : (expanded ? '收埋' : '展開');
+            const expectedLabel = expanded ? (label === 'en' ? 'Collapse' : '收埋') : sheetLabels[label][index];
             assert(state.open === expanded && state.ariaExpanded === String(expanded), `${label} chapter ${index + 1}: sheet expansion and ARIA did not match ${expanded}.`);
             assert(state.text === expectedLabel, `${label} chapter ${index + 1}: expected ${expectedLabel}, got ${state.text}.`);
             return state;
           };
-          for (const [index, fraction] of [.17, .337, .56, .835].entries()) {
+          const stops = [.17, .337, .56, .835];
+          for (const [index, fraction] of stops.entries()) {
+            await jump(page, fraction);
+            await assertSheetState(index, false);
+            const panel = page.locator('.panel').nth(index);
+            const preview = await panel.locator('.preview').evaluate(el => ({
+              text: el.innerText, visible: el.checkVisibility() && el.getBoundingClientRect().bottom <= innerHeight + 1,
+              clipped: el.scrollHeight > el.clientHeight + 1,
+              lines: el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
+              sheetHeight: el.closest('.panel').getBoundingClientRect().height,
+            }));
+            assert(preview.visible && preview.text.trim() && !preview.clipped && preview.lines <= 2.1 && preview.sheetHeight <= 125,
+              `${label} chapter ${index + 1}: missing or oversized preview: ${JSON.stringify(preview)}`);
+            if (index === 2) {
+              const link = panel.locator('.ps a').first();
+              await link.evaluate(el => el.focus({ preventScroll: true }));
+              assert(!await link.evaluate(el => el === document.activeElement), `${label}: collapsed article still has a focusable link.`);
+            }
+          }
+          for (const [index, fraction] of stops.entries()) {
             await jump(page, fraction);
             const panel = page.locator('.panel').nth(index);
             const toggle = panel.locator('.sheet-tog');
@@ -86,7 +117,7 @@ try {
                 };
                 const link = lastLink.getBoundingClientRect();
                 return {
-                  article: fits(el), paragraph: fits(el.querySelector('.ps')), image: fits(image), finalLink: fits(lastLink),
+                  article: fits(el), paragraph: fits(el.querySelector('.ps:not(.preview)')), image: fits(image), finalLink: fits(lastLink),
                   linkReachable: lastLink.contains(document.elementsFromPoint(link.x + link.width / 2, link.y + link.height / 2).find((n) => !n.closest('astro-dev-toolbar'))),
                 };
               });
@@ -192,13 +223,19 @@ try {
           await jump(page, .337);
           const typing = page.locator('[data-typing-toggle]');
           checks.typingBefore = await typing.getAttribute('aria-label');
+          await checkTypingButton(typing, false);
+          const colors = await page.locator('.jt-cand-item.is-top :is(.jt-cand-num, b)').evaluateAll(nodes => nodes.map(el => getComputedStyle(el).color));
+          assert(colors.length >= 2 && colors.every(color => color === 'rgb(185, 46, 32)'), `${label}: selected number and tone colors: ${colors}`);
           await typing.click();
+          await checkTypingButton(typing, true);
           checks.typingPlaying = await page.locator('jyutping-typing-demo').getAttribute('data-playing');
           checks.typingAfter = await typing.getAttribute('aria-label');
           assert(checks.typingPlaying === 'true', `${label}: typing demo did not play.`);
           await typing.click();
+          await checkTypingButton(typing, false);
           assert(await page.locator('jyutping-typing-demo').getAttribute('data-playing') === 'false', `${label}: typing demo did not pause.`);
           await page.locator('[data-typing-replay]').click();
+          await checkTypingButton(typing, true);
           checks.typingReplay = await page.locator('jyutping-typing-demo').getAttribute('data-playing');
           await page.locator('[data-typing-step="1"]').click();
           checks.typingStep = await page.locator('[data-typing-step="1"]').getAttribute('aria-current');
@@ -211,7 +248,8 @@ try {
           const audio = page.locator('#zg-btn');
           checks.audioBefore = await audio.getAttribute('aria-label');
           await audio.click();
-          await page.waitForFunction(() => document.querySelector('#zg-btn')?.dataset.playing === 'true', null, { timeout: 15_000 });
+          await page.waitForFunction(() => document.querySelector('#zg-btn')?.dataset.playing === 'true'
+            && document.querySelector('#zg-audio').currentTime > 0, null, { timeout: 15_000 });
           checks.audioAfter = await audio.getAttribute('aria-label');
           await audio.click();
           await page.waitForFunction(() => document.querySelector('#zg-audio').paused && document.querySelector('#zg-btn').dataset.playing === 'false', null, { timeout: 5000 });
@@ -245,7 +283,7 @@ try {
           checks.roamEntered = true;
           await page.waitForTimeout(600);
           const beforeRoam = await page.screenshot({ path: join(out, `${label}-roam-before.png`) });
-          for (const key of ['w', 'a', 's', 'd', 'q', 'e']) {
+          for (const key of ['w', 'a', 's', 'd', 'q', 'e', 'ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft']) {
             await page.keyboard.down(key);
             await page.waitForTimeout(200);
             await page.keyboard.up(key);
@@ -267,12 +305,20 @@ try {
           await page.waitForTimeout(300);
           assert(!await page.locator('html').evaluate(e => e.classList.contains('playing')), `${label}: page scroll did not exit free roaming.`);
           checks.roamScrollExit = true;
+          await roam.click();
+          await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+          await page.waitForFunction(() => location.hash === '#contact' && !document.documentElement.classList.contains('playing'));
+          assert(!await roam.isVisible() && await page.locator('.play').evaluate(el => el.inert)
+            && !await page.locator('.ext-nav a[href="#all"]').getAttribute('aria-current'),
+            `${label}: roaming or Projects is still active at Contact.`);
+          await showIndex(page);
+          assert(await roam.isVisible(), `${label}: returning to Projects should restore roaming.`);
           await checkHan('free roaming and exit');
           save();
 
           // Reload with normal motion: the scroll controller captures this preference at startup.
           await page.emulateMedia({ reducedMotion: 'no-preference' });
-          await ready(page, new URL(`${route}?hold`, positionals[0]).href);
+          await ready(page, new URL(`${route}?hold&normal-motion`, positionals[0]).href);
           checks.indexStamps = [];
           for (const [fraction, expected] of [[.02, 1], [.20, 2], [.40, 3], [.60, 4], [.82, 4]]) {
             await page.evaluate(f => {
@@ -298,6 +344,10 @@ try {
         await page.keyboard.press('Enter');
         await page.waitForURL(url => url.pathname === opposite, { timeout: 15_000 });
         await page.waitForLoadState('load');
+        const expectedSection = width <= 820 ? '#ch3' : '#all';
+        await page.waitForFunction(hash => location.hash === hash && document.documentElement.classList.contains('gl-on')
+          && document.querySelector(hash)?.classList.contains('on'), expectedSection, { timeout: 90_000 });
+        if (width <= 820) assert(await page.locator('#ch3.open').count() === 1, `${label}: language switch closed the Speech sheet.`);
         checks.languageSwitch = { path: new URL(page.url()).pathname, lang: await page.locator('html').getAttribute('lang') };
         assert(checks.languageSwitch.lang === (label === 'en' ? 'yue-Hant' : 'en'), `${label}: language switch has wrong document language.`);
         save();

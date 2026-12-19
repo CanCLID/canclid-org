@@ -28,11 +28,13 @@ export interface PageMessages {
     headlineSecond: string;
     headlineEnd: string;
     lede: string;
+    shortLede: string;
     scroll: string;
     jyutpingExample: string;
     readings: {
         open: string;
         hint: string;
+        keyboardHint: string;
         title: string;
         chapter: string;
         all: string;

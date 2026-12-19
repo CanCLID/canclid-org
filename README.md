@@ -93,6 +93,8 @@ npm run build
 - 桌面 1920×961、1440×900、1366×768；手機 375×667、320×568、390×844。逐章檢查溢出、重疊、橫向捲動、重要地名、手機頁首兩行同卡片展開／收埋。
 - 卷尾索引喺 1440×900 同 1366×768 必須釘住一屏；英文版 1440×700、兩語手機同冇 WebGL 時用普通列表。粵文 1440×700 保留實際基準嘅自動量度行為（本次環境仍會釘住，舊文件描述有誤），詳見驗收記錄。五嶺嘅五個名喺桌面卷尾都要出現。
 - 錄音播放／暫停／播完，打字示範暫停／繼續／重播，以及自由探索嘅鍵盤、滑鼠、返回同捲動退出；互動後唔可以走返另一種語言。
+- 向下捲動應該更新網址，普通捲動唔會增加瀏覽紀錄。直接開 `#ch0` 至 `#ch3`、`#all` 同 `#contact`，再試上一頁、下一頁同轉語言。手機轉語言會保留展開狀態，直接開分享連結就先顯示簡介。
+- 用 Tab 同 Enter 入第一章，打開「睇粵拼」，試用漢字、英文同粵拼搜尋全圖 144 個地名。Esc 要返回原本嘅掣。
 - 冇 WebGL 同 `prefers-reduced-motion` 都要可讀可用。最終字體載入後，檢查粵拼、重音字母同標點。
 - 部署預覽核對 `/en` 同 `/en/` 嘅處理、canonical、互相連結、sitemap、分享圖同 JSON-LD。正式上線後另用 Rich Results Test 同 Search Console 驗證，唔可以將本地檢查寫成已完成線上驗證。
 
@@ -114,7 +116,11 @@ node scripts/qa/capture.mjs http://127.0.0.1:4371/ baseline
 node scripts/qa/capture.mjs http://127.0.0.1:4372/ final-yue
 node scripts/qa/capture.mjs http://127.0.0.1:4372/en/ final-en
 node scripts/qa/compare.mjs /tmp/canclid-english-qa/baseline /tmp/canclid-english-qa/final-yue
-node scripts/qa/interactions.mjs http://127.0.0.1:4372/
+# 錄音快進同重試要用支援 HTTP Range 嘅伺服器
+npm run preview -- --host 127.0.0.1 --port 4373
+node scripts/qa/interactions.mjs http://127.0.0.1:4373/
+node scripts/qa/navigation.mjs http://127.0.0.1:4373/
+npm run preview -- stop
 node scripts/qa/mobile-finale.mjs http://127.0.0.1:4372/
 node scripts/qa/fallback.mjs http://127.0.0.1:4372/ --viewports 1440x900,375x667,320x568
 node scripts/qa/benchmark.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ --rounds 3 --out /tmp/canclid-english-qa/perf-yue

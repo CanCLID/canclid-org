@@ -304,28 +304,13 @@ const googleFontHref =
                                 {orgName}
                                 <span lang="en">{ORG_SHORT}</span>
                             </p>
-                            <p class="lede">
-                                {t.lede}
-                            </p>
+                            <p class="lede">{t.lede}</p>
+                            <p class="short-lede">{t.shortLede}</p>
                             <span data-map-hint hidden>{t.readings.hint}</span>
+                            <span id="readings-hint">{t.readings.keyboardHint}</span>
                             <a class="hint" href="#ch0" aria-label={t.scroll}>
                                 <Icon name="down" size={26} />
                             </a>
-                        </div>
-
-                        <div class="play" inert>
-                            <p class="play-keys" id="play-keys">
-                                {t.playKeys}
-                            </p>
-                            <button class="play-btn" type="button" aria-describedby="play-keys">
-                                <span class="play-go">{t.playGo}</span>
-                                <span class="play-back">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                                        <path d="m9 6-6 6 6 6M3 12h12a5 5 0 0 0 5-5V4" />
-                                    </svg>
-                                    {t.playBack}
-                                </span>
-                            </button>
                         </div>
                     </div>
 
@@ -359,7 +344,11 @@ const googleFontHref =
                                                             </span>
                                                         </h2>
                                                         <p class="reach">
-                                                            {ch.reach.join(locale === "en" ? " · " : "・")}{" "}
+                                                            {ch.reach.map((name, j) => (
+                                                                <span class:list={{"reach-more": j >= 2}}>
+                                                                    {j === 0 ? "" : locale === "en" ? " · " : "・"}{name}
+                                                                </span>
+                                                            ))}{" "}
                                                             <button type="button" data-readings={i} aria-haspopup="dialog" aria-controls="place-readings">{t.readings.open}</button>
                                                         </p>
                                                     </div>
@@ -503,6 +492,10 @@ const googleFontHref =
                                                                 0:00 / 0:08
                                                             </span>
                                                         </div>
+                                                        <div class="zg-feedback">
+                                                            <span id="zg-error" role="status" data-label-error={t.audioError}></span>
+                                                            <button type="button" id="zg-retry" hidden>{t.audioRetry}</button>
+                                                        </div>
                                                     </div>
                                                 )}
 
@@ -614,6 +607,21 @@ const googleFontHref =
                         </p>
                     </div>
                 </section>
+
+                <div class="play" inert>
+                    <p class="play-keys" id="play-keys">
+                        {t.playKeys}
+                    </p>
+                    <button class="play-btn" type="button" aria-describedby="play-keys">
+                        <span class="play-go">{t.playGo}</span>
+                        <span class="play-back">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="m9 6-6 6 6 6M3 12h12a5 5 0 0 0 5-5V4" />
+                            </svg>
+                            {t.playBack}
+                        </span>
+                    </button>
+                </div>
             </section>
 
             <section

@@ -27,6 +27,9 @@ export function bindChapterLinks(
 ) {
   const language = document.querySelector<HTMLAnchorElement>('.lang-switch')!;
   const otherPath = language.pathname;
+  // Pinned anchors use the story's coordinates. A second browser restoration
+  // could land after the first frame and undo a new scroll or language change.
+  history.scrollRestoration = 'manual';
   let current = '';
   let restoring = 0;
   let pending: Destination | undefined;
@@ -100,7 +103,9 @@ export function bindChapterLinks(
     });
   }
   window.addEventListener('popstate', restore);
-  window.addEventListener('hashchange', restore);
+  window.addEventListener('hashchange', () => {
+    if (current !== (location.hash.slice(1) || 'top')) restore();
+  });
   if (location.hash) jump(location.hash, false);
 
   return (visible: string | undefined) => {

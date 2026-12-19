@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { shown, categories, github, huggingface } from '../data/projects';
+import { shown, categories } from '../data/projects';
 import {
   ORG_NAME_ZH,
   ORG_NAME_EN,

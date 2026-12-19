@@ -26,6 +26,7 @@ export function createLabelSystem({
   const scrollHint = hero?.querySelector('.hint');
   const mapHint = hero?.querySelector('[data-map-hint]');
   if (mapHint) {
+    scrollHint?.setAttribute('aria-describedby', 'readings-hint');
     mapHint.hidden = false;
     const dismissHint = () => { mapHint.hidden = true; };
     labelBox.addEventListener('pointerover', dismissHint, { once: true });

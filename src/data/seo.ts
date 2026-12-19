@@ -13,11 +13,11 @@ export const CONTACT_EMAIL = 'support@jyutping.org';
 
 export const PAGE_TITLE = `${ORG_NAME_ZH} ${ORG_SHORT} — 粵拼詞庫字表、輸入法、AI 語料、語音數據集`;
 export const PAGE_DESC =
-  '粵語計算語言學基礎建設組（CanCLID）維護粵拼標準。用 ToJyutping 幫漢字加註粵拼，用 Rime 打粵文，或者探索粵文篩選工具同張悦楷講古語音數據集。';
+  '粵語計算語言學基礎建設組（CanCLID）維護粵拼參考網站。用 ToJyutping 幫漢字加註粵拼，用 Rime 打粵文，或者探索粵文篩選工具同張悦楷講古語音數據集。';
 
 export const PAGE_TITLE_EN = 'CanCLID — Cantonese Tools, Jyutping, Input Methods & Speech Datasets';
 export const PAGE_DESC_EN =
-  'CanCLID maintains the Jyutping standard. Add Jyutping with ToJyutping, type Cantonese with Rime, and explore text filters and Zoeng Jyut Gaai’s speech dataset.';
+  'CanCLID maintains the Jyutping reference site. Add Jyutping with ToJyutping, type Cantonese with Rime, and explore text filters and Zoeng Jyut Gaai’s speech dataset.';
 
 export function getPageMetadata(locale: Locale = 'yue') {
   const config = getLocaleConfig(locale);

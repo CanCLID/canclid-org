@@ -746,8 +746,6 @@ function registerJyutpingTypingDemo() {
   private rowEls: HTMLElement[] = [];
   private stepButtons: HTMLButtonElement[] = [];
   private toggleBtn: HTMLButtonElement | null = null;
-  private playIconEl: HTMLElement | null = null;
-  private pauseIconEl: HTMLElement | null = null;
 
   connectedCallback() {
     this.row1El = this.querySelector('[data-typing-row1]');
@@ -761,8 +759,6 @@ function registerJyutpingTypingDemo() {
     this.rowEls = Array.from(this.querySelectorAll('[data-candidate-row]'));
     this.stepButtons = Array.from(this.querySelectorAll('button[data-typing-step]'));
     this.toggleBtn = this.querySelector('button[data-typing-toggle]');
-    this.playIconEl = this.querySelector('[data-icon-play]');
-    this.pauseIconEl = this.querySelector('[data-icon-pause]');
 
     this.toggleBtn?.addEventListener('click', () => {
       this.setPlaying(!this.playing);
@@ -857,11 +853,6 @@ function registerJyutpingTypingDemo() {
       const label = nextPlaying ? this.toggleBtn.dataset.labelPause : this.toggleBtn.dataset.labelPlay;
       // Changing accessible label between Pause/Play must not pair with aria-pressed.
       if (label) this.toggleBtn.setAttribute('aria-label', label);
-    }
-
-    if (this.playIconEl && this.pauseIconEl) {
-      this.playIconEl.hidden = nextPlaying;
-      this.pauseIconEl.hidden = !nextPlaying;
     }
 
     this.syncTimer();

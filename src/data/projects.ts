@@ -131,7 +131,7 @@ export const projects: Project[] = [
     name: "jyutping.net",
     en: {
       displayName: "jyutping.net",
-      word: "Input",
+      word: "Download",
       desc: "Download Cantonese Jyutping input methods",
     },
     desc: "粵語拼音輸入法下載網站",

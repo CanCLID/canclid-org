@@ -20,6 +20,7 @@ export function createScrollNavigation(els: ScrollNavElements) {
   const { stage, spacer, hero, allSection, allLink, playBox, panels, marks, progressFill, still } = els;
   const CH = DATA.chapters;
   let progress = 0;
+  let previousSpan = 0;
   // On a phone a panel is a sheet across the foot of the screen (global.css, the block for narrow windows).
   // It shows its title and two lines of its text, so that the map keeps most of the screen; pressing it (or
   // its 「展開」) opens it over the map with everything in it. All chapters share the reader's choice for
@@ -56,6 +57,7 @@ export function createScrollNavigation(els: ScrollNavElements) {
     for (const sheet of panels) setSheet(sheet, open);
     fitSheets();
     const span = scrollSpan();
+    previousSpan = span;
     // An oversized article opens at its heading even when tapped halfway through a chapter.
     const readFromTop = open && sheetIsTall(panel);
     if (readFromTop || span !== oldSpan) {
@@ -133,8 +135,15 @@ export function createScrollNavigation(els: ScrollNavElements) {
   }
 
   function readScroll() {
-    const r = stage.getBoundingClientRect();
+    let r = stage.getBoundingClientRect();
     const span = scrollSpan();
+    // A resize changes the 920vh journey even if scrollY has not moved. Keep the
+    // current chapter in view, including when an expanded phone sheet reflows.
+    if (previousSpan && previousSpan !== span && progress > 0 && progress < 1) {
+      window.scrollTo({ top: window.scrollY + r.top + Math.ceil(progress * span), behavior: 'instant' });
+      r = stage.getBoundingClientRect();
+    }
+    previousSpan = span;
     progress = span > 0 ? clamp(-r.top / span) : 0;
     over = -r.top - span;
     // On desktop the bottom of the stage is also the sticky map's release
@@ -299,12 +308,15 @@ export function initVoiceSamplePlayer() {
   const btn = document.getElementById('zg-btn') as HTMLButtonElement | null;
   const seek = document.getElementById('zg-seek') as HTMLInputElement | null;
   const timeEl = document.getElementById('zg-time');
-  if (!audio || !ui || !btn || !seek || !timeEl) return;
+  const error = document.getElementById('zg-error');
+  const retry = document.getElementById('zg-retry');
+  if (!audio || !ui || !btn || !seek || !timeEl || !error || !retry) return;
 
   const playLabel = btn.dataset.labelPlay;
   const pauseLabel = btn.dataset.labelPause;
-  // Without localized controls, keep the native audio player usable. Build-time validation requires both.
-  if (!playLabel?.trim() || !pauseLabel?.trim()) return;
+  const errorLabel = error.dataset.labelError;
+  // Without localized controls, keep the native audio player usable.
+  if (!playLabel?.trim() || !pauseLabel?.trim() || !errorLabel?.trim()) return;
 
   // Upgrade from progressive-enhancement `<audio controls loading="lazy">` to hairline UI:
   // remove `loading="lazy"` before hiding native controls so offscreen/hidden <audio> can still load on demand.
@@ -330,12 +342,12 @@ export function initVoiceSamplePlayer() {
   const panel = ui.closest('.panel');
   if (panel && 'MutationObserver' in window) {
     const mo = new MutationObserver(() => {
-      if (panel.classList.contains('on')) {
-        primeMetadata();
-        mo.disconnect();
-      }
+      if (panel.classList.contains('on')) primeMetadata();
+      // No sound without accessible controls. Resume from this point only
+      // when the visitor presses Play again.
+      if (!audio.paused && (panel.hasAttribute('inert') || !ui.getClientRects().length)) audio.pause();
     });
-    mo.observe(panel, { attributes: true, attributeFilter: ['class'] });
+    mo.observe(panel, { attributes: true, attributeFilter: ['class', 'inert'] });
   }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
@@ -387,11 +399,40 @@ export function initVoiceSamplePlayer() {
     syncProgress();
   };
 
+  const failed = () => {
+    scrubbing = false;
+    setPlayingState(false);
+    const moveFocus = ui.contains(document.activeElement);
+    ui.hidden = true;
+    error.textContent = errorLabel;
+    retry.hidden = false;
+    if (moveFocus) retry.focus({ preventScroll: true });
+  };
+  const playSample = () => {
+    audio.play().catch(reason => {
+      // Pausing before play() settles is a normal user action.
+      if (reason.name !== 'AbortError') failed();
+    });
+  };
+  audio.addEventListener('error', failed);
+  retry.addEventListener('click', () => {
+    audio.load();
+    playSample();
+  });
+  audio.addEventListener('playing', () => {
+    if (retry.hidden) return;
+    ui.hidden = false;
+    error.textContent = '';
+    if (document.activeElement === retry) btn.focus({ preventScroll: true });
+    retry.hidden = true;
+  });
+  if (audio.error) failed();
+
   btn.addEventListener('click', () => {
     primeMetadata();
     if (audio.paused || audio.ended) {
       if (audio.ended) audio.currentTime = 0;
-      audio.play().catch(() => setPlayingState(false));
+      playSample();
     } else {
       audio.pause();
     }
