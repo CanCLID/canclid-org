@@ -6,7 +6,8 @@ export interface ChapterMessages {
     nav: string;
     seal: string;
     reach: string[];
-    preview: string;
+    /** Two phrases that each fit a line on a narrow phone. */
+    preview: [string, string];
     expand: string;
     say: string;
     sayLink?: { text: string; url: string };

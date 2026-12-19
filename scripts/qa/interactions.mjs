@@ -62,6 +62,7 @@ try {
             return state;
           };
           const stops = [.17, .337, .56, .835];
+          const previewInsets = [];
           for (const [index, fraction] of stops.entries()) {
             await jump(page, fraction);
             await assertSheetState(index, false);
@@ -71,9 +72,16 @@ try {
               clipped: el.scrollHeight > el.clientHeight + 1,
               lines: el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
               sheetHeight: el.closest('.panel').getBoundingClientRect().height,
+              bottomInset: el.closest('.panel').getBoundingClientRect().bottom - el.getBoundingClientRect().bottom,
+              left: el.getBoundingClientRect().left,
+              phrasesFit: el.childElementCount === 2 && [...el.children].every(phrase =>
+                phrase.offsetHeight <= parseFloat(getComputedStyle(el).lineHeight) + 1 && phrase.scrollWidth <= phrase.clientWidth + 1),
             }));
             assert(preview.visible && preview.text.trim() && !preview.clipped && preview.lines <= 2.1 && preview.sheetHeight <= 125,
               `${label} chapter ${index + 1}: missing or oversized preview: ${JSON.stringify(preview)}`);
+            assert(preview.phrasesFit && preview.bottomInset >= 7.5,
+              `${label} chapter ${index + 1}: preview wraps mid-phrase or crowds the bottom: ${JSON.stringify(preview)}`);
+            previewInsets.push(preview.left);
             if (index === 2) {
               const link = panel.locator('.ps a').first();
               await link.evaluate(el => el.focus({ preventScroll: true }));
@@ -98,6 +106,7 @@ try {
               const overflowY = getComputedStyle(el).overflowY;
               return {
                 x, y, pageY: scrollY, sheetY: el.scrollTop,
+                left: el.querySelector('.ps:not(.preview)').getBoundingClientRect().left,
                 innerScroller: overflowY === 'scroll' || (overflowY === 'auto' && el.scrollHeight > el.clientHeight + 1),
                 // elementsFromPoint lets the Astro dev toolbar (dev-only) sit on top without counting as a hit.
                 underPointer: visibleBottom > visibleTop && el.contains(document.elementsFromPoint(x, y).find((n) => !n.closest('astro-dev-toolbar'))),
@@ -105,6 +114,8 @@ try {
             });
             assert(sheet.underPointer && !sheet.innerScroller,
               `${label} chapter ${index + 1}: expanded sheet must be visible without its own scrollbar: ${JSON.stringify(sheet)}`);
+            assert(Math.abs(sheet.left - previewInsets[index]) <= 1,
+              `${label} chapter ${index + 1}: expanding shifted text from ${previewInsets[index]} to ${sheet.left}.`);
             if (index === 2) {
               checks.aiSheet = await panel.evaluate(async el => {
                 const image = el.querySelector('.gt img');
@@ -220,7 +231,23 @@ try {
           await page.setViewportSize({ width, height });
           save();
         } else {
-          await jump(page, .337);
+          // Check both sides of the compact layout breakpoint with the final
+          // typing step shown. It has the longest candidate pronunciation.
+          for (const [w, h] of [[1366, 768], [1280, 820], [1280, 821], [1024, 840], [width, height]]) {
+            await page.setViewportSize({ width: w, height: h });
+            await jump(page, .337);
+            const fit = await page.locator('.ch-ime.on').evaluate(panel => {
+              const body = panel.querySelector('.ps:not(.preview)');
+              return {
+                size: parseFloat(getComputedStyle(body).fontSize),
+                namesFit: [...body.querySelectorAll('.project-name')].every(name => name.getClientRects().length === 1),
+                bottom: panel.querySelector('.jt-foot').getBoundingClientRect().bottom,
+                overflow: body.scrollWidth - body.clientWidth,
+              };
+            });
+            assert(fit.size >= 15 && fit.namesFit && fit.bottom <= h && fit.overflow <= 1,
+              `${label} ${w}x${h}: typing article or controls did not fit: ${JSON.stringify(fit)}`);
+          }
           const typing = page.locator('[data-typing-toggle]');
           checks.typingBefore = await typing.getAttribute('aria-label');
           await checkTypingButton(typing, false);
