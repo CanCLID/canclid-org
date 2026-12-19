@@ -26,7 +26,7 @@ async function sample(page, y) {
       return { name, ...rect(selector), opacity: Number(getComputedStyle(document.querySelector(selector)).opacity) };
     });
     return {
-      y: scrollY, pin: rect('.pin'), index: rect('#all'), headerBottom, cities,
+      y: scrollY, pin: rect('.pin'), index: rect('#all'), headerBottom, marks: rect('.river-marks'), cities,
       indexActive: !index.inert && getComputedStyle(index).pointerEvents !== 'none',
       indexPainted: Number(getComputedStyle(index).opacity) > 0 && !!hit && index.contains(hit),
       pinnedIndex: index.classList.contains('idx-pin'), sheet: document.querySelector('.panel.on')?.id ?? null,
@@ -55,6 +55,8 @@ try {
         const result = { route, dim, ...health };
         results.push(result);
         result.opening = await sample(page, start);
+        assert(result.opening.marks.bottom <= result.opening.headerBottom + 1,
+          `${id}: the chapter navigation wraps over the moving map.`);
         result.chapter = await sample(page, start + .835 * span);
         assert(result.chapter.sheet === 'ch3' && result.chapter.currentChapter === '3', `${id}: last chapter is inactive.`);
         result.panStart = await sample(page, start + .8901 * span);

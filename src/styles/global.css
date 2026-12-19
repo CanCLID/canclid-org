@@ -2717,6 +2717,12 @@ a.wk:hover .ic,
   letter-spacing: 0;
 }
 /* Keep the new language link beside the full Cantonese name on small phones. */
+@media (max-width: 360px) and (pointer: coarse) {
+  /* Keep 36px touch targets within the two rows the map camera leaves clear. */
+  .hd {
+    padding-inline: 12px;
+  }
+}
 @media (max-width: 400px) {
   .hd {
     column-gap: 2px;
