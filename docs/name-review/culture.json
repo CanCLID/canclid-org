@@ -166,10 +166,10 @@
   },
   {
     "n": "陳家祠",
-    "summary": "維護者指定陳家祠同陳氏書院統一用 Can Clan Academy。",
+    "summary": "採舊照片題記嘅粵音寫法 Chun-Ka-Chie Temple。",
     "evidence": "Historical Photographs of China 館藏 Tr02-094 逐字轉錄原裝裱題記 CHUN-KA-CHIE TEMPLE, CANTON.，並識別為陳家祠／陳氏書院。",
-    "years": "舊相估計攝於 1920 年代，現用譯名由維護者指定。",
-    "cautions": ["照片題記只係舊譯 Chun-Ka-Chie Temple 嘅出處，未能證明當時已用 Can Clan Academy。"]
+    "years": "照片估計為 1920 年代；非確定刊年",
+    "cautions": ["核實層級係館藏原題記轉錄，唔係本次直接逐字核照片像素。", "照片年代係估計值。"]
   },
   {
     "n": "廣東諮議局",

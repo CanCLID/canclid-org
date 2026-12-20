@@ -144,7 +144,7 @@ const englishNames: Readonly<Record<string, string>> = {
   "龍舟": "Dragon Boat",
   "紅頭船": "Red-headed Junk",
   "天星小輪": "Star Ferry",
-  "陳家祠": "Can Clan Academy",
+  "陳家祠": "Chun-Ka-Chie Temple",
   "廣東諮議局": "Kwangtung Provincial Assembly",
   "紅棉": "Cotton Tree",
   "廣州塔": "Canton Tower",
@@ -155,7 +155,7 @@ const englishNames: Readonly<Record<string, string>> = {
   "黃大仙祠": "Wong Tai Sin Temple",
   "中銀大廈": "Bank of China Tower",
   "南華寺": "Nam Wa Temple",
-  "陳氏書院": "Can Clan Academy",
+  "陳氏書院": "Chun-Ka-Chie Temple",
   "真武閣": "Gingloek Terrace and Zanmou Pavilion"
 };
 

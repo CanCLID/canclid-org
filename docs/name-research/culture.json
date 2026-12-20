@@ -534,27 +534,24 @@
   },
   {
     "n": "陳家祠",
-    "en": "Can Clan Academy",
-    "sourceType": "editorial",
+    "en": "Chun-Ka-Chie Temple",
+    "sourceType": "historical",
     "sourceTitle": "Historical Photographs of China — Ah Fong photograph, Trobridge collection Tr02-094",
     "url": "https://www.hpcbristol.sjtu.edu.cn/visual/Tr02-094",
     "locator": "Original mount caption, catalogue Identifier Tr02-094 (estimated 1920s)",
     "original": "CHUN-KA-CHIE TEMPLE, CANTON.",
     "alternatives": [
-      "Chun-Ka-Chie Temple",
       "Chun-Ka-Chie",
       "Chen Clan Ancestral Hall",
       "Chen Clan Academy"
     ],
     "referent": "Chen Clan Ancestral Hall / Chen Clan Academy in Canton, also 陳氏書院.",
     "confidence": "high",
-    "rule": "按維護者指定，地圖嘅陳家祠同章節嘅陳氏書院統一用 Can Clan Academy。",
-    "notes": "館藏記錄將陳家祠堂同陳氏書院列為同一座建築。舊譯 Chun-Ka-Chie Temple 出自館藏轉錄嘅裝裱題記，Can Clan Academy 係網站選用嘅寫法。",
+    "rule": "Issue #1 v3 rules 1–3: retain the attested traditional form; distinguish an editorial English descriptor from source wording.",
+    "notes": "館藏記錄逐字轉錄原照片裝裱題記，並明確識別陳家祠堂／陳氏書院；採照片當時嘅粵音寫法。此處核實層級係館藏原題記轉錄，未以現代網頁標題冒充舊名。",
     "searches": [
       "\"Chen Clan\" \"Chun\" \"Temple\"",
-      "Chun-Ka-Chie site:hpcbristol.sjtu.edu.cn",
-      "\"Can Clan Academy\" Guangzhou 陳家祠",
-      "site:gz.gov.cn \"Chen Clan Academy\" ancestral hall"
+      "Chun-Ka-Chie site:hpcbristol.sjtu.edu.cn"
     ]
   },
   {
