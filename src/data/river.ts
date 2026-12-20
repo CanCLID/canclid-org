@@ -227,7 +227,7 @@ export const CULTURE = [
   { id: 'hungtausyun', n: '紅頭船', en: "Red-headed Junk", lon: 113.74, lat: 22.34, y: 0.12 },
   // 天星小輪：個名跟住隻船行（scene/vessels.ts 每格話畀 scene/labels.ts 知隻船喺邊），呢度嘅經緯度只係航線中點（同下面 `ferry` 一樣）。
   { id: 'tinsing', n: '天星小輪', en: "Star Ferry", lon: 114.056, lat: 22.238, y: 0.1 },
-  { id: 'cangaaci', n: '陳家祠', en: "Chun-Ka-Chie Temple", lon: 113.05, lat: 23.16, y: 0.21 },
+  { id: 'cangaaci', n: '陳家祠', en: "Can Clan Academy", lon: 113.05, lat: 23.16, y: 0.21 },
   { id: 'zijiguk', n: '廣東諮議局', en: "Kwangtung Provincial Assembly", lon: 113.48, lat: 23.18, y: 0.25 },
   { id: 'kapok', n: '紅棉', en: "Cotton Tree", lon: 113.66, lat: 23.23, y: 0.22 },
   { id: 'tower', n: '廣州塔', en: "Canton Tower", lon: 113.36, lat: 22.99, y: 0.50 },

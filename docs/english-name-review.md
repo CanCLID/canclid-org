@@ -1,6 +1,6 @@
 # 英文譯名審閱表
 
-全部 154 項：歷史來源 109 項、現代官方／通用名稱 19 項、粵拼生成後備 24 項、維護者指定寫法 2 項。
+全部 154 項：歷史來源 108 項、現代官方／通用名稱 19 項、粵拼生成後備 24 項、維護者指定寫法 3 項。
 
 「歷史來源」沿用現有研究分類，唔等於每項都已目視原刊，亦唔等於全部係粵音。年份係本次找到嘅見證／版本，唔係最早出現年份；1958 年後嘅見證另作註明。證據層級、地點承接及未核實候選逐項列出。現代名稱同生成後備唔當成歷史譯名。「維護者指定寫法」係維護者審閱後採用嘅選擇，唔代表已有歷史見證，亦唔係自動生成嘅粵拼。
 
@@ -10,7 +10,7 @@
 
 下表保留全部已記錄異寫。完整原文、指涉範圍、採用規則及備註見[完整證據表](english-names.md)，原始搜尋記錄見 [name-research](name-research/)；HTML 每行亦保留完整原始 JSON。年份唔係「最早見於」年份；把握沿用原研究判斷。
 
-## 歷史來源（109 項）
+## 歷史來源（108 項）
 
 ### 西部城鎮（31 項）
 
@@ -130,7 +130,7 @@
 | 五嶺 | Wu-ling<br>把握：中<br>其他寫法：Five Ridges — descriptive English alternative | 1956（論文年份；現核版本係電子摘要） | 採 1956 年論文電子摘要所見 Wu-ling，指五條山嶺統稱。<br>只核發行者電子英文摘要；未檢視 1956 年印刷原刊。<br>審閱重點：未完成原刊核對；信心中等。；同一轉錄嘅大庾嶺拼字有損壞，未取用；Wu-ling 字母本身清楚。；舊式 Wu-ling 唔係粵音為本嘅證據。 | [Liang P’u et al., Notes on the Economic Geography of the Nanhsiung Basin,Kwangtung, Acta Geographica Sinica22(4),1956,pp353–372](<https://www.geog.com.cn/EN/volumn/volumn_2202.shtml>)<br>Publisher’s electronic English abstract, first sentence; issue dated15October1956. Printed scan not inspected.<br>原樣：Wu-ling |
 | 海南 | Hainan<br>把握：高 | 1886 | 採 Hainan；同現代拼音字母一致，但 1886 年已有用例。<br>1886 年原書扉頁直接印「ISLAND OF HAINAN」，掃描已目視核對。<br>審閱重點：早於漢語拼音只證明歷史使用，唔證明以粵音為本。；原文指海南島，唔係今日海南省完整行政海域。 | [B. C. Henry, Ling-Nam; or, Interior Views of Southern China (London: S. W. Partridge, 1886)](<https://archive.org/download/cu31924023225307/cu31924023225307.pdf#page=7>)<br>Title page (PDF7), dated1886; original scan visually checked.<br>原樣：ISLAND OF HAINAN |
 
-### 景物及文化名稱（11 項）
+### 景物及文化名稱（10 項）
 
 | 中文名 | 採用寫法 | 來源年份 | 證據與審閱重點 | 原始來源 |
 |---|---|---|---|---|
@@ -142,7 +142,6 @@
 | 陽江龍串風箏 | Yeungkong Dragon Kite<br>把握：高<br>其他寫法：Yangjiang (modern place name) | 1940（地名原刊）、2019（藝人訪問） | Yeungkong Dragon Kite 用陽江舊拼法配箏款。<br>1940 年名簿原刊印 Yeungkong；2019 年《南方工報》記者到訪梁治昂工作室，報道呢款箏。<br>審閱重點：歷史原刊只見證地名。英文箏名係按造型翻譯。 | [交通部電報局名簿 / List of Telegraph Offices (1940)](<https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=68>)<br>Printed p.57; PDF p.68; 陽江 entry<br>原樣：陽江 Yeungkong 廣東<br><br>[《南方工報》記者黃細英訪陽江風箏藝人梁治昂，〈梁治昂：讓「南海一號」飛上天〉](<https://www.gdftu.org.cn/ztzl/14da/gj/content/mpost_226332.html>)<br>2019-11-21，製作間現場及風箏比賽訪問<br>原樣：“龙头蜈蚣”龙串风筝 |
 | 陽江金魚風箏 | Yeungkong Goldfish Kite<br>把握：高<br>其他寫法：Yangjiang (modern place name) | 1940（地名原刊）、2019（藝人訪問） | Yeungkong Goldfish Kite 用陽江舊拼法配箏款。<br>1940 年名簿原刊印 Yeungkong；2019 年《南方工報》記者到訪梁治昂工作室，報道呢款箏。<br>審閱重點：歷史原刊只見證地名。英文箏名係按造型翻譯。 | [交通部電報局名簿 / List of Telegraph Offices (1940)](<https://upload.wikimedia.org/wikipedia/commons/4/4d/NLC416-13jh002358-46876_%E4%BA%A4%E9%80%9A%E9%83%A8%E9%9B%BB%E5%A0%B1%E5%B1%80%E5%90%8D%E7%B0%BF.pdf#page=68>)<br>Printed p.57; PDF p.68; 陽江 entry<br>原樣：陽江 Yeungkong 廣東<br><br>[《南方工報》記者黃細英訪陽江風箏藝人梁治昂，〈梁治昂：讓「南海一號」飛上天〉](<https://www.gdftu.org.cn/ztzl/14da/gj/content/mpost_226332.html>)<br>2019-11-21，製作間現場及風箏比賽訪問<br>原樣：金鱼风筝 |
 | 梅關古道 | Mei Pass Old Road<br>把握：中<br>其他寫法：Mei-ling Pass；Muigwaan Old Road | 1856 | 採 Mei Pass，加 Old Road 說明古道。<br>1856 年 Meadows 著作 PDF 頁 122 提取文字見 Mei kwan (or Mei pass)；政府資料另支持古道位置。<br>審閱重點：只核掃描本提取文字，未睇到該頁像素。；Mei 同現代拼音字母相同，但已有 1856 年用例；唔因此證明以粵音為本。；Old Road 係編輯英譯。 | [Thomas Taylor Meadows, The Chinese and Their Rebellions (1856)](<https://upload.wikimedia.org/wikipedia/commons/2/21/The_Chinese_and_their_rebellions%3B_%28IA_chinesetheirrebe00mead%29.pdf#page=122>)<br>PDF p. 122; passage describing the Mei kwan / Mei ling crossing<br>原樣：Mei kwan (or Mei pass) |
-| 陳家祠 | Chun-Ka-Chie Temple<br>把握：高<br>其他寫法：Chun-Ka-Chie；Chen Clan Ancestral Hall；Chen Clan Academy | 照片估計為 1920 年代；非確定刊年 | 採舊照片題記嘅粵音寫法 Chun-Ka-Chie Temple。<br>Historical Photographs of China 館藏 Tr02-094 逐字轉錄原裝裱題記 CHUN-KA-CHIE TEMPLE, CANTON.，並識別為陳家祠／陳氏書院。<br>審閱重點：核實層級係館藏原題記轉錄，唔係本次直接逐字核照片像素。；照片年代係估計值。 | [Historical Photographs of China — Ah Fong photograph, Trobridge collection Tr02-094](<https://www.hpcbristol.sjtu.edu.cn/visual/Tr02-094>)<br>Original mount caption, catalogue Identifier Tr02-094 (estimated 1920s)<br>原樣：CHUN-KA-CHIE TEMPLE, CANTON. |
 | 廣東諮議局 | Kwangtung Provincial Assembly<br>把握：中<br>其他寫法：Site of Guangdong Provincial Assembly | 編目約 1988–1991；唔係 1911 年用例 | 採傳統省名 Kwangtung，同檔案編目用語 Provincial Assembly。<br>哥倫比亞大學檔案編目印頁 4／PDF 頁 5 見 Kwangtung Provincial Assembly；香港教育局古蹟表另支持 Assembly。<br>審閱重點：來源屬後出檔案編目，未證整串英文名喺清末已使用。；1878–1911 係編目所涵蓋材料年代，唔係英文名稱刊年；同期原刊仍可補強。 | [Columbia University Libraries — Leslie H. Chen historiographic materials finding aid](<https://www.columbia.edu/cu/libraries/inside/projects/findingaids/scans/pdfs2/09_CHAP-COH_06.pdf#page=5>)<br>Printed p. 4 / PDF p. 5; Early Years [1878–1911] contents<br>原樣：Kwangtung Provincial Assembly |
 | 南華寺 | Nam Wa Temple<br>把握：高<br>其他寫法：Nam-wa Monastery；Nanhua Temple | 主證 1904；另一形式見 1886 | 採原刊直接對應南華古寺嘅 Nam Wa Temple。<br>1904 年 Kerr 原刊印頁 82／PDF 頁 90 已核影像，Nam Wa Temple 同南華古寺並列；1886 年 Henry 著作章目另見 Nam-wa Monastery。<br>審閱重點：主證係已核影像嘅 1904 年用例；1886 年另一形式未在此升格成同等影像核證。 | [John Glasgow Kerr, A Guide to the City and Suburbs of Canton (1904)](<https://static1.squarespace.com/static/5eb38e390317134fef4df566/t/64fa80f8bffcb50717f3894f/1694138623370/Kerr%2C%2BJohn%2BGlasgow%2C%2BA%2BGuide%2Bto%2Bthe%2BCity%2Band%2BSuburbs%2Bof%2BCanton%2B%281904%29.pdf#page=90>)<br>Printed p. 82; PDF p. 90; paragraph identifying 南華古寺<br>原樣：Nam Wa Temple |
 
@@ -238,7 +237,7 @@
 | 瑞石樓 | Seoisek Tower<br>把握：中<br>其他寫法：Ruishi Building；Ruishi Lou | 未核刊年；當代政府旅遊冊 | 瑞石生成 Seoisek，加 Tower，指開平錦江里瑞石樓。<br>開平政府旅遊冊 PDF 頁 2 寫 Kaiping Ruishi Building；Seoisek 由粵拼生成。<br>審閱重點：Seoisek Tower 係項目生成名，唔係旅遊冊原稱。；Tower 係建築類型譯詞，唔代表官方將 Building 改名。 | [Kaiping municipal government — Kaiping Diaolou bilingual tourism brochure](<https://www.kaiping.gov.cn/attachment/0/96/96958/1195423.pdf#page=2>)<br>PDF p. 2; caption 開平·瑞石樓 / Kaiping Ruishi Building<br>原樣：Kaiping Ruishi Building |
 | 港珠澳大橋 | Hong Kong–Zyuhoi–Macao Bridge<br>把握：中<br>其他寫法：Hong Kong-Zhuhai-Macao Bridge | 未核刊年；當代政府網頁 | 保留 Hong Kong、Macao，將 Zhuhai 按規則替換為粵拼生成嘅 Zyuhoi。<br>官方網站使用 Hong Kong-Zhuhai-Macao Bridge；現用中間構件由珠海嘅粵拼生成。<br>審閱重點：Hong Kong–Zyuhoi–Macao Bridge 係項目構成名，唔係政府正式橋名或歷史用例。 | [Hong Kong-Zhuhai-Macao Bridge Hong Kong Project — Cross-boundary Traffic](<https://www.hzmb.gov.hk/en/cross-boundary.html>)<br>Page heading and references to the bridge<br>原樣：Hong Kong-Zhuhai-Macao Bridge |
 
-## 維護者指定寫法（2 項）
+## 維護者指定寫法（3 項）
 
 ### 東部城鎮（1 項）
 
@@ -246,10 +245,11 @@
 |---|---|---|---|---|
 | 茂名 | Moming<br>把握：中<br>其他寫法：Mowming 茂名（高州） (1940 telegraph directory p.38; historical county seat, different location)；Mauming（原先程式生成後備：mau6 ming4 去聲調並連寫；2026-11-30 已核輸出；唔係歷史原證） | Moming：用戶選名，未有已核歷史刊年；另存 1940、1945 年 Mowming 原證及 2026-11-30 嘅 Mauming 生成紀錄 | 按用戶審核決定採 Moming；列為指定顯示名，未聲稱係原刊舊拼法或生成粵拼。<br>既有研究未核得 Moming 字形嘅歷史原證。已核嘅 1940 年名簿及 1945 年索引作 Mowming，指舊縣城高州；Mauming 則係原先已核嘅程式生成後備。1959 年建市沿革讀自市長署名文章嘅官方協會轉載。<br>審閱重點：中等把握：用戶批准選名唔等於證明 Moming 有歷史原證；現代茂名同舊茂名縣城高州仍須分開；Mowming 唔能自動證明現點或 Moming 字形；Mauming 係原先生成後備；Moming 唔係該程式輸出；1959 係建市年，唔係文章出版年 | [用戶審核後指定 Moming；沿革背景：王雄飛（茂名市市長）：從「南方油城」到「濱海綠城」](<https://www.citieschina.org.cn/show/id/a1705893800565.html>)<br>所鏈接文章「構築『兩軸—兩個圈層』城市新格局」首段只支持建市沿革；Moming 來自本對話用戶嘅明示選名，唔係該文引文<br>原樣：Moming（用戶指定顯示名，唔係歷史文獻引文） |
 
-### 景物及文化名稱（1 項）
+### 景物及文化名稱（2 項）
 
 | 中文名 | 採用寫法 | 來源年份 | 證據與審閱重點 | 原始來源 |
 |---|---|---|---|---|
 | 水松 | Swamp Cypress<br>把握：高<br>其他寫法：Chinese Swamp Cypress；Water Pine；Glyptostrobus pensilis | 1926 年為英文用語背景；2024 年為兩份政府文件年份 | 維護者指定用 Swamp Cypress，簡寫自 Chinese Swamp Cypress。<br>城規會 2024 年說明書第 8.2.5 段將 Chinese Swamp Cypress 同學名 Glyptostrobus pensilis 並列。漁護署同年嘅城門標本林植物表載有「水松」同舊顯示名 Water Pine。<br>審閱重點：1926 年《Nature》用複數 The Swamp Cypresses 合稱水松屬同落羽杉屬。地圖上嘅單數簡稱專指水松。 | [Town Planning Board — Fanling/Sheung Shui Extension Area Outline Zoning Plan No. S/FSSE/2, Explanatory Statement (February 2024)](<https://www.legco.gov.hk/yr2024/english/brief/sfsse2_20240223-e.pdf#page=29>)<br>Explanatory Statement, printed p. 5, §8.2.5 (Sub-Area 4)<br>原樣：Chinese Swamp Cypress Glyptostrobus pensilis<br><br>[Agriculture, Fisheries and Conservation Department — Plant List of Shing Mun Arboretum (March 2024)](<https://www.afcd.gov.hk/english/conservation/con_flo/con_flo_shing/files/common/2024Mar_Plant_List_of_Shing_Mun_Arboretum.pdf#page=3>)<br>Printed/PDF p. 3; Terrace D row, Taxodiaceae<br>原樣：Glyptostrobus pensilis &#124; 水松 &#124; Water Pine<br><br>[Nature — “The Swamp Cypresses” (10 July 1926)](<https://dbc.wroc.pl/Content/30906/PDF/33792.pdf#page=27>)<br>Research Items, printed p. 63, PDF p. 27<br>原樣：The Swamp Cypresses |
+| 陳家祠 | Can Clan Academy<br>把握：高<br>其他寫法：Chun-Ka-Chie Temple；Chun-Ka-Chie；Chen Clan Ancestral Hall；Chen Clan Academy | 舊相估計攝於 1920 年代，現用譯名由維護者指定。 | 維護者指定陳家祠同陳氏書院統一用 Can Clan Academy。<br>Historical Photographs of China 館藏 Tr02-094 逐字轉錄原裝裱題記 CHUN-KA-CHIE TEMPLE, CANTON.，並識別為陳家祠／陳氏書院。<br>審閱重點：照片題記只係舊譯 Chun-Ka-Chie Temple 嘅出處，未能證明當時已用 Can Clan Academy。 | [Historical Photographs of China — Ah Fong photograph, Trobridge collection Tr02-094](<https://www.hpcbristol.sjtu.edu.cn/visual/Tr02-094>)<br>Original mount caption, catalogue Identifier Tr02-094 (estimated 1920s)<br>原樣：CHUN-KA-CHIE TEMPLE, CANTON. |
 
-由 `node scripts/build-name-review.mjs` 生成。資料 SHA-256：`6074421597cc2466d61e886bef3820fe18e5109ebcddb68a890ce1f440d6d5cd`。
+由 `node scripts/build-name-review.mjs` 生成。資料 SHA-256：`49e2d009d0b1eaa1b9af57bf4fa882278d5a3d0ba245466b8026dba1dc8cc654`。
